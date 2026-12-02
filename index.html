@@ -11,7 +11,7 @@
   <meta property="og:description" content="Tú propones, ellos aceptan. Viaja en carro o moto con conductores certificados o genera ingresos extras como Dinoconductor." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@1,9..144,80,400;1,9..144,80,600&family=Onest:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,8 +45,8 @@
       --dd-muted: #466B4C;
       --dd-line: #CBE8CF;
       --dd-line-dark: rgba(255, 255, 255, 0.16);
-      --font-display: "Syne", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: "Fraunces", Georgia, serif;
+      --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -87,10 +87,10 @@
     }
 
     .serif-it {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-style: normal;
+      font-weight: 800;
+      letter-spacing: -0.03em;
     }
 
     #dd-progress {
@@ -373,9 +373,9 @@
     }
 
     .hero-h1 .serif-it {
-      font-size: 1.08em;
+      font-size: 1em;
       color: #C9FFAE;
-      font-weight: 400;
+      font-weight: 800;
     }
 
     .hero-sub {
@@ -557,7 +557,7 @@
 
     .road-reveal-title .serif-it {
       color: var(--dd-emerald);
-      font-size: 1.08em;
+      font-size: 1em;
     }
 
     .road-reveal-sub {
@@ -586,11 +586,12 @@
     .section { padding: 66px 0; position: relative; }
     .bg-mist { background: var(--dd-mist); }
     .bg-carbon {
-      background: linear-gradient(160deg, #135F20 0%, #0D4717 100%);
-      color: #FFFFFF;
+      background-color: #0B3E15;
       background-image:
-        radial-gradient(ellipse 65% 48% at 88% 8%, rgba(53, 157, 44, 0.18) 0%, transparent 66%),
-        radial-gradient(ellipse 50% 42% at 10% 92%, rgba(249, 115, 22, 0.1) 0%, transparent 65%);
+        radial-gradient(ellipse 65% 48% at 88% 8%, rgba(134, 255, 92, 0.15) 0%, transparent 66%),
+        radial-gradient(ellipse 50% 42% at 10% 92%, rgba(249, 115, 22, 0.09) 0%, transparent 65%),
+        linear-gradient(160deg, #145F21 0%, #0B3D14 100%);
+      color: #FFFFFF;
     }
 
     .eyebrow {
@@ -622,7 +623,7 @@
       color: var(--dd-ink);
     }
     .bg-carbon .sec-h2 { color: #FFFFFF; }
-    .sec-h2 .serif-it { color: var(--dd-emerald); font-size: 1.08em; }
+    .sec-h2 .serif-it { color: var(--dd-emerald); font-size: 1em; }
     .bg-carbon .sec-h2 .serif-it { color: var(--dd-volt); }
 
     .sec-lead {
@@ -982,8 +983,8 @@
       text-align: left;
       padding: 16px 18px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       display: grid;
       grid-template-columns: 38px 1fr;
       gap: 14px;
@@ -991,13 +992,13 @@
       transition: all 0.24s ease;
     }
     .app-step-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(127, 230, 46, 0.38);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(134, 255, 92, 0.48);
     }
     .app-step-btn.active {
-      background: rgba(53, 157, 44, 0.2);
+      background: rgba(134, 255, 92, 0.14);
       border-color: var(--dd-volt);
-      box-shadow: 0 18px 36px -20px rgba(127, 230, 46, 0.45);
+      box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.55);
     }
 
     .step-num {
@@ -1156,10 +1157,11 @@
     }
 
     .join-card {
-      background: var(--dd-asphalt);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 26px;
       padding: 24px;
+      box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.45);
     }
 
     .join-tabs {
@@ -1241,13 +1243,14 @@
 
     /* QR Dock */
     .qr-card {
-      background: var(--dd-asphalt);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 26px;
       padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 18px;
+      box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.45);
     }
 
     .qr-top {
@@ -1576,7 +1579,7 @@
         <path d="M62 15 L92 15 L92 29 L52 29 Z" fill="#0D2113"/>
         <path d="M98 15 L114 15 Q120 15 125 21 L133 29 L98 29 Z" fill="#0D2113"/>
         <!-- DD Monogram on door -->
-        <text x="95" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Syne, sans-serif" font-weight="800" font-size="14" letter-spacing="-0.5">DD</text>
+        <text x="95" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="14" letter-spacing="-0.5">DD</text>
         <!-- Orange accent trim & headlight -->
         <rect x="160" y="37" width="8" height="7" rx="2" fill="#F97316"/>
         <path d="M168 40 L180 35 L180 48 L168 44 Z" fill="#F97316" opacity="0.28"/>
@@ -1682,7 +1685,7 @@
               <text x="374" y="25" text-anchor="middle" fill="#F97316" font-family="Space Mono, monospace" font-size="10" font-weight="700">DESTINO</text>
               <g id="dd-car-dot" transform="translate(46,102)">
                 <circle r="13" fill="#0E4B18" stroke="#7FE62E" stroke-width="2.2"/>
-                <text y="4" text-anchor="middle" fill="#FFFFFF" font-family="Syne, sans-serif" font-size="9.5" font-weight="800">DD</text>
+                <text y="4" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage Grotesque, sans-serif" font-size="9.5" font-weight="800">DD</text>
               </g>
             </svg>
           </div>
