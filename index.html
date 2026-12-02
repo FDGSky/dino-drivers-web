@@ -16,7 +16,7 @@
     :root {
       /* Balanced palette: crisp white + neutral charcoal + emerald & cap-orange accents ONLY */
       --dd-bg: #FFFFFF;
-      --dd-surface: #F5F7F5;
+      --dd-surface: #EEF3EF;
       --dd-charcoal: #121814;
       --dd-charcoal-2: #1E2721;
       --dd-emerald: #1B8A2B;
@@ -26,7 +26,7 @@
       --dd-ink: #111814;
       --dd-body: #37433B;
       --dd-muted: #526056;
-      --dd-line: #DCE3DE;
+      --dd-line: #C9D5CC;
       --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -119,7 +119,7 @@
     .dd-brand { display: flex; align-items: center; gap: 10px; min-height: 44px; }
     .dd-brand img { width: 38px; height: 38px; border-radius: 10px; }
     .dd-brand-title { font-family: var(--font-display); font-size: clamp(16px, 4.6vw, 19px); font-weight: 800; letter-spacing: -0.02em; color: var(--dd-ink); line-height: 1; white-space: nowrap; }
-    .dd-links { display: none; align-items: center; gap: 24px; font-size: 14.5px; font-weight: 600; color: var(--dd-body); }
+    .dd-links { display: none; align-items: center; gap: 24px; font-size: 15px; font-weight: 600; color: var(--dd-body); }
     .dd-links a { padding: 10px 4px; }
     .dd-links a:hover { color: var(--dd-emerald); }
     .dd-nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -148,11 +148,8 @@
        HERO: Crisp White + 3D Dinosaur Mascot Front-and-Center
        ============================================================ */
     .dd-hero {
-      background:
-        radial-gradient(ellipse 55% 60% at 88% 20%, rgba(27, 138, 43, 0.11) 0%, transparent 65%),
-        radial-gradient(ellipse 40% 45% at 75% 88%, rgba(234, 88, 12, 0.08) 0%, transparent 65%),
-        var(--dd-bg);
-      padding: 40px 0 56px;
+      background: var(--dd-bg);
+      padding: 36px 0 52px;
       border-bottom: 1px solid var(--dd-line);
     }
     .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
@@ -160,13 +157,13 @@
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 12px; border-radius: 999px;
       background: var(--dd-emerald-soft); color: var(--dd-emerald-dark);
-      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-      letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px;
+      font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 14px;
     }
     .hero-h1 {
       font-family: var(--font-display);
       font-size: clamp(2.3rem, 8.6vw, 4.15rem);
-      font-weight: 800; line-height: 0.98; letter-spacing: -0.03em;
+      font-weight: 800; line-height: 0.98; letter-spacing: -0.012em;
       color: var(--dd-ink);
     }
     .hero-h1 span { color: var(--dd-emerald); }
@@ -183,14 +180,15 @@
     .dino-stage {
       display: flex; flex-direction: column; align-items: center; gap: 14px;
     }
-    .dino-phone-hero {
-      width: min(300px, 82vw);
-      border-radius: 34px; padding: 9px;
-      background: var(--dd-charcoal);
-      border: 2px solid var(--dd-emerald);
-      box-shadow: 0 30px 60px -24px rgba(18, 24, 20, 0.42);
+    .dino-mascot-frame {
+      width: min(440px, 92vw);
+      border-radius: 32px;
+      overflow: hidden;
+      background: #F6F5F1;
+      border: 1.5px solid var(--dd-line);
+      box-shadow: 0 28px 54px -26px rgba(18, 24, 20, 0.24);
     }
-    .dino-phone-hero img { width: 100%; border-radius: 25px; }
+    .dino-mascot-frame img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
     .dino-badge-bar {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
       font-size: 12.5px; font-weight: 600; color: var(--dd-body);
@@ -206,15 +204,15 @@
     .section-soft { background: var(--dd-surface); border-top: 1px solid var(--dd-line); border-bottom: 1px solid var(--dd-line); }
     .section-charcoal { background: var(--dd-charcoal); color: #FFFFFF; }
     .eyebrow {
-      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
+      font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
       color: var(--dd-emerald-dark); margin-bottom: 8px;
     }
     .on-dark .eyebrow { color: #86EFAC; }
     .sec-h2 {
       font-family: var(--font-display);
       font-size: clamp(1.75rem, 6.2vw, 2.85rem);
-      font-weight: 800; line-height: 1.04; letter-spacing: -0.025em;
+      font-weight: 800; line-height: 1.04; letter-spacing: -0.012em;
     }
     .sec-lead { margin-top: 10px; font-size: 15.5px; color: var(--dd-body); max-width: 640px; }
     .on-dark .sec-lead { color: rgba(255, 255, 255, 0.82); }
@@ -222,7 +220,7 @@
     /* ============================================================
        COMO FUNCIONA + REAL APP SCREENS + ILLUSTRATIVE EXAMPLE
        ============================================================ */
-    .app-split { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 26px; align-items: center; }
+    .app-split { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 28px auto 0; max-width: 980px; align-items: center; }
     .screen-frame {
       width: min(275px, 80vw); margin: 0 auto;
       border-radius: 30px; padding: 8px; background: var(--dd-charcoal);
@@ -246,8 +244,8 @@
       display: grid; grid-template-columns: 1fr; gap: 14px;
     }
     .demo-kicker {
-      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--dd-orange);
+      font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--dd-orange);
     }
 
     /* ============================================================
@@ -280,7 +278,7 @@
     }
     .form-card h3 { font-family: var(--font-display); font-size: 1.45rem; }
     .f-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
-    .f-lbl { display: block; font-size: 13.5px; font-weight: 700; color: var(--dd-ink); margin-bottom: 5px; }
+    .f-lbl { display: block; font-size: 14px; font-weight: 700; color: var(--dd-ink); margin-bottom: 6px; }
     .f-inp {
       width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 12px;
       background: #FFFFFF; border: 1.5px solid #8A998F; color: var(--dd-ink);
@@ -310,11 +308,11 @@
       padding: 46px 0 32px; border-top: 3px solid var(--dd-emerald);
     }
     .footer-grid { display: grid; grid-template-columns: 1fr; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-    .footer-h { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #86EFAC; margin-bottom: 10px; }
+    .footer-h { font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #86EFAC; margin-bottom: 10px; }
     .footer-ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
     .footer-ul a { display: inline-flex; align-items: center; min-height: 36px; }
     .footer-ul a:hover { color: #86EFAC; text-decoration: underline; }
-    .footer-bottom { margin-top: 20px; font-size: 12.5px; color: rgba(255, 255, 255, 0.7); display: flex; flex-direction: column; gap: 6px; }
+    .footer-bottom { margin-top: 20px; font-size: 14px; color: rgba(255, 255, 255, 0.78); display: flex; flex-direction: column; gap: 6px; }
 
     @media (min-width: 640px) {
       .f-grid-2 { grid-template-columns: 1fr 1fr; }
@@ -410,8 +408,8 @@
 
         <!-- 3D Dinosaur Mascot Featured Above the Fold -->
         <div class="dino-stage">
-          <div class="dino-phone-hero">
-            <img src="./assets/dino_shot_1.webp" width="540" height="960" fetchpriority="high" alt="Mascota dinosaurio 3D de DinoDrivers con gorra naranja manejando en la pantalla oficial de la app" />
+          <div class="dino-mascot-frame">
+            <img src="./assets/dino_mascot_hero.webp" width="720" height="720" fetchpriority="high" alt="Mascota dinosaurio verde 3D de DinoDrivers con gorra naranja manejando su vehículo" />
           </div>
           <div class="dino-badge-bar">
             <span class="dino-pill"><strong>1 App · 2 Roles:</strong> Pasajero o Conductor</span>
@@ -622,8 +620,8 @@
         <div>
           <div class="footer-h">Legal</div>
           <ul class="footer-ul">
-            <li><a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer">Política de Privacidad (Google Play) ↗</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer">Ficha oficial en Google Play ↗</a></li>
+            <li><a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" style="white-space:nowrap">Política de Privacidad&nbsp;↗</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" style="white-space:nowrap">Ficha Google Play&nbsp;↗</a></li>
           </ul>
         </div>
 
