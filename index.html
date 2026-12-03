@@ -402,6 +402,18 @@
     .footer-ul a:hover { color: #86EFAC; text-decoration: underline; }
     .footer-bottom { margin-top: 20px; font-size: 14px; color: rgba(255, 255, 255, 0.78); display: flex; flex-direction: column; gap: 6px; }
 
+    .chk-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; font-size: 13.5px; color: var(--dd-body); cursor: pointer; }
+    .chk-row input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--dd-emerald); flex-shrink: 0; }
+    .dd-modal-bg { position: fixed; inset: 0; z-index: 300; background: rgba(18, 24, 20, 0.78); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .dd-modal-bg.open { display: flex; }
+    .dd-modal { width: 100%; max-width: 620px; max-height: 86vh; overflow-y: auto; background: #FFFFFF; color: var(--dd-ink); border-radius: 20px; padding: 24px; box-shadow: 0 28px 60px rgba(0,0,0,0.45); }
+    .dd-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--dd-line); }
+    .dd-modal-head h3 { font-family: var(--font-display); font-size: 1.35rem; }
+    .dd-modal-close { width: 44px; height: 44px; border-radius: 50%; background: var(--dd-surface); font-size: 18px; font-weight: 700; color: var(--dd-ink); }
+    .dd-modal-body { margin-top: 14px; font-size: 14.5px; color: var(--dd-body); display: flex; flex-direction: column; gap: 10px; line-height: 1.6; }
+    .footer-ul button { display: inline-flex; align-items: center; min-height: 36px; text-align: left; }
+    .footer-ul button:hover { color: #86EFAC; text-decoration: underline; }
+
     @media (min-width: 640px) {
       .f-grid-2 { grid-template-columns: 1fr 1fr; }
       .trust-grid { grid-template-columns: repeat(2, 1fr); }
@@ -659,6 +671,11 @@
                 </div>
               </div>
 
+              <label class="chk-row">
+                <input id="dd-consent" type="checkbox" required />
+                <span>Acepto enviar estos datos para mi postulación conforme a la <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;color:var(--dd-emerald-dark)">Política de Privacidad</a>.</span>
+              </label>
+
               <div id="dd-form-msg" class="form-msg" role="status" aria-live="polite"></div>
 
               <button type="submit" class="btn btn-primary btn-full" style="margin-top:14px">
@@ -721,7 +738,9 @@
           <div class="footer-h">Legal</div>
           <ul class="footer-ul">
             <li><a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" style="white-space:nowrap">Política de Privacidad&nbsp;↗</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" style="white-space:nowrap">Ficha Google Play&nbsp;↗</a></li>
+            <li><button type="button" data-legal="terminos">Términos y Cancelaciones</button></li>
+            <li><button type="button" data-legal="cookies">Política de Cookies</button></li>
+            <li><button type="button" data-legal="datos">Eliminación de Datos</button></li>
           </ul>
         </div>
 
@@ -741,6 +760,17 @@
       </div>
     </div>
   </footer>
+
+  <!-- LEGAL MODAL -->
+  <div id="dd-modal-bg" class="dd-modal-bg" role="dialog" aria-modal="true" aria-labelledby="dd-modal-title" aria-hidden="true">
+    <div class="dd-modal">
+      <div class="dd-modal-head">
+        <h3 id="dd-modal-title">Aviso Legal</h3>
+        <button type="button" id="dd-modal-close" class="dd-modal-close" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div id="dd-modal-body" class="dd-modal-body"></div>
+    </div>
+  </div>
 
   <script>
     /* CONFIGURACION: Reemplazar con el numero WhatsApp oficial de DinoDrivers (ej. "584141234567") */
@@ -782,9 +812,10 @@
       const phone = document.getElementById("dd-phone").value.trim();
       const model = document.getElementById("dd-model").value.trim();
 
-      if (!name || !city || !phone || !model) {
+      const consent = document.getElementById("dd-consent").checked;
+      if (!name || !city || !phone || !model || !consent) {
         msgEl.className = "form-msg err";
-        msgEl.textContent = "Completa nombre, ciudad, teléfono WhatsApp y modelo/año del vehículo.";
+        msgEl.textContent = "Completa todos los campos obligatorios y marca la casilla de aceptación de privacidad.";
         return;
       }
 
@@ -800,6 +831,51 @@
         window.location.href = `mailto:dinodrivers2024@gmail.com?subject=${encodeURIComponent("Postulación Dinoconductor — " + name)}&body=${encodeURIComponent(text)}`;
       }
     });
+
+    /* Legal Modals */
+    const LEGAL_DINO = {
+      terminos: {
+        title: "Términos de Uso y Cancelaciones — DinoDrivers",
+        body: [
+          "DinoDrivers conecta pasajeros con conductores registrados en carro o moto mediante la aplicación oficial disponible en Google Play y App Store.",
+          "La tarifa es propuesta por el pasajero y acordada antes de iniciar el traslado. Si necesitas cancelar un viaje antes de que inicie o reportar un cobro/incidente, puedes gestionarlo desde la app o escribir a dinodrivers2024@gmail.com.",
+          "Para postularse como Dinoconductor se requiere contar con documentación vehicular y licencia de conducir vigente."
+        ]
+      },
+      cookies: {
+        title: "Política de Cookies",
+        body: [
+          "Este portal informativo de DinoDrivers NO instala cookies propias de rastreo, analítica ni publicidad.",
+          "Solo se cargan fuentes tipográficas para la visualización del sitio. Al abrir enlaces externos (Google Play, App Store o Instagram), aplican las políticas de cada plataforma."
+        ]
+      },
+      datos: {
+        title: "Eliminación de Datos",
+        body: [
+          "Según la declaración oficial de seguridad de datos de DinoDrivers en Google Play (com.dino.riders.app), tus datos viajan cifrados en tránsito y tienes derecho a solicitar su eliminación.",
+          "Para solicitar la eliminación de tu cuenta o datos personales, escribe a dinodrivers2024@gmail.com indicando el correo o número asociado a tu cuenta."
+        ]
+      }
+    };
+    const mBg = document.getElementById("dd-modal-bg");
+    const mTitle = document.getElementById("dd-modal-title");
+    const mBody = document.getElementById("dd-modal-body");
+    function openDinoLegal(k) {
+      const d = LEGAL_DINO[k]; if (!d) return;
+      mTitle.textContent = d.title;
+      mBody.innerHTML = d.body.map(t => `<p>${t}</p>`).join("");
+      mBg.classList.add("open"); mBg.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      document.getElementById("dd-modal-close").focus();
+    }
+    function closeDinoLegal() {
+      mBg.classList.remove("open"); mBg.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    }
+    document.querySelectorAll("[data-legal]").forEach(b => b.addEventListener("click", () => openDinoLegal(b.dataset.legal)));
+    document.getElementById("dd-modal-close").addEventListener("click", closeDinoLegal);
+    mBg.addEventListener("click", (e) => { if (e.target === mBg) closeDinoLegal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDinoLegal(); });
   </script>
 </body>
 </html>
