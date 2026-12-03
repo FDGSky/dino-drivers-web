@@ -11,7 +11,7 @@
   <meta property="og:description" content="Viaja en carro o moto con DinoDrivers o conéctate como Dinoconductor desde la misma app." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* Balanced palette: crisp white + neutral charcoal + emerald & cap-orange accents ONLY */
@@ -28,6 +28,7 @@
       --dd-muted: #526056;
       --dd-line: #C9D5CC;
       --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
       --font-sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -145,59 +146,127 @@
     }
 
     /* ============================================================
-       HERO: Crisp White + 3D Dinosaur Mascot Front-and-Center
+       HERO: Surreal Sky + Editorial Serif/Sans + 3D Grassy Hill
        ============================================================ */
     .dd-hero {
-      background: var(--dd-bg);
-      padding: 36px 0 52px;
-      border-bottom: 1px solid var(--dd-line);
+      position: relative;
+      background: linear-gradient(180deg, #98CDF5 0%, #B3DCF9 34%, #D2ECFD 68%, #47A91D 100%);
+      color: #0B120C;
+      padding: 20px 0 0;
+      overflow: hidden;
     }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px;
-      background: var(--dd-emerald-soft); color: var(--dd-emerald-dark);
-      font-family: var(--font-sans); font-size: 13px; font-weight: 700;
-      letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 14px;
+    .hero-sky-copy {
+      position: relative;
+      z-index: 3;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+      text-align: center;
+    }
+    .hero-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: clamp(10px, 2.7vw, 12px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0F2314;
+      opacity: 0.85;
+      margin-bottom: 22px;
+      white-space: nowrap;
     }
     .hero-h1 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #09110A;
+      margin: 0 auto;
+    }
+    .hero-h1-serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 7vw, 4.7rem);
+      line-height: 0.94;
+      letter-spacing: -0.01em;
+      color: #0B140C;
+    }
+    .hero-h1-sans {
       font-family: var(--font-display);
-      font-size: clamp(2.3rem, 8.6vw, 4.15rem);
-      font-weight: 800; line-height: 0.98; letter-spacing: -0.012em;
-      color: var(--dd-ink);
+      font-weight: 800;
+      font-size: clamp(2.5rem, 8.2vw, 5.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+      color: #09110A;
+      margin-top: -2px;
     }
-    .hero-h1 span { color: var(--dd-emerald); }
-    .hero-sub { margin-top: 16px; font-size: clamp(1rem, 3.6vw, 1.14rem); color: var(--dd-body); max-width: 520px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .hero-sub {
+      margin: 12px auto 0;
+      font-size: clamp(0.98rem, 3.2vw, 1.15rem);
+      font-weight: 500;
+      color: #162B1A;
+      max-width: 520px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .btn-sky-glass {
+      background: rgba(255, 255, 255, 0.84);
+      color: #0B140C;
+      border: 1.5px solid rgba(11, 20, 12, 0.22);
+      backdrop-filter: blur(8px);
+    }
+    .btn-sky-glass:hover {
+      background: #FFFFFF;
+      border-color: #0B140C;
+      transform: translateY(-1px);
+    }
     .hero-stores {
-      margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px;
-      font-size: 13.5px; color: var(--dd-muted);
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #16301B;
     }
-    .hero-stores a { font-weight: 700; color: var(--dd-ink); text-decoration: underline; text-underline-offset: 3px; }
-    .hero-stores a:hover { color: var(--dd-emerald); }
+    .hero-stores a {
+      font-weight: 700;
+      color: #09110A;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .hero-stores a:hover { color: var(--dd-emerald-dark); }
 
-    /* 3D Dino Hero Showcase */
-    .dino-stage {
-      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    /* Seamless 3D Grassy Hill & Sculpted DD Medallion Stage */
+    .hero-hill-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin-top: -18px;
+      line-height: 0;
+      pointer-events: none;
     }
-    .dino-mascot-frame {
-      width: min(440px, 92vw);
-      border-radius: 32px;
-      overflow: hidden;
-      background: #F6F5F1;
-      border: 1.5px solid var(--dd-line);
-      box-shadow: 0 28px 54px -26px rgba(18, 24, 20, 0.24);
+    .hero-hill-stage img {
+      width: 100%;
+      max-height: 620px;
+      object-fit: cover;
+      object-position: center bottom;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.92) 22%, #000 34%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.92) 22%, #000 34%);
     }
-    .dino-mascot-frame img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-    .dino-badge-bar {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-      font-size: 12.5px; font-weight: 600; color: var(--dd-body);
+    @media (min-width: 920px) {
+      .hero-hill-stage { margin-top: -115px; }
+      .hero-hill-stage img { max-height: 680px; }
     }
-    .dino-pill {
-      padding: 6px 12px; border-radius: 999px;
-      background: var(--dd-surface); border: 1px solid var(--dd-line);
-    }
-    .dino-pill strong { color: var(--dd-orange); }
 
     /* Shared sections */
     .section { padding: 56px 0; }
@@ -379,43 +448,43 @@
   </div>
 
   <main id="contenido">
-    <!-- HERO: Single objective (Download App) + 3D Dinosaur Mascot front-and-center -->
+    <!-- HERO: Surreal Sky + Editorial Serif/Sans + 3D Grassy Hill -->
     <section id="inicio" class="dd-hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="hero-tag">App de movilidad · Carro &amp; Moto</span>
-          <h1 class="hero-h1">Pide tu viaje y <span>propón tu tarifa.</span></h1>
-          <p class="hero-sub">
-            Elige carro o moto desde la aplicación de DinoDrivers, revisa la referencia del recorrido y envía tu propuesta directamente a conductores cercanos.
-          </p>
-
-          <div class="hero-ctas">
-            <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Descargar App ↗
-            </a>
-            <a href="#conductores" class="btn btn-secondary">
-              Ser Dinoconductor
-            </a>
-          </div>
-
-          <div class="hero-stores">
-            <span>Disponible gratis en:</span>
-            <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer">Google Play (Android)</a>
-            <span>·</span>
-            <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer">App Store (iOS)</a>
-          </div>
+      <div class="hero-sky-copy">
+        <div class="hero-meta-bar" aria-hidden="true">
+          <span>CARRO &amp; MOTO</span>
+          <span>@DINODRIVERSAPP</span>
+          <span>ANDROID &amp; IOS</span>
         </div>
 
-        <!-- 3D Dinosaur Mascot Featured Above the Fold -->
-        <div class="dino-stage">
-          <div class="dino-mascot-frame">
-            <img src="./assets/dino_mascot_hero.webp" width="720" height="720" fetchpriority="high" alt="Mascota dinosaurio verde 3D de DinoDrivers con gorra naranja manejando su vehículo" />
-          </div>
-          <div class="dino-badge-bar">
-            <span class="dino-pill"><strong>1 App · 2 Roles:</strong> Pasajero o Conductor</span>
-            <span class="dino-pill">Android &amp; iOS</span>
-          </div>
+        <h1 class="hero-h1">
+          <span class="hero-h1-serif">Pide tu viaje,</span>
+          <span class="hero-h1-sans">propón tu tarifa.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Muévete en carro o moto con conductores registrados · Tú eliges el precio en la app.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Descargar App ↗
+          </a>
+          <a href="#conductores" class="btn btn-sky-glass">
+            Ser Dinoconductor
+          </a>
         </div>
+
+        <div class="hero-stores">
+          <span>Disponible gratis en:</span>
+          <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer">Google Play</a>
+          <span>·</span>
+          <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer">App Store</a>
+        </div>
+      </div>
+
+      <div class="hero-hill-stage">
+        <img src="./assets/dino_sky_hill_hero.webp" width="1376" height="768" fetchpriority="high" alt="Emblema 3D escultórico verde de DinoDrivers y mascota dinosaurio manejando sobre una colina de césped bajo cielo azul" />
       </div>
     </section>
 
