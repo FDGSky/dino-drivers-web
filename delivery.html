@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DinoDrivers Delivery y Entregas — Dinodrivers C.A.</title>
+  <meta name="description" content="Conoce los canales oficiales de entregas de DinoDrivers Delivery y su alianza local para mandaditos y compras.">
+  <meta name="theme-color" content="#169C46">
+  <link rel="icon" href="./assets/dino_logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #169C46; --green-dark: #127B37; --green-soft: #E9F6EB; --green-mint: #6CE47D;
+      --forest: #0B1A0F; --ink: #0F1D13; --ink-2: #283A2D; --muted: #4A5C4F;
+      --white: #FFFFFF; --surface: #F4F7F4; --border: #DCE4DD;
+      --radius-md: 18px; --radius-lg: 24px; --radius-pill: 999px;
+      --max: 1180px;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--ink); background: var(--white); overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; font-size: 15px; }
+    .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; }
+    .brand img { width: 42px; height: 42px; border-radius: 11px; }
+    .brand strong { font-family: var(--font-display); font-size: 18px; display: block; line-height: 1.1; }
+    .brand span { font-size: 13.5px; color: var(--green-dark); font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a { padding: 9px 14px; border-radius: var(--radius-pill); color: var(--ink-2); font-size: 15px; font-weight: 600; }
+    .nav-links a:hover, .nav-links a.active { background: var(--green-soft); color: var(--green-dark); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border-radius: var(--radius-pill); font-size: 15px; font-weight: 800; border: 0; cursor: pointer; white-space: nowrap; }
+    .btn-primary { background: var(--green); color: var(--white); }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-dark { background: var(--forest); color: var(--white); }
+    .menu-toggle { display: none; width: 44px; height: 44px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--white); align-items: center; justify-content: center; cursor: pointer; }
+    .mobile-drawer { display: none; background: var(--white); padding: 14px 24px 20px; border-top: 1px solid var(--border); }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a { display: flex; align-items: center; min-height: 46px; font-weight: 600; border-bottom: 1px solid var(--border); }
+    .mobile-drawer a:last-child { border-bottom: 0; margin-top: 12px; }
+
+    .hero { padding: 126px 0 70px; background: linear-gradient(180deg, #EBF8EE 0%, #FFFFFF 100%); text-align: center; }
+    .hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.25rem, 4.4vw, 3.45rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 auto 14px; max-width: 780px; }
+    .hero h1 span { color: var(--green); }
+    .hero p { font-size: 17.5px; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+    .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    section.opts { padding: 52px 0 68px; }
+    .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 30px; display: flex; flex-direction: column; gap: 12px; }
+    .card h2 { font-family: var(--font-display); font-size: 24px; margin: 0; }
+    .card p { font-size: 15.5px; color: var(--muted); margin: 0 0 8px; flex: 1; }
+
+    .site-footer { background: var(--forest); color: #A7C2AE; padding: 32px 0; font-size: 14px; }
+    .foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .foot-links a:hover { color: var(--green-mint); text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .cards-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .header-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="42" height="42">
+        <div><strong>DinoDrivers</strong><span>Delivery y Entregas</span></div>
+      </a>
+      <nav class="nav-links" aria-label="Navegación">
+        <a href="./index.html">Inicio</a>
+        <a href="./viajar.html">Viajar</a>
+        <a href="./conductores.html">Dinoconductores</a>
+        <a href="./delivery.html" class="active">Delivery</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="./index.html#app" class="btn btn-primary header-cta">Descargar App</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="./index.html">Inicio</a>
+      <a href="./viajar.html">Viajar</a>
+      <a href="./conductores.html">Dinoconductores</a>
+      <a href="./delivery.html">Delivery</a>
+      <a href="./index.html#app" class="btn btn-primary" style="justify-content:center;">Descargar App</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Entregas y envíos con <span>DinoDrivers Delivery.</span></h1>
+        <p>Conecta con nuestros canales oficiales de entregas o solicita mandaditos y compras locales en Barinas junto a nuestro aliado.</p>
+        <div class="hero-btns">
+          <a href="https://www.instagram.com/dinodriversdelivery/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Seguir @dinodriversdelivery ↗</a>
+          <a href="https://fdgsky.github.io/rappi-drivers-web/mandadito.html" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Pedir Mandadito en Barinas ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="opts">
+      <div class="wrap cards-2">
+        <article class="card">
+          <h2>Cuenta oficial @dinodriversdelivery</h2>
+          <p>Entérate de novedades, cobertura y disponibilidad de entregas directamente en nuestra cuenta verificada de Instagram o escribiendo a soporte oficial.</p>
+          <div><a href="https://www.instagram.com/dinodriversdelivery/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Abrir Instagram ↗</a></div>
+        </article>
+        <article class="card">
+          <h2>Mandaditos y Compras en Barinas</h2>
+          <p>Para mandaditos rápidos, compras en farmacias y supermercados o entregas a agencias nacionales en Barinas, cotiza directamente con nuestro aliado Rappi Drivers.</p>
+          <div><a href="https://fdgsky.github.io/rappi-drivers-web/mandadito.html" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Ir a Rappi Drivers ↗</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-row">
+      <span>© 2026 Dinodrivers C.A. · Soporte: dinodrivers2024@gmail.com</span>
+      <div class="foot-links">
+        <a href="./index.html">Inicio</a>
+        <a href="./viajar.html">Viajar</a>
+        <a href="./conductores.html">Dinoconductores</a>
+        <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer">Privacidad ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('mobileDrawer').classList.toggle('open'));
+  </script>
+</body>
+</html>
