@@ -1,629 +1,1470 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-VE">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#98CDF5" />
-  <title>DinoDrivers — Pide tu viaje y propón tu tarifa</title>
-  <meta name="description" content="Descarga DinoDrivers en Android o iOS. Viaja en carro o moto y propón tu tarifa personalizada desde la misma app." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="DinoDrivers — Pide tu viaje y propón tu tarifa" />
-  <meta property="og:description" content="Viaja en carro o moto con DinoDrivers o conéctate como Dinoconductor desde la misma app." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DinoDrivers — Pide tu viaje en carro o moto y propón tu tarifa</title>
+  <meta name="description" content="DinoDrivers es tu app de movilidad urbana en carro o moto. Descárgala en Google Play y App Store o regístrate como Dinoconductor.">
+  <meta name="theme-color" content="#198729">
+  <link rel="icon" href="./assets/dino_logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-forest: #08100A;
-      --bg-forest-2: #101B13;
-      --bone: #F6F5F0;
-      --emerald: #198729;
-      --emerald-dark: #11681E;
-      --lime: #86EFAC;
-      --orange: #EA580C;
-      --ink-dark: #0D160F;
-      --body-dark: #37453A;
-      --muted-dark: #5C6B5F;
-      --ink-light: #F4F6F3;
-      --muted-light: #96A69A;
-      --line-light: rgba(244, 246, 243, 0.13);
-      --line-light-strong: rgba(244, 246, 243, 0.28);
-      --line-dark: rgba(13, 22, 15, 0.14);
-      --line-dark-strong: rgba(13, 22, 15, 0.32);
-      --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: "Instrument Serif", Georgia, serif;
-      --font-sans: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+      --green: #198729;
+      --green-dark: #12691F;
+      --green-soft: #E9F6EB;
+      --green-mint: #6CE47D;
+      --forest: #0B1A0F;
+      --forest-card: #132819;
+      --forest-border: rgba(255, 255, 255, 0.14);
+      --ink: #101C13;
+      --ink-2: #2B3B2F;
+      --muted: #4D5E52;
+      --white: #FFFFFF;
+      --surface: #F4F7F4;
+      --border: #DCE4DD;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 4px 16px rgba(11, 26, 15, 0.06);
+      --shadow-md: 0 14px 36px rgba(11, 26, 15, 0.10);
+      --shadow-lg: 0 24px 60px rgba(11, 26, 15, 0.15);
+      --max: 1200px;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: var(--font-sans);
-      background: var(--bone);
-      color: var(--ink-dark);
-      line-height: 1.58;
-      overflow-x: clip;
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--white);
+      overflow-x: hidden;
     }
-    body.modal-open { overflow: hidden; }
-    img, svg { display: block; max-width: 100%; }
-    img { height: auto; }
+    img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; text-decoration: none; }
-    input, select, textarea { font-family: inherit; font-size: 16px; color: inherit; }
-    button { font-family: inherit; font-size: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+    button, input, select { font-family: inherit; font-size: 15px; }
 
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--emerald);
-      outline-offset: 3px;
+    :focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 2px;
     }
-    .on-dark a:focus-visible, .on-dark button:focus-visible { outline-color: var(--lime); }
+    .on-dark :focus-visible, .site-footer :focus-visible {
+      outline-color: var(--green-mint);
+    }
 
     .skip-link {
-      position: absolute; left: -999px; top: 10px; z-index: 600;
-      background: var(--bg-forest); color: #FFFFFF; padding: 10px 16px; border-radius: 999px; font-weight: 700;
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 999;
+      background: var(--forest);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 14px;
     }
-    .skip-link:focus { left: 14px; }
+    .skip-link:focus { left: 16px; }
 
-    .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 22px; }
-    section[id] { scroll-margin-top: 28px; }
-
-    /* ============================================================
-       HERO: FULL-BLEED LUMINOUS SKY FROM Y=0 + 3D GRASSY HILL (LUMA + PINTEREST)
-       ============================================================ */
-    .sky-hero {
-      position: relative;
-      min-height: 100svh;
-      background: linear-gradient(180deg, #8EC7F3 0%, #B0DBFA 38%, #D6EEFE 72%, #3FA118 100%);
-      color: #09120A;
-      display: grid;
-      grid-template-rows: auto auto 1fr;
-      padding-top: clamp(18px, 3vw, 30px);
-      overflow: hidden;
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    .sky-corners {
-      position: relative; z-index: 4;
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
-      padding: 0 clamp(18px, 4vw, 48px);
+    /* ===== HEADER (Bolt / Uber / Ridery Crisp White Sticky Bar) ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    .sc-blk { display: flex; flex-direction: column; gap: 2px; }
-    .sc-blk.right { text-align: right; align-items: flex-end; }
-    .sc-k { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(9, 18, 10, 0.62); }
-    .sc-v { font-size: 13.5px; font-weight: 700; color: #09120A; }
-
-    .sky-center {
-      position: relative; z-index: 4;
-      text-align: center;
-      max-width: 920px;
-      margin: 18px auto 0;
-      padding: 0 18px;
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 74px;
     }
-    .hero-h1 { display: flex; flex-direction: column; align-items: center; }
-    .hero-serif {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      font-size: clamp(2.6rem, 7.2vw, 5.2rem);
-      line-height: 0.92;
-      color: #09120A;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
     }
-    .hero-sans {
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(2.7rem, 8.6vw, 5.9rem);
-      line-height: 0.92;
-      letter-spacing: -0.025em;
-      color: #09120A;
-      margin-top: -2px;
+      font-size: 19px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
     }
-    .hero-sub {
-      margin: 14px auto 0;
-      font-size: clamp(0.98rem, 2.8vw, 1.15rem);
-      font-weight: 500;
-      color: #162E1B;
-      max-width: 500px;
+    .brand-sub {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--green);
     }
 
-    .store-row {
-      margin-top: 20px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .store-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      min-height: 44px; padding: 9px 18px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(9, 18, 10, 0.14);
-      color: #09120A; font-size: 14px; font-weight: 700;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 10px 24px -12px rgba(9, 18, 10, 0.3);
-      transition: transform 0.2s ease, background-color 0.2s ease;
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-2);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    .store-pill:hover { background: #FFFFFF; transform: translateY(-2px); }
-    .store-pill svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .nav-links a:hover { background: var(--surface); color: var(--green); }
 
-    .hill-stage {
-      position: relative; z-index: 2;
-      align-self: end;
-      width: 100%;
-      line-height: 0;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--green);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--green-dark); box-shadow: 0 8px 22px rgba(25, 135, 41, 0.28); }
+    .btn-outline {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 14px 24px 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-drawer a:last-child { border-bottom: 0; margin-top: 12px; }
+
+    /* ===== HERO (Uber / Bolt / inDrive Split Conversion Hero) ===== */
+    .hero {
+      padding: 40px 0 64px;
+      background: linear-gradient(180deg, #F6FBF7 0%, #FFFFFF 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.2rem, 4.1vw, 3.35rem);
+      line-height: 1.09;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+    .hero h1 .accent { color: var(--green); }
+    .hero-lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 540px;
+    }
+
+    /* Ride Launcher Card (Uber / Bolt / inDrive style) */
+    .ride-widget {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+    .ride-modes {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .ride-mode {
+      min-height: 42px;
+      padding: 8px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ride-mode.active {
+      background: var(--forest);
+      color: var(--white);
+    }
+    .route-stack {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .route-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .route-dot {
+      position: absolute;
+      left: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
       pointer-events: none;
-      margin-top: 8px;
-      padding-bottom: 66px;
-      background: linear-gradient(180deg, transparent 58%, #287512 88%, #1E5F0D 100%);
     }
-    .hill-stage img {
+    .route-dot.dest {
+      border-radius: 3px;
+      background: var(--forest);
+    }
+    .route-field input {
       width: 100%;
-      min-height: 310px;
-      max-height: 580px;
+      min-height: 48px;
+      padding: 11px 14px 11px 38px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .route-field input:focus {
+      background: var(--white);
+      border-color: var(--green);
+      outline: none;
+    }
+    .route-field input::placeholder { color: #5C6D60; }
+
+    .ride-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ride-note {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .ride-go {
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 13px;
+      border: 0;
+      background: var(--green);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+    .ride-go:hover { background: var(--green-dark); }
+    .ride-hint {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--green-dark);
+      min-height: 0;
+    }
+
+    .stores-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 50px;
+      padding: 8px 18px;
+      border-radius: 14px;
+      background: var(--forest);
+      color: var(--white);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .store-btn:hover { background: #183620; transform: translateY(-1px); }
+    .store-btn small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.82;
+      line-height: 1.1;
+    }
+    .store-btn span {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    /* Hero Visual — Prominent 3D Dinosaur + DD Medallion */
+    .hero-visual {
+      position: relative;
+    }
+    .hero-showcase {
+      border-radius: 28px;
+      overflow: hidden;
+      border: 3px solid var(--white);
+      box-shadow: var(--shadow-lg);
+      background: #DDF3FF;
+      aspect-ratio: 1376 / 900;
+    }
+    .hero-showcase img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      object-position: 54% bottom;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.92) 18%, #000 30%, #000 92%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.92) 18%, #000 30%, #000 92%, transparent 100%);
-      animation: hillBreath 7s ease-in-out infinite;
+      object-position: center;
     }
-    @keyframes hillBreath {
-      0%, 100% { transform: translate3d(0, 0px, 0) scale(1); }
-      50% { transform: translate3d(0, -6px, 0) scale(1.008); }
+    .hero-badge-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-2);
     }
-    @media (min-width: 1024px) {
-      .hill-stage { margin-top: -42px; padding-bottom: 0; background: none; }
-      .hill-stage img {
-        min-height: 0; max-height: 580px; object-position: center bottom;
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.92) 20%, #000 32%);
-        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.92) 20%, #000 32%);
-      }
-    }
-    @media (min-width: 1600px) {
-      .hill-stage { margin-top: 6px; }
-      .hill-stage img { max-height: 700px; }
-    }
+    .hero-badge-bar strong { color: var(--green-dark); }
 
-    /* ============================================================
-       FLOATING BOTTOM STUDIO PILL DOCK (LUMA SIGNATURE NAV)
-       ============================================================ */
-    .dock-wrap {
-      position: fixed; left: 0; right: 0;
-      bottom: max(18px, env(safe-area-inset-bottom));
-      z-index: 220;
-      display: flex; justify-content: center; padding: 0 14px; pointer-events: none;
-    }
-    .dock {
-      pointer-events: auto;
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 7px 6px 12px; border-radius: 999px;
-      background: rgba(8, 16, 10, 0.88);
-      border: 1px solid rgba(134, 239, 172, 0.24);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
-    }
-    .dock-brand {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding-right: 10px; border-right: 1px solid var(--line-light);
-      font-family: var(--font-display); font-size: 15px; font-weight: 800; color: #FFFFFF; white-space: nowrap;
-    }
-    .dock-brand img { width: 24px; height: 24px; border-radius: 6px; }
-    .dock-links { display: none; align-items: center; gap: 2px; padding: 0 4px; }
-    .dock-links a {
-      font-size: 13px; font-weight: 500; color: rgba(244, 246, 243, 0.8);
-      padding: 9px 12px; border-radius: 999px; transition: color 0.2s ease, background-color 0.2s ease;
-    }
-    .dock-links a:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
-    .dock-cta {
-      display: inline-flex; align-items: center; gap: 6px;
-      min-height: 40px; padding: 0 18px; border-radius: 999px;
-      background: var(--lime); color: var(--bg-forest);
-      font-size: 13px; font-weight: 700; white-space: nowrap;
-      transition: background-color 0.2s ease;
-    }
-    .dock-cta:hover { background: #FFFFFF; }
-    .dock-burger {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1); color: #FFFFFF;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-
-    .dd-drawer {
-      position: fixed; inset: 0; z-index: 280;
-      background: rgba(8, 16, 10, 0.97); backdrop-filter: blur(18px);
-      display: none; flex-direction: column; justify-content: space-between; padding: 26px; color: #FFFFFF;
-    }
-    .dd-drawer.open { display: flex; }
-    .drawer-nav { display: flex; flex-direction: column; margin-top: 24px; }
-    .drawer-nav a {
-      font-family: var(--font-serif); font-style: italic; font-size: 34px;
-      padding: 14px 0; border-bottom: 1px solid var(--line-light); color: #FFFFFF;
-    }
-
-    /* ============================================================
-       SHARED EDITORIAL BANDS
-       ============================================================ */
-    .sec { padding: clamp(68px, 9vw, 112px) 0; }
-    .band-dark { background: var(--bg-forest); color: var(--ink-light); }
-    .band-bone { background: var(--bone); color: var(--ink-dark); border-top: 1px solid var(--line-dark); }
-
+    /* ===== COMMON SECTIONS ===== */
+    section { padding: 64px 0; }
     .sec-head {
-      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px;
-      padding-bottom: 24px; margin-bottom: 40px;
+      margin-bottom: 32px;
+      max-width: 680px;
     }
-    .band-dark .sec-head { border-bottom: 1px solid var(--line-light); }
-    .band-bone .sec-head { border-bottom: 1px solid var(--line-dark); }
-
-    .kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
-    .band-dark .kicker { color: var(--lime); }
-    .band-bone .kicker { color: var(--emerald-dark); }
-
-    .sec-h2 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.45rem); font-weight: 800; line-height: 1.03; letter-spacing: -0.02em; }
-    .sec-h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.12em; }
-    .band-dark .sec-h2 em { color: var(--lime); }
-
-    /* ============================================================
-       SECTION 2: LA APP (DARK OBSIDIAN-FOREST GALLERY — ZERO WHITE BOXES!)
-       ============================================================ */
-    .app-stage-grid { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: center; }
-    .phone-wrap { display: flex; justify-content: center; }
-    .phone-bezel {
-      width: min(290px, 78vw); padding: 8px; border-radius: 34px;
-      background: #142218; border: 1px solid var(--line-light-strong);
-      box-shadow: 0 34px 66px rgba(0, 0, 0, 0.72);
+    .sec-head h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
     }
-    .phone-bezel img { width: 100%; border-radius: 26px; }
-
-    .step-index { border-top: 1px solid var(--line-light); }
-    .step-row {
-      width: 100%; text-align: left; padding: 22px 0;
-      border-bottom: 1px solid var(--line-light);
-      display: grid; grid-template-columns: 42px 1fr; gap: 14px; align-items: start;
-      opacity: 0.62; transition: opacity 0.22s ease, padding-left 0.25s ease;
-    }
-    .step-row:hover { opacity: 0.92; padding-left: 6px; }
-    .step-row.active { opacity: 1; padding-left: 6px; }
-    .step-num { font-family: var(--font-serif); font-style: italic; font-size: 22px; color: var(--lime); line-height: 1.1; }
-    .step-row strong { display: block; font-size: 19px; font-weight: 700; color: #FFFFFF; line-height: 1.2; }
-    .step-row span { display: block; font-size: 14.5px; color: var(--muted-light); margin-top: 5px; }
-
-    .tariff-note {
-      margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line-light);
-      font-size: 14px; color: var(--muted-light); max-width: 780px;
-    }
-    .tariff-note strong { color: var(--ink-light); }
-
-    /* ============================================================
-       SECTION 3: CONFIANZA (SWISS 3-COLUMN HAIRLINE SPREAD)
-       ============================================================ */
-    .trust-cols { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line-dark); }
-    .trust-col { padding: 28px 0; border-bottom: 1px solid var(--line-dark); }
-    .trust-col h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--ink-dark); margin-bottom: 8px; }
-    .trust-col p { font-size: 14.5px; color: var(--body-dark); }
-    .trust-col a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: var(--emerald-dark); }
-
-    /* ============================================================
-       SECTION 4: DINOCONDUCTORES (ARCHITECTURAL SPLIT + UNDERLINED FORM)
-       ============================================================ */
-    .driver-split { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start; }
-    .driver-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line-dark); }
-    .perk-lines { list-style: none; margin-top: 22px; border-top: 1px solid var(--line-dark); }
-    .perk-lines li {
-      padding: 14px 0; border-bottom: 1px solid var(--line-dark);
-      font-size: 15px; color: var(--body-dark);
+    .sec-head p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
     }
 
-    .arch-form { display: flex; flex-direction: column; gap: 22px; }
-    .row-2 { display: grid; grid-template-columns: 1fr; gap: 22px; }
-    .f-lbl {
-      display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--muted-dark); margin-bottom: 6px;
+    /* ===== 3 SERVICE MODES (Bolt / Uber / Yango) ===== */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
     }
-    .f-line {
-      width: 100%; min-height: 46px; padding: 10px 2px;
-      background: transparent; border: 0; border-bottom: 1px solid var(--line-dark-strong);
-      color: var(--ink-dark); font-size: 15.5px; outline: none;
+    .mode-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
-    .f-line:focus { border-bottom-color: var(--emerald); }
-    .f-line::placeholder { color: #6B786E; }
-    .f-line option { background: var(--bone); color: var(--ink-dark); }
-    .chk-row { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--body-dark); cursor: pointer; }
-    .chk-row input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--emerald); flex-shrink: 0; }
-    .btn-emerald {
-      min-height: 50px; padding: 0 28px; border-radius: 999px;
-      background: var(--bg-forest); color: var(--lime); font-size: 14.5px; font-weight: 700;
-      width: fit-content; transition: background-color 0.2s ease, color 0.2s ease;
+    .mode-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--green);
     }
-    .btn-emerald:hover { background: var(--emerald); color: #FFFFFF; }
-    .form-msg { display: none; padding: 13px 16px; font-size: 14px; font-weight: 600; border-left: 3px solid transparent; }
-    .form-msg.err { display: block; background: #FEE2E2; color: #7F1D1D; border-left-color: #DC2626; }
-    .form-msg.ok { display: block; background: #DCFCE7; color: #14532D; border-left-color: #16A34A; }
+    .mode-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .mode-card h3 {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+    .mode-card p {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 20px;
+      flex: 1;
+    }
+    .mode-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+    .mode-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    /* FAQ & Footer */
-    .faq-list { border-top: 1px solid var(--line-dark); max-width: 820px; }
-    .faq-row { border-bottom: 1px solid var(--line-dark); }
-    .faq-row summary {
-      min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      font-size: 16px; font-weight: 600; color: var(--ink-dark); cursor: pointer; list-style: none; padding: 12px 0;
+    /* ===== DARK APP WALKTHROUGH (inDrive / Bolt Interactive Screens) ===== */
+    .app-sec {
+      background: var(--forest);
+      color: var(--white);
     }
-    .faq-row summary::-webkit-details-marker { display: none; }
-    .faq-row summary::after { content: "+"; font-size: 20px; color: var(--emerald-dark); }
-    .faq-row[open] summary::after { content: "−"; }
-    .faq-row p { padding-bottom: 18px; font-size: 14.5px; color: var(--body-dark); }
+    .app-sec .sec-head p { color: #C5D6C9; }
+    .app-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .step-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .step-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--forest-card);
+      border: 1.5px solid var(--forest-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .step-btn:hover { border-color: var(--green-mint); }
+    .step-btn.active {
+      background: rgba(25, 135, 41, 0.25);
+      border-color: var(--green-mint);
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--green);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-btn.active .step-num {
+      background: var(--green-mint);
+      color: var(--forest);
+    }
+    .step-btn strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+    .step-btn span {
+      display: block;
+      font-size: 14px;
+      color: #CBE0D0;
+      line-height: 1.45;
+    }
 
-    .dd-footer { background: var(--bg-forest); color: var(--ink-light); padding: 54px 0 110px; border-top: 1px solid var(--line-light); }
-    .f-grid { display: grid; grid-template-columns: 1fr; gap: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line-light); }
-    .f-h { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime); margin-bottom: 12px; }
-    .f-ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: rgba(244, 246, 243, 0.82); }
-    .f-ul a, .f-ul button { min-height: 34px; display: inline-flex; align-items: center; text-align: left; }
-    .f-ul a:hover, .f-ul button:hover { color: var(--lime); text-decoration: underline; }
-    .f-bot { margin-top: 22px; font-size: 13px; color: var(--muted-light); display: flex; flex-direction: column; gap: 6px; }
+    .honest-note {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid var(--green-mint);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #E3F1E6;
+      margin-bottom: 24px;
+    }
 
-    /* Legal Modal */
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 340; background: rgba(8, 16, 10, 0.86); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
+    .store-btn-light {
+      background: var(--white);
+      color: var(--forest);
     }
-    .modal-bg.open { display: flex; }
-    .modal-panel {
-      width: 100%; max-width: 600px; max-height: 86vh; overflow-y: auto;
-      background: var(--bone); color: var(--ink-dark); padding: 26px; border: 1px solid var(--line-dark);
-    }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line-dark); }
-    .modal-close { width: 42px; height: 42px; border: 1px solid var(--line-dark-strong); color: var(--ink-dark); font-size: 18px; }
-    .modal-body { margin-top: 16px; font-size: 14.5px; color: var(--body-dark); display: flex; flex-direction: column; gap: 12px; line-height: 1.65; }
+    .store-btn-light:hover { background: var(--green-soft); }
 
-    @media (min-width: 680px) {
-      .dock-links { display: inline-flex; }
-      .dock-burger { display: none; }
-      .row-2 { grid-template-columns: 1fr 1fr; }
-      .f-grid { grid-template-columns: repeat(2, 1fr); }
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
     }
-    @media (min-width: 960px) {
-      .app-stage-grid { grid-template-columns: 0.85fr 1.15fr; gap: 56px; }
-      .trust-cols { grid-template-columns: repeat(3, 1fr); }
-      .trust-col { padding: 32px 28px 32px 0; }
-      .trust-col:not(:first-child) { padding-left: 28px; border-left: 1px solid var(--line-dark); }
-      .driver-split { grid-template-columns: 0.92fr 1.08fr; gap: 56px; }
-      .f-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
-      .f-bot { flex-direction: row; justify-content: space-between; }
+    .phone-shell {
+      width: 286px;
+      max-width: 100%;
+      background: #060E08;
+      border-radius: 38px;
+      padding: 12px;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.48);
     }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .hill-stage img { animation: none !important; transform: none !important; }
-      *, *::before, *::after { transition: none !important; }
+    .phone-viewport {
+      border-radius: 26px;
+      overflow: hidden;
+      background: #102015;
+      aspect-ratio: 9 / 16;
+    }
+    .phone-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .shot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .shot-pill {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--forest-border);
+      background: var(--forest-card);
+      color: #DCECE0;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .shot-pill.active {
+      background: var(--green-mint);
+      color: var(--forest);
+      border-color: var(--green-mint);
+    }
+
+    /* ===== SAFETY & TRUST PILLARS ===== */
+    .trust-sec {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .trust-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+    .trust-card h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+    .trust-card p {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .trust-card a {
+      color: var(--green-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ===== SPLIT DRIVER RECRUITMENT (inDrive / Uber Driver style on light bg) ===== */
+    .driver-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 38px;
+      align-items: start;
+    }
+    .driver-photo {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      aspect-ratio: 16 / 10;
+      margin-bottom: 22px;
+      background: var(--surface);
+    }
+    .driver-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .driver-reqs {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .driver-reqs h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      margin: 0 0 10px;
+    }
+    .driver-reqs ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-2);
+      font-size: 15px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-card {
+      background: var(--white);
+      border: 2px solid var(--green);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .form-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      margin: 0 0 6px;
+    }
+    .form-card > p {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .inline-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--green-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .field input, .field select {
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #BFCBC1;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 15px;
+    }
+    .field input::placeholder { color: #5C6D60; }
+    .field input:focus, .field select:focus {
+      border-color: var(--green);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(25, 135, 41, 0.2);
+    }
+
+    .checks-group {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--ink-2);
+      cursor: pointer;
+      line-height: 1.45;
+    }
+    .check-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--green-dark);
+      background: var(--white);
+      margin: 1px 0 0;
+      cursor: pointer;
+      position: relative;
+    }
+    .check-row input[type="checkbox"]:checked { background: var(--green); }
+    .check-row input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid var(--white);
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .form-submit {
+      flex: 1 1 220px;
+      min-height: 50px;
+      border-radius: 13px;
+      border: 0;
+      background: var(--green);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 12px 20px;
+    }
+    .form-submit:hover { background: var(--green-dark); }
+    .form-copy {
+      min-height: 50px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 12px 18px;
+    }
+    .form-copy:hover { border-color: var(--green); }
+    .form-feedback {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--green-dark);
+      min-height: 20px;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-sec {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 860px;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      background: var(--green);
+      color: var(--white);
+    }
+    .faq-body {
+      padding: 0 24px 20px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: var(--forest);
+      color: #DCECE0;
+      padding: 56px 0 36px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--forest-border);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .footer-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+    }
+    .footer-brand strong {
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--white);
+      display: block;
+    }
+    .footer-col h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green-mint);
+      margin: 0 0 14px;
+    }
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .footer-col a, .footer-col button {
+      font-size: 14px;
+      font-weight: 500;
+      color: #DCECE0;
+      background: none;
+      border: 0;
+      padding: 2px 0;
+      text-align: left;
+      cursor: pointer;
+    }
+    .footer-col a:hover, .footer-col button:hover {
+      color: var(--green-mint);
+      text-decoration: underline;
+    }
+    .nowrap-arrow { white-space: nowrap; }
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      color: #A7C2AE;
+    }
+
+    /* ===== COOKIE NOTICE BAR ===== */
+    .cookie-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      max-width: 440px;
+      background: var(--forest);
+      color: var(--white);
+      border: 1.5px solid rgba(108, 228, 125, 0.45);
+      border-radius: 16px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 200;
+    }
+    .cookie-bar p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: #E3F1E6;
+    }
+    .cookie-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cookie-link {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cookie-ok {
+      background: var(--green-mint);
+      color: var(--forest);
+      border: 0;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hidden { display: none !important; }
+
+    /* ===== LEGAL MODALS ===== */
+    dialog.legal-modal {
+      width: min(680px, calc(100vw - 32px));
+      max-height: 85vh;
+      border: 0;
+      border-radius: 22px;
+      padding: 0;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+      background: var(--white);
+      color: var(--ink);
+    }
+    dialog.legal-modal::backdrop { background: rgba(11, 26, 15, 0.68); backdrop-filter: blur(4px); }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--white);
+    }
+    .modal-head h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      margin: 0;
+    }
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 22px 24px 28px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+    .modal-body h4 { margin: 18px 0 6px; font-size: 16px; color: var(--ink); }
+    .modal-body p { margin: 0 0 12px; }
+    .modal-body ul { margin: 0 0 14px; padding-left: 20px; }
+    .modal-body li { margin-bottom: 6px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero-grid, .app-grid, .driver-grid { grid-template-columns: 1fr; }
+      .modes-grid, .trust-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      section { padding: 48px 0; }
+      .hero { padding: 24px 0 48px; }
+      .header-actions .btn-primary { display: none; }
+      .form-grid, .footer-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 20px; }
+      .ride-go { width: 100%; justify-content: center; }
+      .cookie-bar { left: 10px; right: 10px; bottom: 8px; max-width: none; padding: 8px 10px; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#como-funciona">Ir al contenido principal</a>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
 
-  <main>
-    <!-- HERO: FULL-BLEED LUMINOUS SKY + 3D SCULPTED DD & DINOSAUR ON GRASSY HILL -->
-    <section id="inicio" class="sky-hero">
-      <div class="sky-corners">
-        <div class="sc-blk">
-          <span class="sc-k">Movilidad Urbana</span>
-          <span class="sc-v">Carro &amp; Moto</span>
-        </div>
-        <div class="sc-blk right">
-          <span class="sc-k">App Oficial</span>
-          <span class="sc-v">@dinodriversapp</span>
-        </div>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#inicio" class="brand" aria-label="DinoDrivers inicio">
+        <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="44" height="44">
+        <span class="brand-wordmark">
+          <span class="brand-name">DinoDrivers</span>
+          <span class="brand-sub">Movilidad urbana</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#viajar">Viajar</a>
+        <a href="#app">Cómo funciona</a>
+        <a href="#seguridad">Transparencia</a>
+        <a href="#conductores">Dinoconductores</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#app" class="btn btn-primary">Descargar App</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menú">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
+    </div>
 
-      <div class="sky-center">
-        <h1 class="hero-h1">
-          <span class="hero-serif">Pide tu viaje,</span>
-          <span class="hero-sans">propón tu tarifa.</span>
-        </h1>
-        <p class="hero-sub">
-          Elige carro o moto con conductores registrados y acuerda el precio directo en la app.
-        </p>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#viajar">Viajar</a>
+      <a href="#app">Cómo funciona</a>
+      <a href="#seguridad">Transparencia</a>
+      <a href="#conductores">Dinoconductores</a>
+      <a href="#faq">Preguntas frecuentes</a>
+      <a href="#app" class="btn btn-primary">Descargar App</a>
+    </div>
+  </header>
 
-        <div class="store-row">
-          <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="store-pill">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#00D2FF" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/>
-              <path fill="#00F076" d="M16.1 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.1l-3.7 2.1h-.1z"/>
-              <path fill="#FF3A44" d="M16.2 15.5L13 12.3 3.6 21.7c.4.4 1 .4 1.7 0l10.9-6.2z"/>
-              <path fill="#FFC900" d="M16.2 9.1L5.3 2.9c-.7-.4-1.3-.3-1.7 0L13 12.3l3.2-3.2z"/>
-            </svg>
-            Google Play
-          </a>
-          <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-pill">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.97 1.08.08 2.16-.54 2.83-1.34z"/>
-            </svg>
-            App Store
-          </a>
-        </div>
-      </div>
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-kicker">App de traslados en carro y moto</div>
+          <h1>Pide tu viaje y <span class="accent">propón tu tarifa.</span></h1>
+          <p class="hero-lead">Muévete por la ciudad con DinoDrivers. Elige entre carro o moto, indica tu destino y coordina tu traslado directamente desde la aplicación.</p>
 
-      <div class="hill-stage">
-        <img src="./assets/dino_sky_hill_hero.webp" width="1376" height="768" fetchpriority="high" alt="Medallón 3D verde de DinoDrivers y dinosaurio conduciendo sobre una colina de césped bajo cielo luminoso" />
-      </div>
-    </section>
-
-    <!-- SECTION 2: LA APP (DARK FOREST EDITORIAL GALLERY) -->
-    <section id="como-funciona" class="sec band-dark on-dark">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="kicker">Interfaz oficial · Android &amp; iOS</p>
-            <h2 class="sec-h2">Así pides tu viaje en <em>DinoDrivers</em></h2>
-          </div>
-          <p style="font-size:14.5px;color:var(--muted-light);max-width:390px">
-            Capturas reales tomadas directamente de Google Play (<code>com.dino.riders.app</code>).
-          </p>
-        </div>
-
-        <div class="app-stage-grid">
-          <div class="phone-wrap">
-            <div class="phone-bezel">
-              <img id="dd-screen-img" src="./assets/dino_shot_3.webp" width="540" height="960" loading="lazy" alt="Captura oficial para proponer tarifa personalizada en DinoDrivers" />
+          <!-- Ride Launcher Widget (Uber / Bolt / inDrive) -->
+          <form class="ride-widget" id="rideLauncherForm" novalidate>
+            <div class="ride-modes" role="tablist" aria-label="Modalidad de viaje">
+              <button type="button" class="ride-mode active" data-mode="Carro" role="tab" aria-selected="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17h14l-1.5-6h-11L5 17Z"/><path d="M7 11l2-4h6l2 4"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+                Carro
+              </button>
+              <button type="button" class="ride-mode" data-mode="Moto" role="tab" aria-selected="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h4l3-7h-4l-1.5 3.5H7"/></svg>
+                Moto
+              </button>
             </div>
-          </div>
 
-          <div class="step-index" role="tablist" aria-label="Pantallas oficiales de DinoDrivers">
-            <button type="button" class="step-row active" data-img="./assets/dino_shot_3.webp" data-alt="Captura oficial: seleccionar carro o moto y proponer tarifa personalizada">
-              <span class="step-num">01</span>
-              <div>
-                <strong>Elige carro o moto y envía tu oferta</strong>
-                <span>Marca origen y destino, revisa la referencia sugerida o propón una tarifa personalizada desde la app.</span>
+            <div class="route-stack">
+              <div class="route-field">
+                <span class="route-dot" aria-hidden="true"></span>
+                <label class="skip-link" for="pickupInput">Punto de recogida</label>
+                <input id="pickupInput" type="text" placeholder="¿Dónde te recogemos?">
               </div>
-            </button>
-            <button type="button" class="step-row" data-img="./assets/dino_shot_2.webp" data-alt="Captura oficial: registro sencillo con perfil Pasajero o Conductor">
-              <span class="step-num">02</span>
-              <div>
-                <strong>Una sola app, dos perfiles</strong>
-                <span>Alterna entre modo Pasajero y modo Dinoconductor cuando quieras desde tu misma cuenta.</span>
-              </div>
-            </button>
-            <button type="button" class="step-row" data-img="./assets/dino_shot_4.webp" data-alt="Captura oficial: modo Dinoconductor conectado en mapa">
-              <span class="step-num">03</span>
-              <div>
-                <strong>Conexión en vivo para conductores</strong>
-                <span>Activa "Servicio conectado" cuando quieras recibir solicitudes cercanas en el mapa.</span>
-              </div>
-            </button>
-            <button type="button" class="step-row" data-img="./assets/dino_shot_1.webp" data-alt="Captura oficial: bienvenida de DinoDrivers en Google Play">
-              <span class="step-num">04</span>
-              <div>
-                <strong>Descarga gratuita en tu tienda</strong>
-                <span>Instala la app en Android o iOS y verifica disponibilidad en tiempo real en tu zona.</span>
-              </div>
-            </button>
-          </div>
-        </div>
-
-        <p class="tariff-note">
-          <strong>Nota sobre tarifas:</strong> los montos en las capturas son ejemplos ilustrativos; la tarifa real depende de tu ruta y del acuerdo directo con el conductor. Si ningún conductor toma tu oferta inicial, puedes ajustar el monto directamente en la aplicación.
-        </p>
-      </div>
-    </section>
-
-    <!-- SECTION 3: CONFIANZA (SWISS 3-COLUMN HAIRLINE SPREAD) -->
-    <section id="confianza" class="sec band-bone">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="kicker">Seguridad &amp; Soporte</p>
-            <h2 class="sec-h2">Información clara <em>antes de subirte</em></h2>
-          </div>
-        </div>
-
-        <div class="trust-cols">
-          <div class="trust-col">
-            <h3>Conductores registrados</h3>
-            <p>La plataforma conecta pasajeros con conductores registrados (identidad y vehículo) a través de la aplicación oficial.</p>
-          </div>
-          <div class="trust-col">
-            <h3>Soporte y atención</h3>
-            <p>Ante dudas de cuenta o reportes de un viaje, escribe a <a href="mailto:dinodrivers2024@gmail.com">dinodrivers2024@gmail.com</a> o vía Instagram <a href="https://www.instagram.com/dinodriversapp/" target="_blank" rel="noopener noreferrer">@dinodriversapp</a>.</p>
-          </div>
-          <div class="trust-col">
-            <h3>Disponibilidad real</h3>
-            <p>Activa tu ubicación dentro de la app de DinoDrivers para consultar cobertura y conductores conectados en tu ciudad al instante.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: DINOCONDUCTORES (ARCHITECTURAL SPLIT + UNDERLINED FORM) -->
-    <section id="conductores" class="sec band-bone" style="padding-top:0">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="kicker">Dinoconductores</p>
-            <h2 class="sec-h2">Conduce a <em>tu ritmo</em></h2>
-          </div>
-          <p style="font-size:15px;color:var(--body-dark);max-width:400px">
-            Regístrate desde la app o deja tus datos aquí para que el equipo de DinoDrivers te contacte.
-          </p>
-        </div>
-
-        <div class="driver-split">
-          <div>
-            <img src="./assets/dino_driver.webp" width="880" height="491" loading="lazy" alt="Conductor manejando su vehículo con navegación móvil activa" class="driver-img" />
-            <ul class="perk-lines">
-              <li>Horarios libres: conéctate o desconéctate cuando quieras desde la app.</li>
-              <li>Recibe solicitudes en carro o moto y revisa la tarifa antes de aceptar.</li>
-              <li>Un solo registro sirve tanto para viajar como para conducir.</li>
-            </ul>
-            <p style="margin-top:16px;font-size:14px;color:var(--muted-dark)">
-              Canales oficiales:
-              <a href="https://www.instagram.com/dinodriversapp/" target="_blank" rel="noopener noreferrer" style="color:var(--emerald-dark);font-weight:700;text-decoration:underline">@dinodriversapp</a> ·
-              <a href="https://www.instagram.com/dinodriversdelivery/" target="_blank" rel="noopener noreferrer" style="color:var(--emerald-dark);font-weight:700;text-decoration:underline">@dinodriversdelivery</a>
-            </p>
-          </div>
-
-          <form id="dd-driver-form" class="arch-form" novalidate>
-            <div class="row-2">
-              <div>
-                <label class="f-lbl" for="dd-name">Nombre y apellido *</label>
-                <input id="dd-name" type="text" class="f-line" placeholder="Tu nombre completo" required />
-              </div>
-              <div>
-                <label class="f-lbl" for="dd-city">Ciudad *</label>
-                <input id="dd-city" type="text" class="f-line" placeholder="Tu ciudad actual" required />
+              <div class="route-field">
+                <span class="route-dot dest" aria-hidden="true"></span>
+                <label class="skip-link" for="dropoffInput">Destino del viaje</label>
+                <input id="dropoffInput" type="text" placeholder="¿A dónde vas?">
               </div>
             </div>
 
-            <div class="row-2">
-              <div>
-                <label class="f-lbl" for="dd-veh">Tipo de vehículo *</label>
-                <select id="dd-veh" class="f-line">
-                  <option value="Carro">Carro</option>
-                  <option value="Moto">Moto</option>
-                  <option value="Delivery">Delivery (@dinodriversdelivery)</option>
-                </select>
-              </div>
-              <div>
-                <label class="f-lbl" for="dd-phone">Teléfono WhatsApp *</label>
-                <input id="dd-phone" type="tel" class="f-line" placeholder="Ej. 0414-1234567" required />
-              </div>
+            <div class="ride-actions">
+              <span class="ride-note">Acuerdas tu tarifa directo en la app</span>
+              <button type="submit" class="ride-go">
+                Continuar en la App
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
             </div>
-
-            <div>
-              <label class="f-lbl" for="dd-model">Modelo y año del vehículo *</label>
-              <input id="dd-model" type="text" class="f-line" placeholder="Ej. Corolla 2015 / Bera SBR 2024" required />
-            </div>
-
-            <label class="chk-row">
-              <input id="dd-consent" type="checkbox" required />
-              <span>Acepto enviar estos datos para mi postulación conforme a la <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;color:var(--emerald-dark)">Política de Privacidad</a>.</span>
-            </label>
-
-            <div id="dd-form-msg" class="form-msg" role="status" aria-live="polite"></div>
-
-            <div>
-              <button type="submit" class="btn-emerald">Enviar postulación</button>
-              <p style="font-size:13px;color:var(--muted-dark);margin-top:10px">
-                Soporte oficial: <a href="mailto:dinodrivers2024@gmail.com" style="text-decoration:underline;font-weight:600">dinodrivers2024@gmail.com</a>
-              </p>
-            </div>
+            <div class="ride-hint" id="rideHint" role="status" aria-live="polite"></div>
           </form>
+
+          <div class="stores-row">
+            <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Descargar DinoDrivers en Google Play">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
+                <path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
+                <path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/>
+                <path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/>
+              </svg>
+              <div><small>Disponible en</small><span>Google Play</span></div>
+            </a>
+            <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Ver DinoDrivers en App Store">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
+              </svg>
+              <div><small>Descárgala en</small><span>App Store</span></div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Prominent 3D Dinosaur + DD Medallion Showcase -->
+        <div class="hero-visual">
+          <div class="hero-showcase">
+            <img src="./assets/dino_sky_hill_hero.webp" alt="Mascota dinosaurio 3D y emblema DD de DinoDrivers bajo cielo despejado" width="1376" height="768">
+          </div>
+          <div class="hero-badge-bar">
+            <span><strong>Dinodrivers C.A.</strong> · Viajes en carro y moto</span>
+            <a href="https://www.instagram.com/dinodriversapp/" target="_blank" rel="noopener noreferrer" style="color:var(--green-dark);font-weight:700;">@dinodriversapp ↗</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: FAQ -->
-    <section id="faq" class="sec band-bone" style="padding-top:0">
+    <!-- 3 MOBILITY MODES -->
+    <section id="viajar">
       <div class="wrap">
         <div class="sec-head">
-          <div>
-            <p class="kicker">Preguntas frecuentes</p>
-            <h2 class="sec-h2">Lo esencial sobre <em>DinoDrivers</em></h2>
+          <h2>Elige cómo quieres moverte</h2>
+          <p>Opciones diseñadas para tus trayectos diarios o para generar ingresos conduciendo tu propio vehículo.</p>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14l-1.5-6h-11L5 17Z"/><path d="M7 11l2-4h6l2 4"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+            </div>
+            <h3>Viaja en Carro</h3>
+            <p>Ideal para trayectos cómodos al trabajo, diligencias familiares, compras o traslados con acompañantes.</p>
+            <a href="#app" class="mode-link">Pedir desde la app →</a>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h4l3-7h-4l-1.5 3.5H7"/></svg>
+            </div>
+            <h3>Viaja en Moto</h3>
+            <p>Movilidad ágil para desplazamientos individuales rápidos en horas de mayor movimiento urbano.</p>
+            <a href="#app" class="mode-link">Descargar app →</a>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+            </div>
+            <h3>Modo Dinoconductor</h3>
+            <p>Registra tu carro o moto, gestiona tu propio horario y recibe solicitudes de pasajeros desde tu teléfono.</p>
+            <a href="#conductores" class="mode-link">Postularme ahora →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK INTERACTIVE APP WALKTHROUGH -->
+    <section class="app-sec on-dark" id="app">
+      <div class="wrap app-grid">
+        <div>
+          <div class="sec-head" style="margin-bottom:24px;">
+            <h2>Así pides un viaje en la app</h2>
+            <p>Explora las pantallas reales publicadas en Google Play. Todo el proceso ocurre dentro de tu teléfono.</p>
           </div>
+
+          <div class="step-list" role="tablist" aria-label="Pasos de uso de la aplicación">
+            <button type="button" class="step-btn active" data-shot="./assets/dino_shot_3.webp" data-alt="Mapa interactivo en DinoDrivers" role="tab" aria-selected="true">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Indica tu punto de partida y destino</strong>
+                <span>Selecciona tu ubicación en el mapa y elige si deseas viajar en carro o moto.</span>
+              </div>
+            </button>
+
+            <button type="button" class="step-btn" data-shot="./assets/dino_shot_2.webp" data-alt="Propuesta de tarifa en DinoDrivers" role="tab" aria-selected="false">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Propón y acuerda tu tarifa</strong>
+                <span>Antes de confirmar el viaje, ves y acuerdas el monto directamente en la aplicación.</span>
+              </div>
+            </button>
+
+            <button type="button" class="step-btn" data-shot="./assets/dino_shot_4.webp" data-alt="Seguimiento del viaje en DinoDrivers" role="tab" aria-selected="false">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Conecta con tu Dinoconductor</strong>
+                <span>Visualiza los detalles del conductor asignado y sigue el trayecto hasta tu destino.</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="honest-note">
+            <strong>Sin precios estimados falsos en la web:</strong> las tarifas y disponibilidad se muestran en tiempo real únicamente dentro de la aplicación oficial de DinoDrivers.
+          </div>
+
+          <div class="stores-row">
+            <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-light">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
+                <path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
+                <path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/>
+                <path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/>
+              </svg>
+              <div><small>Disponible en</small><span>Google Play</span></div>
+            </a>
+            <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-light">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
+              </svg>
+              <div><small>Descárgala en</small><span>App Store</span></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="phone-stage">
+          <div class="phone-shell">
+            <div class="phone-viewport">
+              <img id="dinoShotImg" src="./assets/dino_shot_3.webp" alt="Mapa interactivo en DinoDrivers" width="540" height="960" loading="lazy">
+            </div>
+          </div>
+          <div class="shot-pills" aria-label="Capturas oficiales de la app">
+            <button type="button" class="shot-pill active" data-shot="./assets/dino_shot_3.webp" data-alt="Mapa interactivo en DinoDrivers">Mapa</button>
+            <button type="button" class="shot-pill" data-shot="./assets/dino_shot_2.webp" data-alt="Propuesta de tarifa en DinoDrivers">Tarifa</button>
+            <button type="button" class="shot-pill" data-shot="./assets/dino_shot_4.webp" data-alt="Seguimiento de viaje en DinoDrivers">Viaje</button>
+            <button type="button" class="shot-pill" data-shot="./assets/dino_shot_1.webp" data-alt="Pantalla principal de DinoDrivers">Inicio</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST & TRANSPARENCY -->
+    <section class="trust-sec" id="seguridad">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Transparencia antes de subirte</h2>
+          <p>Información verificable sobre el funcionamiento, la privacidad y los canales oficiales de Dinodrivers C.A.</p>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-card">
+            <h3>Registro de conductores</h3>
+            <p>Quienes se postulan como Dinoconductores remiten su documento de identidad, licencia de conducir y papeles vigentes del vehículo para validación del equipo.</p>
+          </article>
+
+          <article class="trust-card">
+            <h3>Política de privacidad oficial</h3>
+            <p>Puedes consultar nuestra política publicada en <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer">dinodrivers.com</a>, la misma dirección vinculada en la ficha oficial de Google Play.</p>
+          </article>
+
+          <article class="trust-card">
+            <h3>Soporte directo verificado</h3>
+            <p>Para soporte de viajes, cuentas o solicitudes de datos escribe a <a href="mailto:dinodrivers2024@gmail.com">dinodrivers2024@gmail.com</a> o contáctanos en <a href="https://www.instagram.com/dinodriversapp/" target="_blank" rel="noopener noreferrer">@dinodriversapp</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRIVER RECRUITMENT -->
+    <section id="conductores">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Conduce con DinoDrivers</h2>
+          <p>Postúlate como Dinoconductor en carro o moto y envía tus datos directamente al equipo de registro.</p>
+        </div>
+
+        <div class="driver-grid">
+          <div>
+            <div class="driver-photo">
+              <img src="./assets/dino_driver.webp" alt="Conductor de DinoDrivers preparado para traslados urbanos" width="880" height="491" loading="lazy">
+            </div>
+            <div class="driver-reqs">
+              <h3>Requisitos básicos para postularte</h3>
+              <ul>
+                <li>Cédula de identidad y licencia de conducir vigente.</li>
+                <li>Carro o motocicleta en óptimas condiciones mecánicas.</li>
+                <li>Carnet de circulación y seguro RCV vigente.</li>
+                <li>Teléfono inteligente con Android o iOS y conexión a internet.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3>Solicitud de Dinoconductor</h3>
+            <p>Completa tus datos para enviar tu postulación directa al correo oficial de soporte o copiar el resumen.</p>
+
+            <form id="driverApplyForm" novalidate>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="ddName">Nombre y apellido</label>
+                  <input id="ddName" type="text" required placeholder="Ej. Luis Ramírez">
+                </div>
+                <div class="field">
+                  <label for="ddCedula">
+                    <span>Cédula</span>
+                    <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" class="inline-link">Privacidad ↗</a>
+                  </label>
+                  <input id="ddCedula" type="text" required placeholder="Ej. V-25123456">
+                </div>
+                <div class="field">
+                  <label for="ddPhone">Teléfono / WhatsApp</label>
+                  <input id="ddPhone" type="tel" required placeholder="Ej. 0414-1234567">
+                </div>
+                <div class="field">
+                  <label for="ddVehicle">Tipo de vehículo</label>
+                  <select id="ddVehicle">
+                    <option value="Carro">Carro</option>
+                    <option value="Moto">Moto</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ddModel">Marca, modelo y año</label>
+                  <input id="ddModel" type="text" required placeholder="Ej. Chevrolet Aveo 2012">
+                </div>
+                <div class="field full">
+                  <label for="ddCity">Ciudad y sector</label>
+                  <input id="ddCity" type="text" required placeholder="Ej. Barinas · Alto Barinas">
+                </div>
+
+                <div class="checks-group">
+                  <label class="check-row">
+                    <input type="checkbox" id="ddDocs" required>
+                    <span>Confirmo que poseo licencia de conducir, carnet de circulación y RCV vigentes.</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" id="ddPriv" required>
+                    <span>Autorizo el tratamiento de estos datos para mi registro de conductor conforme a la <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" class="inline-link">Política de Privacidad</a>.</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="form-submit">Enviar postulación →</button>
+                <button type="button" class="form-copy" id="copyApplyBtn">Copiar resumen</button>
+              </div>
+              <div class="form-feedback" id="ddFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-sec" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Preguntas frecuentes</h2>
+          <p>Dudas comunes sobre la aplicación móvil, privacidad y servicios relacionados.</p>
         </div>
 
         <div class="faq-list">
-          <details class="faq-row">
-            <summary>¿Necesito descargar dos apps distintas si soy conductor y pasajero?</summary>
-            <p>No. DinoDrivers funciona con una sola aplicación donde puedes elegir y alternar entre el perfil de Pasajero y el de Conductor.</p>
+          <details class="faq-item" open>
+            <summary>¿Dónde descargo la aplicación oficial de DinoDrivers? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Está disponible en Google Play (<code>com.dino.riders.app</code>) y en la ficha de desarrollador de Dinodrivers en Apple App Store usando los botones oficiales de esta página.</div>
           </details>
-          <details class="faq-row">
-            <summary>¿Dónde consulto cómo se protegen mis datos personales?</summary>
-            <p>Según la ficha oficial en Google Play (<code>com.dino.riders.app</code>), los datos viajan cifrados en tránsito y puedes solicitar su eliminación. Consulta la <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;color:var(--emerald-dark)">Política de Privacidad publicada en Google Play</a>.</p>
+          <details class="faq-item">
+            <summary>¿Cómo funciona la tarifa del viaje? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Al indicar tu origen y destino dentro de la aplicación, puedes proponer y acordar la tarifa del traslado directamente antes de iniciar el viaje.</div>
           </details>
-          <details class="faq-row">
-            <summary>¿Cómo sé si hay conductores disponibles en mi ciudad?</summary>
-            <p>Al instalar DinoDrivers en Android o iOS y activar tu ubicación en el mapa, la aplicación muestra disponibilidad en tiempo real en tu zona.</p>
+          <details class="faq-item">
+            <summary>¿También ofrecen entregas o delivery? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Puedes seguir las novedades de entregas en <a href="https://www.instagram.com/dinodriversdelivery/" target="_blank" rel="noopener noreferrer" class="inline-link">@dinodriversdelivery</a> y, para mandaditos o compras en Barinas, visitar a nuestro aliado <a href="https://fdgsky.github.io/rappi-drivers-web/" target="_blank" rel="noopener noreferrer" class="inline-link">Rappi Drivers ↗</a>.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo solicito la eliminación de mi cuenta o datos? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Puedes enviar tu solicitud a <a href="mailto:dinodrivers2024@gmail.com" class="inline-link">dinodrivers2024@gmail.com</a> o revisar el procedimiento en <button type="button" class="inline-link" data-modal="modalEliminacion">Eliminación de Datos</button>.</div>
           </details>
         </div>
       </div>
@@ -631,189 +1472,266 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="dd-footer on-dark">
+  <footer class="site-footer">
     <div class="wrap">
-      <div class="f-grid">
+      <div class="footer-grid">
         <div>
-          <strong style="font-family:var(--font-display);font-size:21px;font-weight:800;color:#FFFFFF">Dinodrivers C.A.</strong>
-          <p style="font-size:14px;color:var(--muted-light);margin-top:8px;max-width:290px">
-            Aplicación de movilidad urbana en carro y moto con propuesta de tarifa personalizada.
-          </p>
+          <div class="footer-brand">
+            <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="44" height="44" loading="lazy">
+            <div>
+              <strong>Dinodrivers C.A.</strong>
+              <span style="font-size:14px;color:#A7C2AE;">Movilidad en carro y moto</span>
+            </div>
+          </div>
+          <p style="font-size:14px;color:#A7C2AE;margin:0;">App oficial de traslados urbanos. Descarga gratuita en Google Play y Apple App Store.</p>
         </div>
 
-        <div>
-          <p class="f-h">Descarga</p>
-          <ul class="f-ul">
-            <li><a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer">Google Play (Android)</a></li>
-            <li><a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer">App Store (iOS)</a></li>
+        <div class="footer-col">
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="#viajar">Viajar en Carro y Moto</a></li>
+            <li><a href="#app">Cómo funciona la App</a></li>
+            <li><a href="#seguridad">Transparencia</a></li>
+            <li><a href="#conductores">Ser Dinoconductor</a></li>
           </ul>
         </div>
 
-        <div>
-          <p class="f-h">Legal</p>
-          <ul class="f-ul">
-            <li><a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer">Política de Privacidad</a></li>
-            <li><button type="button" data-legal="terminos">Términos y Cancelaciones</button></li>
-            <li><button type="button" data-legal="cookies">Política de Cookies</button></li>
-            <li><button type="button" data-legal="datos">Eliminación de Datos</button></li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="f-h">Soporte y Redes</p>
-          <ul class="f-ul">
-            <li><a href="https://www.instagram.com/dinodriversapp/" target="_blank" rel="noopener noreferrer">Instagram @dinodriversapp</a></li>
-            <li><a href="https://www.instagram.com/dinodriversdelivery/" target="_blank" rel="noopener noreferrer">Instagram @dinodriversdelivery</a></li>
+        <div class="footer-col">
+          <h4>Canales oficiales</h4>
+          <ul>
+            <li><a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer">Google Play <span class="nowrap-arrow">↗</span></a></li>
+            <li><a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer">App Store <span class="nowrap-arrow">↗</span></a></li>
+            <li><a href="https://www.instagram.com/dinodriversapp/" target="_blank" rel="noopener noreferrer">Instagram @dinodriversapp <span class="nowrap-arrow">↗</span></a></li>
+            <li><a href="https://www.instagram.com/dinodriversdelivery/" target="_blank" rel="noopener noreferrer">Instagram @dinodriversdelivery <span class="nowrap-arrow">↗</span></a></li>
             <li><a href="mailto:dinodrivers2024@gmail.com">dinodrivers2024@gmail.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal y Privacidad</h4>
+          <ul>
+            <li><a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer">Política de <span class="nowrap-arrow">Privacidad ↗</span></a></li>
+            <li><button type="button" data-modal="modalTerminos">Términos y Cancelaciones</button></li>
+            <li><button type="button" data-modal="modalCookies">Política de Cookies</button></li>
+            <li><button type="button" data-modal="modalEliminacion">Eliminación de Datos</button></li>
           </ul>
         </div>
       </div>
 
-      <div class="f-bot">
-        <span>© 2026 Dinodrivers C.A.</span>
-        <span>Privacidad y seguridad de datos según ficha oficial de Google Play (com.dino.riders.app).</span>
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> Dinodrivers C.A. — Todos los derechos reservados.</span>
+        <span>Soporte oficial: dinodrivers2024@gmail.com</span>
       </div>
     </div>
   </footer>
 
-  <!-- FLOATING BOTTOM PILL DOCK -->
-  <nav class="dock-wrap" aria-label="Navegación principal">
-    <div class="dock">
-      <a href="#inicio" class="dock-brand" aria-label="DinoDrivers inicio">
-        <img src="./assets/dino_logo.webp" width="24" height="24" alt="Logo DinoDrivers" />
-        DinoDrivers
-      </a>
-      <div class="dock-links">
-        <a href="#como-funciona">La App</a>
-        <a href="#confianza">Confianza</a>
-        <a href="#conductores">Conducir</a>
-        <a href="#faq">FAQ</a>
-      </div>
-      <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="dock-cta">
-        Descargar App
-      </a>
-      <button type="button" id="dd-menu-open" class="dock-burger" aria-label="Abrir menú">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg>
-      </button>
+  <!-- COOKIE NOTICE BAR -->
+  <aside class="cookie-bar" id="cookieBar" aria-label="Aviso de cookies">
+    <p><strong>0 cookies de rastreo</strong> ni publicidad.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-link" data-modal="modalCookies">Política</button>
+      <button type="button" class="cookie-ok" id="cookieAccept">OK</button>
     </div>
-  </nav>
+  </aside>
 
-  <!-- MOBILE DRAWER -->
-  <div id="dd-drawer" class="dd-drawer on-dark" aria-hidden="true">
-    <div style="display:flex;align-items:center;justify-content:space-between">
-      <strong style="font-family:var(--font-display);font-size:20px;font-weight:800">DinoDrivers</strong>
-      <button type="button" id="dd-menu-close" style="width:42px;height:42px;border:1px solid var(--line-light-strong);color:#FFFFFF;font-size:18px" aria-label="Cerrar menú">✕</button>
+  <!-- LEGAL MODALS -->
+  <dialog class="legal-modal" id="modalTerminos" aria-labelledby="tTerm">
+    <div class="modal-head">
+      <h3 id="tTerm">Términos de Uso y Cancelaciones</h3>
+      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
     </div>
-    <nav class="drawer-nav" aria-label="Menú móvil">
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#confianza">Confianza</a>
-      <a href="#conductores">Dinoconductores</a>
-      <a href="#faq">Preguntas</a>
-    </nav>
-    <p style="font-size:13px;color:var(--muted-light)">Android &amp; iOS · @dinodriversapp</p>
-  </div>
+    <div class="modal-body">
+      <p><strong>Dinodrivers C.A.</strong> facilita la conexión tecnológica entre pasajeros y conductores independientes a través de la aplicación móvil DinoDrivers.</p>
+      <ul>
+        <li>Las condiciones específicas de ruta, vehículo y tarifa se confirman directamente entre pasajero y conductor dentro de la aplicación antes de iniciar el traslado.</li>
+        <li>Puedes cancelar un viaje desde la aplicación antes del encuentro con el conductor.</li>
+        <li>El acceso a este sitio informativo web es público y libre.</li>
+        <li>Para reclamos, objetos olvidados o incidencias de viaje, escribe a <strong>dinodrivers2024@gmail.com</strong>.</li>
+      </ul>
+    </div>
+  </dialog>
 
-  <!-- LEGAL MODAL -->
-  <div id="dd-modal-bg" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="dd-modal-title" aria-hidden="true">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <strong id="dd-modal-title" style="font-size:19px">Aviso Legal</strong>
-        <button type="button" id="dd-modal-close" class="modal-close" aria-label="Cerrar ventana">✕</button>
-      </div>
-      <div id="dd-modal-body" class="modal-body"></div>
+  <dialog class="legal-modal" id="modalCookies" aria-labelledby="tCook">
+    <div class="modal-head">
+      <h3 id="tCook">Política de Cookies</h3>
+      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
     </div>
-  </div>
+    <div class="modal-body">
+      <p><strong>¿Este sitio utiliza cookies de rastreo? No.</strong></p>
+      <ul>
+        <li><strong>0 cookies publicitarias ni analíticas:</strong> este sitio web no instala píxeles de terceros, Google Analytics ni rastreadores comerciales.</li>
+        <li><strong>Almacenamiento local mínimo:</strong> únicamente guardamos en <code>localStorage</code> cuando cierras este aviso informativo.</li>
+        <li><strong>Servicios externos:</strong> al abrir Google Play, App Store, Instagram o <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" class="inline-link">dinodrivers.com</a>, aplican las políticas propias de esos servicios.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <dialog class="legal-modal" id="modalEliminacion" aria-labelledby="tElim">
+    <div class="modal-head">
+      <h3 id="tElim">Eliminación de Cuenta y Datos</h3>
+      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body">
+      <p>Para solicitar la eliminación de tu cuenta de usuario, conductor o cualquier dato personal asociado a <strong>Dinodrivers C.A.</strong>:</p>
+      <ul>
+        <li>Envía un correo a <strong>dinodrivers2024@gmail.com</strong> con el asunto <em>"Solicitud de eliminación de datos"</em>, indicando el correo o número telefónico registrado en la aplicación.</li>
+        <li>Consulta también la política oficial vigente publicada en <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" class="inline-link">https://dinodrivers.com/</a>.</li>
+      </ul>
+    </div>
+  </dialog>
 
   <script>
-    const WHATSAPP_DINO = "";
+    (function () {
+      const WHATSAPP_DINO = "";
+      const EMAIL_DINO = "dinodrivers2024@gmail.com";
+      const PLAY_URL = "https://play.google.com/store/apps/details?id=com.dino.riders.app";
+      const IOS_URL = "https://apps.apple.com/us/developer/dinodrivers/id1833775315";
 
-    /* Drawer */
-    const drawer = document.getElementById("dd-drawer");
-    function setDrawer(open) {
-      drawer.classList.toggle("open", open);
-      drawer.setAttribute("aria-hidden", String(!open));
-      document.body.classList.toggle("modal-open", open);
-    }
-    document.getElementById("dd-menu-open").addEventListener("click", () => setDrawer(true));
-    document.getElementById("dd-menu-close").addEventListener("click", () => setDrawer(false));
-    drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setDrawer(false)));
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      menuToggle.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+      });
+      mobileDrawer.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
 
-    /* App Screen Switcher */
-    const screenImg = document.getElementById("dd-screen-img");
-    document.querySelectorAll(".step-row").forEach(row => row.addEventListener("click", () => {
-      document.querySelectorAll(".step-row").forEach(r => r.classList.remove("active"));
-      row.classList.add("active");
-      screenImg.src = row.dataset.img;
-      screenImg.alt = row.dataset.alt;
-    }));
+      // Ride Launcher Widget
+      let selectedMode = 'Carro';
+      document.querySelectorAll('.ride-mode').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedMode = btn.dataset.mode;
+          document.querySelectorAll('.ride-mode').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+        });
+      });
 
-    /* Driver Form */
-    const msgEl = document.getElementById("dd-form-msg");
-    document.getElementById("dd-driver-form").addEventListener("submit", e => {
-      e.preventDefault();
-      const name = document.getElementById("dd-name").value.trim();
-      const city = document.getElementById("dd-city").value.trim();
-      const veh = document.getElementById("dd-veh").value;
-      const phone = document.getElementById("dd-phone").value.trim();
-      const model = document.getElementById("dd-model").value.trim();
-      const consent = document.getElementById("dd-consent").checked;
-      if (!name || !city || !phone || !model || !consent) {
-        msgEl.className = "form-msg err";
-        msgEl.textContent = "Completa todos los campos obligatorios y marca la casilla de aceptación de privacidad.";
-        return;
+      document.getElementById('rideLauncherForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const from = document.getElementById('pickupInput').value.trim();
+        const to = document.getElementById('dropoffInput').value.trim();
+        const hint = document.getElementById('rideHint');
+        const isApple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
+        const targetStore = isApple ? IOS_URL : PLAY_URL;
+        const routeMsg = (from || to)
+          ? `Ruta en ${selectedMode} (${from || 'tu ubicación'} → ${to || 'tu destino'}): continúa dentro de la app DinoDrivers para proponer tu tarifa.`
+          : `Abre o descarga la app oficial de DinoDrivers para pedir tu viaje en ${selectedMode} y proponer tu tarifa.`;
+        hint.textContent = routeMsg;
+        window.open(targetStore, '_blank', 'noopener,noreferrer');
+      });
+
+      // Interactive App Screenshots & Steps Sync
+      const shotImg = document.getElementById('dinoShotImg');
+      const stepBtns = document.querySelectorAll('.step-btn');
+      const shotPills = document.querySelectorAll('.shot-pill');
+
+      function showShot(src, alt) {
+        shotImg.src = src;
+        shotImg.alt = alt;
+        stepBtns.forEach(b => {
+          const active = b.dataset.shot === src;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        shotPills.forEach(p => {
+          p.classList.toggle('active', p.dataset.shot === src);
+        });
       }
-      const txt = `Hola DinoDrivers, quiero postularme como Dinoconductor:\n• Nombre: ${name}\n• Ciudad: ${city}\n• Vehículo: ${veh} (${model})\n• Teléfono: ${phone}`;
-      msgEl.className = "form-msg ok";
-      if (WHATSAPP_DINO) {
-        msgEl.textContent = "Abriendo WhatsApp con tu postulación...";
-        window.open(`https://wa.me/${WHATSAPP_DINO}?text=${encodeURIComponent(txt)}`, "_blank", "noopener,noreferrer");
-      } else {
-        msgEl.textContent = "Datos validados. Abriendo envío directo al correo oficial (dinodrivers2024@gmail.com).";
-        window.location.href = `mailto:dinodrivers2024@gmail.com?subject=${encodeURIComponent("Postulación Dinoconductor — " + name)}&body=${encodeURIComponent(txt)}`;
-      }
-    });
+      stepBtns.forEach(b => b.addEventListener('click', () => showShot(b.dataset.shot, b.dataset.alt)));
+      shotPills.forEach(p => p.addEventListener('click', () => showShot(p.dataset.shot, p.dataset.alt)));
 
-    /* Legal Modals */
-    const LEGAL = {
-      terminos: {
-        title: "Términos de Uso y Cancelaciones — DinoDrivers",
-        body: [
-          "DinoDrivers conecta pasajeros con conductores registrados en carro o moto mediante la aplicación oficial disponible en Google Play y App Store.",
-          "La tarifa es propuesta por el pasajero y acordada antes de iniciar el traslado. Si necesitas cancelar un viaje antes de que inicie o reportar un incidente, gestiónalo en la app o escribe a dinodrivers2024@gmail.com.",
-          "Para postularse como Dinoconductor se requiere contar con documentación vehicular y licencia de conducir vigente."
-        ]
-      },
-      cookies: {
-        title: "Política de Cookies",
-        body: [
-          "Este portal informativo de DinoDrivers NO instala cookies propias de rastreo, analítica ni publicidad.",
-          "Solo cargamos fuentes tipográficas para la visualización del sitio. Al abrir enlaces externos (Google Play, App Store o Instagram), aplican las políticas de cada plataforma."
-        ]
-      },
-      datos: {
-        title: "Eliminación de Datos",
-        body: [
-          "Según la declaración oficial de seguridad de datos de DinoDrivers en Google Play (com.dino.riders.app), tus datos viajan cifrados en tránsito y tienes derecho a solicitar su eliminación.",
-          "Para solicitar la eliminación de tu cuenta o datos personales, escribe a dinodrivers2024@gmail.com indicando el correo o número asociado a tu cuenta."
-        ]
+      // Driver Application Form
+      function buildDriverSummary() {
+        const name = document.getElementById('ddName').value.trim();
+        const ced = document.getElementById('ddCedula').value.trim();
+        const phone = document.getElementById('ddPhone').value.trim();
+        const veh = document.getElementById('ddVehicle').value;
+        const model = document.getElementById('ddModel').value.trim();
+        const city = document.getElementById('ddCity').value.trim();
+        const docs = document.getElementById('ddDocs').checked;
+        const priv = document.getElementById('ddPriv').checked;
+        return { name, ced, phone, veh, model, city, docs, priv };
       }
-    };
-    const mBg = document.getElementById("dd-modal-bg");
-    function openLegal(k) {
-      const d = LEGAL[k]; if (!d) return;
-      document.getElementById("dd-modal-title").textContent = d.title;
-      document.getElementById("dd-modal-body").innerHTML = d.body.map(t => `<p>${t}</p>`).join("");
-      mBg.classList.add("open"); mBg.setAttribute("aria-hidden", "false");
-      document.body.classList.add("modal-open");
-    }
-    function closeLegal() {
-      mBg.classList.remove("open"); mBg.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("modal-open");
-    }
-    document.querySelectorAll("[data-legal]").forEach(b => b.addEventListener("click", () => openLegal(b.dataset.legal)));
-    document.getElementById("dd-modal-close").addEventListener("click", closeLegal);
-    mBg.addEventListener("click", e => { if (e.target === mBg) closeLegal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeLegal(); setDrawer(false); } });
+
+      function validateDriver(d, fb) {
+        if (!d.name || !d.ced || !d.phone || !d.model || !d.city) {
+          fb.style.color = '#B42318';
+          fb.textContent = 'Completa todos los campos para enviar tu postulación.';
+          return false;
+        }
+        if (!d.docs || !d.priv) {
+          fb.style.color = '#B42318';
+          fb.textContent = 'Confirma tus documentos vigentes y la Política de Privacidad.';
+          return false;
+        }
+        return true;
+      }
+
+      document.getElementById('driverApplyForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const fb = document.getElementById('ddFeedback');
+        const d = buildDriverSummary();
+        if (!validateDriver(d, fb)) return;
+
+        const text = `Postulación Dinoconductor:\n• Nombre: ${d.name}\n• Cédula: ${d.ced}\n• Teléfono: ${d.phone}\n• Vehículo: ${d.veh} (${d.model})\n• Ciudad/Sector: ${d.city}\n• Documentos: Licencia, carnet de circulación y RCV vigentes confirmados.`;
+        if (WHATSAPP_DINO) {
+          fb.style.color = '#12691F';
+          fb.textContent = 'Abriendo WhatsApp con tu postulación lista.';
+          window.open(`https://wa.me/${WHATSAPP_DINO}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        } else {
+          const subject = `Postulación Dinoconductor - ${d.name}`;
+          fb.style.color = '#12691F';
+          fb.textContent = `Abriendo tu correo hacia ${EMAIL_DINO}. También puedes usar "Copiar resumen" y enviarlo por @dinodriversapp.`;
+          window.location.href = `mailto:${EMAIL_DINO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+        }
+      });
+
+      document.getElementById('copyApplyBtn').addEventListener('click', async () => {
+        const fb = document.getElementById('ddFeedback');
+        const d = buildDriverSummary();
+        if (!validateDriver(d, fb)) return;
+        const text = `Postulación Dinoconductor | Nombre: ${d.name} | Cédula: ${d.ced} | Tel: ${d.phone} | ${d.veh}: ${d.model} | Zona: ${d.city} | Documentos vigentes confirmados.`;
+        try {
+          await navigator.clipboard.writeText(text);
+          fb.style.color = '#12691F';
+          fb.textContent = `Resumen copiado. Puedes enviarlo a ${EMAIL_DINO} o por mensaje directo a @dinodriversapp.`;
+        } catch (_) {
+          fb.style.color = '#12691F';
+          fb.textContent = `Envía tus datos a ${EMAIL_DINO} o por @dinodriversapp.`;
+        }
+      });
+
+      // Modals
+      document.querySelectorAll('[data-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dlg = document.getElementById(btn.dataset.modal);
+          if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+        });
+      });
+      document.querySelectorAll('dialog.legal-modal').forEach(dlg => {
+        dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+        dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      });
+
+      // Cookie Notice Bar
+      const cookieBar = document.getElementById('cookieBar');
+      try {
+        if (localStorage.getItem('dd_cookie_notice_ok') === '1') cookieBar.classList.add('hidden');
+      } catch (_) {}
+      document.getElementById('cookieAccept').addEventListener('click', () => {
+        cookieBar.classList.add('hidden');
+        try { localStorage.setItem('dd_cookie_notice_ok', '1'); } catch (_) {}
+      });
+
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+    })();
   </script>
 </body>
 </html>
