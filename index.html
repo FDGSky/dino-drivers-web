@@ -4,9 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DinoDrivers — Pide tu viaje en carro o moto y propón tu tarifa</title>
-  <meta name="description" content="DinoDrivers es tu app de movilidad urbana en carro o moto. Descárgala en Google Play y App Store o regístrate como Dinoconductor.">
+  <meta name="description" content="DinoDrivers es tu app de movilidad urbana en carro o moto en Venezuela. Descárgala en Google Play y App Store o postúlate como Dinoconductor.">
   <meta name="theme-color" content="#169C46">
+  <link rel="canonical" href="https://fdgsky.github.io/dino-drivers-web/">
   <link rel="icon" href="./assets/dino_logo.webp" type="image/webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:site_name" content="DinoDrivers">
+  <meta property="og:title" content="DinoDrivers — Pide tu viaje en carro o moto y propón tu tarifa">
+  <meta property="og:description" content="Muévete por la ciudad en carro o moto acordando tu tarifa directo en la app oficial de DinoDrivers.">
+  <meta property="og:url" content="https://fdgsky.github.io/dino-drivers-web/">
+  <meta property="og:image" content="https://fdgsky.github.io/dino-drivers-web/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DinoDrivers — Movilidad urbana en carro o moto">
+  <meta name="twitter:description" content="Descarga DinoDrivers en Google Play y App Store y acuerda tu tarifa antes de viajar.">
+  <meta name="twitter:image" content="https://fdgsky.github.io/dino-drivers-web/og-preview.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "DinoDrivers",
+    "operatingSystem": "Android, iOS",
+    "applicationCategory": "TravelApplication",
+    "description": "Aplicación de movilidad urbana en carro o moto donde propones y acuerdas tu tarifa antes de iniciar el viaje.",
+    "url": "https://fdgsky.github.io/dino-drivers-web/",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.dino.riders.app",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Dinodrivers C.A.",
+      "url": "https://dinodrivers.com/",
+      "email": "dinodrivers2024@gmail.com"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,7 +71,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    html { scroll-behavior: smooth; scroll-padding-top: 108px; overflow-x: clip; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       font-family: var(--font-body);
@@ -170,15 +202,16 @@
       border-bottom: 1px solid var(--hairline);
     }
     .mobile-drawer a:last-child { border-bottom: 0; margin-top: 12px; }
+    .mobile-drawer a.btn-canopy { color: var(--pearl); justify-content: center; }
 
-    /* ===== FULL-BLEED SUNLIT SKY + 3D DINOSAUR HORIZON HERO (ZERO BOX, ZERO SEAM, ZERO LABELS) ===== */
+    /* ===== FULL-BLEED SUNLIT URBAN AVENUE HERO (AUTHENTIC PHOTO, ZERO FAKE INPUTS) ===== */
     .hero {
       position: relative;
-      min-height: min(94vh, 790px);
+      min-height: min(92vh, 770px);
       display: flex;
       align-items: center;
-      padding: 122px 0 92px;
-      background: #CBE8FB;
+      padding: 122px 0 88px;
+      background: #E8F4FA;
       overflow: hidden;
     }
     .hero-bg {
@@ -187,8 +220,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center bottom;
-      transform: scale(1.08) translateX(9%);
+      object-position: 68% 62%;
       z-index: 0;
     }
     .hero-scrim {
@@ -197,12 +229,12 @@
       z-index: 1;
       background:
         linear-gradient(
-          90deg,
-          rgba(244, 251, 255, 1) 0%,
-          rgba(244, 251, 255, 0.98) 28%,
-          rgba(244, 251, 255, 0.80) 44%,
-          rgba(244, 251, 255, 0.25) 58%,
-          rgba(244, 251, 255, 0) 70%
+          92deg,
+          rgba(255, 255, 255, 0.96) 0%,
+          rgba(255, 255, 255, 0.92) 34%,
+          rgba(255, 255, 255, 0.68) 50%,
+          rgba(255, 255, 255, 0.14) 66%,
+          rgba(255, 255, 255, 0) 78%
         ),
         linear-gradient(
           180deg,
@@ -216,7 +248,7 @@
     .hero h1 {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(2.55rem, 4.8vw, 3.85rem);
+      font-size: clamp(2.5rem, 4.7vw, 3.85rem);
       line-height: 1.04;
       letter-spacing: -0.03em;
       color: var(--forest);
@@ -227,18 +259,18 @@
       font-size: 17.5px;
       line-height: 1.56;
       color: var(--ink-2);
-      margin: 0 0 28px;
-      max-width: 495px;
+      margin: 0 0 26px;
+      max-width: 500px;
     }
 
-    /* Sculpted Soft-Frosted Ride Launcher */
+    /* Honest Modality Preview Card (Zero Fake Inputs) */
     .ride-card {
-      background: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: var(--r-lg);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow-float);
       margin-bottom: 20px;
     }
@@ -268,38 +300,14 @@
       color: var(--pearl);
       box-shadow: 0 4px 12px rgba(13, 36, 21, 0.18);
     }
-    .route-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .route-field { position: relative; display: flex; align-items: center; }
-    .route-dot {
-      position: absolute; left: 16px; width: 9px; height: 9px;
-      border-radius: 50%; background: var(--canopy); pointer-events: none;
+    .ride-summary {
+      font-size: 15px;
+      line-height: 1.52;
+      color: var(--ink-2);
+      margin: 0 0 16px;
     }
-    .route-dot.dest { border-radius: 3px; background: var(--forest); }
-    .route-field input {
-      width: 100%; min-height: 50px; padding: 11px 16px 11px 36px;
-      border-radius: var(--r-sm); border: 1px solid var(--hairline);
-      background: var(--mist); color: var(--ink); font-size: 15px; font-weight: 500;
-      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .route-field input:focus {
-      background: var(--pearl);
-      border-color: var(--canopy);
-      box-shadow: 0 0 0 4px rgba(22, 156, 70, 0.14);
-      outline: none;
-    }
-    .route-field input::placeholder { color: #5E7063; }
-
-    .ride-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .ride-note { font-size: 14px; color: var(--muted); font-weight: 500; }
-    .ride-go {
-      min-height: 48px; padding: 11px 24px; border-radius: var(--r-pill); border: 0;
-      background: var(--canopy); color: var(--pearl); font-size: 15px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
-      box-shadow: 0 8px 22px rgba(22, 156, 70, 0.25);
-      transition: background 0.16s ease, transform 0.15s ease;
-    }
-    .ride-go:hover { background: var(--canopy-hover); transform: translateY(-1px); }
-    .ride-hint { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--canopy-hover); }
+    .ride-summary strong { color: var(--forest); }
+    .ride-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
     /* Dark Official Store Badges */
     .stores-row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -777,28 +785,13 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
       font-size: 14px; color: #9DB8A5;
     }
-
-    /* ===== COMPACT FLOATING PILL COOKIE NOTICE ===== */
-    .cookie-bar {
-      position: fixed; right: 18px; bottom: 18px; max-width: 440px;
-      background: rgba(13, 36, 21, 0.94); backdrop-filter: blur(14px);
-      color: var(--pearl); border: 1px solid rgba(124, 232, 140, 0.35);
-      border-radius: var(--r-pill); padding: 9px 10px 9px 18px;
-      box-shadow: var(--shadow-float);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 200;
+    .footer-cookie-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(124, 232, 140, 0.12); color: var(--mint);
+      border: 1px solid rgba(124, 232, 140, 0.35); border-radius: var(--r-pill);
+      padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .cookie-bar p { margin: 0; font-size: 13.5px; line-height: 1.3; color: #E3F1E6; }
-    .cookie-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .cookie-link {
-      background: rgba(255, 255, 255, 0.10); border: 0; color: var(--pearl);
-      min-height: 36px; padding: 6px 12px; border-radius: var(--r-pill);
-      font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .cookie-ok {
-      background: var(--mint); color: var(--forest); border: 0;
-      min-height: 36px; padding: 6px 14px; border-radius: var(--r-pill);
-      font-size: 13px; font-weight: 800; cursor: pointer;
-    }
+    .footer-cookie-btn:hover { background: var(--mint); color: var(--forest); }
     .hidden { display: none !important; }
 
     /* ===== SCULPTED LEGAL MODALS ===== */
@@ -899,65 +892,52 @@
   </div>
 
   <main id="contenido">
-    <!-- FULL-BLEED SUNLIT SKY + 3D DINOSAUR HORIZON HERO -->
+    <!-- FULL-BLEED SUNLIT URBAN AVENUE HERO (HONEST UX, ZERO FAKE INPUTS) -->
     <section class="hero" id="inicio">
-      <img class="hero-bg" src="./assets/dino_sky_hill_hero.webp" alt="Mascota dinosaurio 3D y emblema DD de DinoDrivers bajo cielo despejado" width="1376" height="768">
+      <img class="hero-bg" src="./assets/dino_urban_hero.webp" alt="Avenida urbana venezolana con carro y motocicleta circulando bajo cielo despejado" width="1376" height="768">
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="wrap">
         <div class="hero-content">
-          <h1>Pide tu viaje y <span class="accent">propón tu tarifa.</span></h1>
-          <p class="hero-lead">Muévete por la ciudad en carro o moto con DinoDrivers. Indica tu ruta y acuerda tu traslado directamente desde la aplicación.</p>
+          <h1>Pide tu viaje y<br><span class="accent">propón tu tarifa.</span></h1>
+          <p class="hero-lead">Muévete por la ciudad en carro o moto con DinoDrivers. Elige tu modalidad y acuerda el costo de tu traslado directamente desde la aplicación.</p>
 
-          <form class="ride-card" id="rideLauncherForm" novalidate>
+          <div class="ride-card" id="heroModeCard">
             <div class="ride-modes" role="tablist" aria-label="Modalidad de viaje">
-              <button type="button" class="ride-mode active" data-mode="Carro" role="tab" aria-selected="true">
+              <button type="button" class="ride-mode active" data-mode="carro" role="tab" aria-selected="true">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17h14l-1.5-6h-11L5 17Z"/><path d="M7 11l2-4h6l2 4"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
                 Carro
               </button>
-              <button type="button" class="ride-mode" data-mode="Moto" role="tab" aria-selected="false">
+              <button type="button" class="ride-mode" data-mode="moto" role="tab" aria-selected="false">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h4l3-7h-4l-1.5 3.5H7"/></svg>
                 Moto
               </button>
             </div>
 
-            <div class="route-row">
-              <div class="route-field">
-                <span class="route-dot" aria-hidden="true"></span>
-                <label class="skip-link" for="pickupInput">¿Dónde te encuentras?</label>
-                <input id="pickupInput" type="text" placeholder="¿Dónde te encuentras?">
-              </div>
-              <div class="route-field">
-                <span class="route-dot dest" aria-hidden="true"></span>
-                <label class="skip-link" for="dropoffInput">¿A dónde vas?</label>
-                <input id="dropoffInput" type="text" placeholder="¿A dónde vas?">
-              </div>
-            </div>
+            <p class="ride-summary" id="heroModeSummary">
+              <strong>Viajes en carro:</strong> comodidad para trayectos diarios, compras o traslados acompañados. Indica tu origen y destino en la app y negocia tu tarifa antes de salir.
+            </p>
 
             <div class="ride-actions">
-              <span class="ride-note">Acuerdas tu tarifa directo en la app</span>
-              <button type="submit" class="ride-go">Continuar en la App →</button>
+              <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Descargar DinoDrivers en Google Play">
+                <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
+                  <path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
+                  <path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/>
+                  <path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/>
+                </svg>
+                <div><small>Descargar en</small><span>Google Play</span></div>
+              </a>
+              <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Ver ficha de Dinodrivers en Apple App Store">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
+                </svg>
+                <div><small>Ficha oficial iOS</small><span>App Store</span></div>
+              </a>
             </div>
-            <div class="ride-hint" id="rideHint" role="status" aria-live="polite"></div>
-          </form>
-
-          <div class="stores-row">
-            <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Descargar DinoDrivers en Google Play">
-              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
-                <path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
-                <path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/>
-                <path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/>
-              </svg>
-              <div><small>Disponible en</small><span>Google Play</span></div>
-            </a>
-            <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Ver DinoDrivers en App Store">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
-              </svg>
-              <div><small>Descárgala en</small><span>App Store</span></div>
-            </a>
           </div>
+
+          <a href="#conductores" class="btn btn-sage" style="white-space:normal;text-align:center;">Postularme como Dinoconductor →</a>
         </div>
       </div>
     </section>
@@ -1005,13 +985,13 @@
                   <li>Propones y acuerdas la tarifa antes de iniciar el recorrido.</li>
                   <li>Disponible en Google Play y Apple App Store.</li>
                 </ul>
-                <div><a href="#app" class="btn btn-canopy">Descargar App →</a></div>
+                <div><a href="#app" class="btn btn-canopy">Ver cómo funciona →</a></div>
               </div>
             </article>
 
             <article class="mode-panel hidden" id="m-moto" role="tabpanel">
               <div class="mode-media">
-                <img src="./assets/dino_sky_hill_hero.webp" alt="Traslados ágiles en moto con DinoDrivers" width="1376" height="768" loading="eager">
+                <img src="./assets/dino_moto_urban.webp" alt="Conductor de moto entregando casco de seguridad a pasajera en calle venezolana" width="880" height="495" loading="eager">
               </div>
               <div class="mode-body">
                 <h3>Viaja en Moto</h3>
@@ -1021,7 +1001,7 @@
                   <li>Ves los datos del conductor asignado dentro de la app.</li>
                   <li>Tarifa acordada antes de confirmar el viaje.</li>
                 </ul>
-                <div><a href="#app" class="btn btn-canopy">Descargar App →</a></div>
+                <div><a href="#app" class="btn btn-canopy">Ver cómo funciona →</a></div>
               </div>
             </article>
 
@@ -1034,7 +1014,7 @@
                 <p>Registra tu carro o moto, maneja tu propio horario y recibe solicitudes de pasajeros directamente en tu teléfono.</p>
                 <ul class="mode-bullets">
                   <li>Aplica para conductores con carro o motocicleta en buen estado.</li>
-                  <li>Validación con cédula, licencia, carnet de circulación y RCV.</li>
+                  <li>Validación documental en el proceso de activación oficial.</li>
                   <li>Soporte humano directo por correo oficial y @dinodriversapp.</li>
                 </ul>
                 <div><a href="./conductores.html" class="btn btn-canopy">Postularme ahora →</a></div>
@@ -1045,42 +1025,50 @@
       </div>
     </section>
 
-    <!-- BRIGHT MISTY-SAGE APP WALKTHROUGH WITH 3D PHONE SWAP -->
+    <!-- BRIGHT MISTY-SAGE APP WALKTHROUGH (4 STEPS SYNCED 1-TO-1 WITH OFFICIAL PLAY STORE VIEWS) -->
     <section class="app-sec" id="app">
       <div class="wrap">
         <div class="app-canvas">
           <div class="app-copy">
-            <h2>Así pides un viaje en la app</h2>
-            <p>Explora las pantallas reales publicadas en Google Play. Todo ocurre directamente dentro de tu teléfono.</p>
+            <h2>Así funciona DinoDrivers</h2>
+            <p>Recorre las 4 vistas oficiales publicadas en Google Play para pasajeros y Dinoconductores.</p>
 
             <div class="step-list" role="tablist" aria-label="Pasos de uso de la aplicación">
               <button type="button" class="step-btn active" data-idx="0" role="tab" aria-selected="true">
                 <span class="step-num">1</span>
                 <div>
-                  <strong>Indica tu punto de partida y destino</strong>
-                  <span>Selecciona tu ubicación en el mapa y elige si deseas viajar en carro o moto.</span>
+                  <strong>Descarga la aplicación oficial</strong>
+                  <span>Instala DinoDrivers en tu teléfono Android o consulta la ficha oficial de iOS.</span>
                 </div>
               </button>
 
               <button type="button" class="step-btn" data-idx="1" role="tab" aria-selected="false">
                 <span class="step-num">2</span>
                 <div>
-                  <strong>Propón y acuerda tu tarifa</strong>
-                  <span>Antes de confirmar el viaje, ves y acuerdas el monto directamente en la aplicación.</span>
+                  <strong>Elige tu perfil al iniciar</strong>
+                  <span>Selecciona si vas a usar la app como Pasajero o como Conductor, y cambia de rol cuando lo necesites.</span>
                 </div>
               </button>
 
               <button type="button" class="step-btn" data-idx="2" role="tab" aria-selected="false">
                 <span class="step-num">3</span>
                 <div>
-                  <strong>Conecta con tu Dinoconductor</strong>
-                  <span>Visualiza los detalles del conductor asignado y sigue el trayecto hasta tu destino.</span>
+                  <strong>Planifica tu ruta y propón tu tarifa</strong>
+                  <span>Indica origen y destino, elige Carro o Moto y negocia una tarifa personalizada antes de confirmar.</span>
+                </div>
+              </button>
+
+              <button type="button" class="step-btn" data-idx="3" role="tab" aria-selected="false">
+                <span class="step-num">4</span>
+                <div>
+                  <strong>Conéctate como Dinoconductor</strong>
+                  <span>Activa tu disponibilidad en el mapa para empezar a recibir solicitudes de viaje en tu ciudad.</span>
                 </div>
               </button>
             </div>
 
             <div class="honest-note">
-              <strong>Sin precios estimados falsos en la web:</strong> las tarifas y disponibilidad se muestran en tiempo real únicamente dentro de la aplicación oficial de DinoDrivers.
+              <strong>Sin precios estimados falsos en la web:</strong> la disponibilidad por ciudad y el monto de cada viaje se consultan y acuerdan en tiempo real únicamente dentro de la aplicación oficial.
             </div>
 
             <div class="stores-row">
@@ -1091,13 +1079,13 @@
                   <path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/>
                   <path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/>
                 </svg>
-                <div><small>Disponible en</small><span>Google Play</span></div>
+                <div><small>Descargar en</small><span>Google Play</span></div>
               </a>
               <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
                 </svg>
-                <div><small>Descárgala en</small><span>App Store</span></div>
+                <div><small>Ficha oficial iOS</small><span>App Store</span></div>
               </a>
             </div>
           </div>
@@ -1106,18 +1094,18 @@
             <div class="phone-shell" id="phoneShell">
               <div class="phone-viewport">
                 <div class="phone-track" id="phoneTrack">
-                  <div class="phone-slide"><img src="./assets/dino_shot_3.webp" alt="Mapa interactivo en DinoDrivers" width="540" height="960" loading="eager"></div>
-                  <div class="phone-slide"><img src="./assets/dino_shot_2.webp" alt="Propuesta de tarifa en DinoDrivers" width="540" height="960" loading="eager"></div>
-                  <div class="phone-slide"><img src="./assets/dino_shot_4.webp" alt="Seguimiento de viaje en DinoDrivers" width="540" height="960" loading="eager"></div>
-                  <div class="phone-slide"><img src="./assets/dino_shot_1.webp" alt="Pantalla principal de DinoDrivers" width="540" height="960" loading="eager"></div>
+                  <div class="phone-slide"><img src="./assets/dino_shot_1.webp" alt="Vista oficial 1: Descarga DinoDrivers" width="540" height="960" loading="eager"></div>
+                  <div class="phone-slide"><img src="./assets/dino_shot_2.webp" alt="Vista oficial 2: Elige tu rol Pasajero o Conductor" width="540" height="960" loading="eager"></div>
+                  <div class="phone-slide"><img src="./assets/dino_shot_3.webp" alt="Vista oficial 3: Planifica tu viaje en carro o moto y propón tu tarifa" width="540" height="960" loading="eager"></div>
+                  <div class="phone-slide"><img src="./assets/dino_shot_4.webp" alt="Vista oficial 4: Modo Dinoconductor conectado para recibir viajes" width="540" height="960" loading="eager"></div>
                 </div>
               </div>
             </div>
-            <div class="shot-pills" aria-label="Capturas oficiales de la app">
-              <button type="button" class="shot-pill active" data-idx="0">Mapa</button>
-              <button type="button" class="shot-pill" data-idx="1">Tarifa</button>
-              <button type="button" class="shot-pill" data-idx="2">Viaje</button>
-              <button type="button" class="shot-pill" data-idx="3">Inicio</button>
+            <div class="shot-pills" aria-label="Vistas oficiales de la app">
+              <button type="button" class="shot-pill active" data-idx="0">1. Inicio</button>
+              <button type="button" class="shot-pill" data-idx="1">2. Perfil</button>
+              <button type="button" class="shot-pill" data-idx="2">3. Tarifa</button>
+              <button type="button" class="shot-pill" data-idx="3">4. Conductor</button>
             </div>
           </div>
         </div>
@@ -1183,7 +1171,7 @@
 
           <div class="form-card">
             <h3>Solicitud de Dinoconductor</h3>
-            <p>Completa tus datos para enviar tu postulación directa al correo oficial de soporte o copiar el resumen.</p>
+            <p>Completa tus datos básicos de contacto. No solicitamos número de cédula ni fotos de documentos en esta web.</p>
 
             <form id="driverApplyForm" class="driver-form" novalidate>
               <div class="form-grid">
@@ -1192,11 +1180,12 @@
                   <input id="ddName" type="text" required placeholder="Ej. Luis Ramírez">
                 </div>
                 <div class="field">
-                  <label for="ddCedula">
-                    <span>Cédula</span>
-                    <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" class="inline-link">Privacidad ↗</a>
-                  </label>
-                  <input id="ddCedula" type="text" required placeholder="Ej. V-25123456">
+                  <label for="ddAvail">Disponibilidad</label>
+                  <select id="ddAvail">
+                    <option value="Tiempo completo">Tiempo completo</option>
+                    <option value="Medio turno">Medio turno</option>
+                    <option value="Fines de semana">Fines de semana</option>
+                  </select>
                 </div>
                 <div class="field">
                   <label for="ddPhone">Teléfono / WhatsApp</label>
@@ -1214,25 +1203,25 @@
                   <input id="ddModel" type="text" required placeholder="Ej. Chevrolet Aveo 2012">
                 </div>
                 <div class="field full">
-                  <label for="ddCity">Ciudad y sector</label>
-                  <input id="ddCity" type="text" required placeholder="Ej. Barinas · Alto Barinas">
+                  <label for="ddCity">Ciudad y estado</label>
+                  <input id="ddCity" type="text" required placeholder="Ej. Maracay, Aragua · o Barinas">
                 </div>
 
                 <div class="checks-group">
                   <label class="check-row">
                     <input type="checkbox" id="ddDocs" required>
-                    <span>Confirmo que poseo licencia de conducir, carnet de circulación y RCV vigentes.</span>
+                    <span>Confirmo que poseo cédula, licencia, carnet de circulación y RCV vigentes (se validan al activar la cuenta oficial).</span>
                   </label>
                   <label class="check-row">
                     <input type="checkbox" id="ddPriv" required>
-                    <span>Autorizo el tratamiento de estos datos para mi registro de conductor conforme a la <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" class="inline-link">Política de Privacidad</a>.</span>
+                    <span>Autorizo el contacto inicial para mi registro conforme a la <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" class="inline-link">Política de Privacidad</a>.</span>
                   </label>
                 </div>
               </div>
 
               <div>
                 <div class="form-actions">
-                  <button type="submit" class="form-submit">Enviar postulación →</button>
+                  <button type="submit" class="form-submit">Enviar postulación por correo →</button>
                   <button type="button" class="form-copy" id="copyApplyBtn">Copiar resumen</button>
                 </div>
                 <div class="form-feedback" id="ddFeedback" role="status" aria-live="polite"></div>
@@ -1258,11 +1247,11 @@
           </details>
           <details class="faq-item">
             <summary>¿Cómo funciona la tarifa del viaje? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">Al indicar tu origen y destino dentro de la aplicación, puedes proponer y acordar la tarifa del traslado directamente antes de iniciar el viaje.</div>
+            <div class="faq-body">Al indicar tu origen y destino dentro de la aplicación, ves una tarifa sugerida y puedes proponer y acordar una tarifa personalizada antes de iniciar el viaje.</div>
           </details>
           <details class="faq-item">
             <summary>¿También ofrecen entregas o delivery? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">Puedes visitar nuestra sección dedicada de <a href="./delivery.html" class="inline-link">DinoDrivers Delivery</a>, seguir a <a href="https://www.instagram.com/dinodriversdelivery/" target="_blank" rel="noopener noreferrer" class="inline-link">@dinodriversdelivery</a> o pedir mandaditos con nuestro aliado <a href="https://fdgsky.github.io/rappi-drivers-web/" target="_blank" rel="noopener noreferrer" class="inline-link">Rappi Drivers ↗</a>.</div>
+            <div class="faq-body">Puedes visitar nuestra sección dedicada de <a href="./delivery.html" class="inline-link">DinoDrivers Delivery</a> o seguir el canal oficial <a href="https://www.instagram.com/dinodriversdelivery/" target="_blank" rel="noopener noreferrer" class="inline-link">@dinodriversdelivery</a>.</div>
           </details>
           <details class="faq-item">
             <summary>¿Cómo solicito la eliminación de mi cuenta o datos? <span class="faq-plus" aria-hidden="true">+</span></summary>
@@ -1311,7 +1300,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="44" height="44" loading="lazy">
+            <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="44" height="44" loading="eager">
             <div>
               <strong>Dinodrivers C.A.</strong>
               <span style="font-size:14px;color:#9DB8A5;">Movilidad en carro y moto</span>
@@ -1326,7 +1315,6 @@
             <li><a href="./viajar.html">Landing Pasajeros y App</a></li>
             <li><a href="./conductores.html">Landing Dinoconductores</a></li>
             <li><a href="./delivery.html">Landing Delivery</a></li>
-            <li><a href="https://fdgsky.github.io/rappi-drivers-web/" target="_blank" rel="noopener noreferrer">Aliado Rappi Drivers <span class="nowrap-arrow">↗</span></a></li>
           </ul>
         </div>
 
@@ -1352,20 +1340,11 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© <span id="yearNow">2026</span> Dinodrivers C.A. — Todos los derechos reservados.</span>
-        <span>Soporte oficial: dinodrivers2024@gmail.com</span>
+        <span>© <span id="yearNow">2026</span> Dinodrivers C.A. · Soporte: dinodrivers2024@gmail.com</span>
+        <button type="button" class="footer-cookie-btn" data-modal="modalCookies">0 cookies de rastreo · Política de Cookies</button>
       </div>
     </footer>
   </div>
-
-  <!-- COMPACT FLOATING PILL COOKIE NOTICE -->
-  <aside class="cookie-bar" id="cookieBar" aria-label="Aviso de cookies">
-    <p><strong>0 cookies de rastreo</strong> ni publicidad.</p>
-    <div class="cookie-actions">
-      <button type="button" class="cookie-link" data-modal="modalCookies">Política</button>
-      <button type="button" class="cookie-ok" id="cookieAccept">OK</button>
-    </div>
-  </aside>
 
   <!-- LEGAL MODALS -->
   <dialog class="legal-modal" id="modalTerminos" aria-labelledby="tTerm">
@@ -1392,8 +1371,8 @@
     <div class="modal-body">
       <p><strong>¿Este sitio utiliza cookies de rastreo? No.</strong></p>
       <ul>
-        <li><strong>0 cookies publicitarias ni analíticas:</strong> este sitio web no instala píxeles de terceros, Google Analytics ni rastreadores comerciales.</li>
-        <li><strong>Almacenamiento local mínimo:</strong> únicamente guardamos en <code>localStorage</code> cuando cierras este aviso informativo.</li>
+        <li><strong>0 cookies propias ni de terceros:</strong> este sitio web informativo no instala cookies publicitarias, analíticas ni píxeles de seguimiento comercial.</li>
+        <li><strong>Sin almacenamiento de rastreo:</strong> no guardamos perfiles ni identificadores comerciales en tu dispositivo.</li>
         <li><strong>Servicios externos:</strong> al abrir Google Play, App Store, Instagram o <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" class="inline-link">dinodrivers.com</a>, aplican las políticas propias de esos servicios.</li>
       </ul>
     </div>
@@ -1417,8 +1396,6 @@
     (function () {
       const WHATSAPP_DINO = "";
       const EMAIL_DINO = "dinodrivers2024@gmail.com";
-      const PLAY_URL = "https://play.google.com/store/apps/details?id=com.dino.riders.app";
-      const IOS_URL = "https://apps.apple.com/us/developer/dinodrivers/id1833775315";
 
       const header = document.getElementById('topHeader');
       window.addEventListener('scroll', () => {
@@ -1438,28 +1415,22 @@
         });
       });
 
-      // Ride Launcher
-      let selectedMode = 'Carro';
+      // Hero Modality Preview Toggle (Honest UX, zero fake route forms)
+      const heroSummary = document.getElementById('heroModeSummary');
+      const MODE_COPY = {
+        carro: '<strong>Viajes en carro:</strong> comodidad para trayectos diarios, compras o traslados acompañados. Indica tu origen y destino en la app y negocia tu tarifa antes de salir.',
+        moto: '<strong>Viajes en moto:</strong> traslados ágiles individuales para moverte más rápido en horas de tráfico. Acuerdas el monto directo en la app antes de confirmar.'
+      };
       document.querySelectorAll('.ride-mode').forEach(btn => {
         btn.addEventListener('click', () => {
-          selectedMode = btn.dataset.mode;
+          const mode = btn.dataset.mode;
           document.querySelectorAll('.ride-mode').forEach(b => {
             const active = b === btn;
             b.classList.toggle('active', active);
             b.setAttribute('aria-selected', String(active));
           });
+          if (MODE_COPY[mode]) heroSummary.innerHTML = MODE_COPY[mode];
         });
-      });
-      document.getElementById('rideLauncherForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const from = document.getElementById('pickupInput').value.trim();
-        const to = document.getElementById('dropoffInput').value.trim();
-        const hint = document.getElementById('rideHint');
-        const isApple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
-        hint.textContent = (from || to)
-          ? `Viaje en ${selectedMode} (${from || 'tu ubicación'} → ${to || 'tu destino'}): continúa dentro de la app DinoDrivers para proponer tu tarifa.`
-          : `Abre o descarga la app oficial de DinoDrivers para pedir tu viaje en ${selectedMode}.`;
-        window.open(isApple ? IOS_URL : PLAY_URL, '_blank', 'noopener,noreferrer');
       });
 
       // Left-Rail Modes Switcher
@@ -1476,7 +1447,7 @@
         });
       });
 
-      // Animated 3D Phone Swap Carousel
+      // Animated 3D Phone Swap Carousel (4 steps 1-to-1 synced with 4 Play Store views)
       const phoneTrack = document.getElementById('phoneTrack');
       const phoneShell = document.getElementById('phoneShell');
       const stepBtns = document.querySelectorAll('.step-btn');
@@ -1509,11 +1480,11 @@
       stepBtns.forEach(b => b.addEventListener('click', () => goPhoneSlide(Number(b.dataset.idx))));
       shotPills.forEach(p => p.addEventListener('click', () => goPhoneSlide(Number(p.dataset.idx))));
 
-      // Driver Application Form
+      // Driver Pre-Registration Form (privacy-safe: no ID numbers sent in plain text)
       function readDriver() {
         return {
           name: document.getElementById('ddName').value.trim(),
-          ced: document.getElementById('ddCedula').value.trim(),
+          avail: document.getElementById('ddAvail').value,
           phone: document.getElementById('ddPhone').value.trim(),
           veh: document.getElementById('ddVehicle').value,
           model: document.getElementById('ddModel').value.trim(),
@@ -1523,7 +1494,7 @@
         };
       }
       function validateDriver(d, fb) {
-        if (!d.name || !d.ced || !d.phone || !d.model || !d.city) {
+        if (!d.name || !d.phone || !d.model || !d.city) {
           fb.style.color = '#B42318'; fb.textContent = 'Completa todos los campos para enviar tu postulación.'; return false;
         }
         if (!d.docs || !d.priv) {
@@ -1537,13 +1508,13 @@
         const fb = document.getElementById('ddFeedback');
         const d = readDriver();
         if (!validateDriver(d, fb)) return;
-        const text = `Postulación Dinoconductor:\n• Nombre: ${d.name}\n• Cédula: ${d.ced}\n• Teléfono: ${d.phone}\n• Vehículo: ${d.veh} (${d.model})\n• Ciudad/Sector: ${d.city}\n• Documentos: Licencia, carnet de circulación y RCV vigentes confirmados.`;
+        const text = `Pre-registro Dinoconductor:\n• Nombre: ${d.name}\n• Disponibilidad: ${d.avail}\n• Teléfono: ${d.phone}\n• Vehículo: ${d.veh} (${d.model})\n• Ciudad: ${d.city}\n• Documentación vigente lista para validación oficial.`;
         if (WHATSAPP_DINO) {
           fb.style.color = '#118038'; fb.textContent = 'Abriendo WhatsApp con tu postulación lista.';
           window.open(`https://wa.me/${WHATSAPP_DINO}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
         } else {
           fb.style.color = '#118038';
-          fb.textContent = `Abriendo tu correo hacia ${EMAIL_DINO}. También puedes usar "Copiar resumen" y enviarlo a @dinodriversapp.`;
+          fb.textContent = `Abriendo tu correo hacia ${EMAIL_DINO}. También puedes copiar el resumen con el botón de al lado.`;
           window.location.href = `mailto:${EMAIL_DINO}?subject=${encodeURIComponent('Postulación Dinoconductor - ' + d.name)}&body=${encodeURIComponent(text)}`;
         }
       });
@@ -1552,16 +1523,16 @@
         const fb = document.getElementById('ddFeedback');
         const d = readDriver();
         if (!validateDriver(d, fb)) return;
-        const text = `Postulación Dinoconductor | Nombre: ${d.name} | Cédula: ${d.ced} | Tel: ${d.phone} | ${d.veh}: ${d.model} | Zona: ${d.city} | Documentos vigentes confirmados.`;
+        const text = `Pre-registro Dinoconductor | Nombre: ${d.name} | Disponibilidad: ${d.avail} | Tel: ${d.phone} | ${d.veh}: ${d.model} | Ciudad: ${d.city} | Documentos vigentes listos para validación.`;
         try {
           await navigator.clipboard.writeText(text);
-          fb.style.color = '#118038'; fb.textContent = `Resumen copiado. Envíalo a ${EMAIL_DINO} o por mensaje a @dinodriversapp.`;
+          fb.style.color = '#118038'; fb.textContent = `Resumen copiado. Envíalo a ${EMAIL_DINO} o por @dinodriversapp (no adjuntes fotos de cédula hasta validación oficial).`;
         } catch (_) {
-          fb.style.color = '#118038'; fb.textContent = `Envía tus datos a ${EMAIL_DINO} o por @dinodriversapp.`;
+          fb.style.color = '#118038'; fb.textContent = `Envía tus datos básicos a ${EMAIL_DINO} o @dinodriversapp.`;
         }
       });
 
-      // Modals & Cookie Bar
+      // Modals
       document.querySelectorAll('[data-modal]').forEach(btn => {
         btn.addEventListener('click', () => {
           const dlg = document.getElementById(btn.dataset.modal);
@@ -1571,12 +1542,6 @@
       document.querySelectorAll('dialog.legal-modal').forEach(dlg => {
         dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
         dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-      });
-      const cookieBar = document.getElementById('cookieBar');
-      try { if (localStorage.getItem('dd_cookie_notice_ok') === '1') cookieBar.classList.add('hidden'); } catch (_) {}
-      document.getElementById('cookieAccept').addEventListener('click', () => {
-        cookieBar.classList.add('hidden');
-        try { localStorage.setItem('dd_cookie_notice_ok', '1'); } catch (_) {}
       });
       document.getElementById('yearNow').textContent = new Date().getFullYear();
     })();
