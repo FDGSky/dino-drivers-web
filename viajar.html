@@ -6,7 +6,16 @@
   <title>Viaja en Carro o Moto — DinoDrivers</title>
   <meta name="description" content="Descarga DinoDrivers en Google Play o App Store, elige carro o moto y propón tu tarifa directamente en la aplicación.">
   <meta name="theme-color" content="#169C46">
+  <link rel="canonical" href="https://fdgsky.github.io/dino-drivers-web/viajar.html">
   <link rel="icon" href="./assets/dino_logo.webp" type="image/webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:site_name" content="DinoDrivers">
+  <meta property="og:title" content="Viaja en Carro o Moto — DinoDrivers">
+  <meta property="og:description" content="Descarga DinoDrivers en Google Play o App Store, elige carro o moto y propón tu tarifa directamente en la aplicación.">
+  <meta property="og:url" content="https://fdgsky.github.io/dino-drivers-web/viajar.html">
+  <meta property="og:image" content="https://fdgsky.github.io/dino-drivers-web/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
@@ -157,30 +166,24 @@
           <h1>Viaja en carro o moto y <span>propón tu tarifa.</span></h1>
           <p class="hero-lead">Descarga DinoDrivers en tu teléfono, marca tu ruta en el mapa y acuerda tu traslado antes de salir.</p>
 
-          <form class="ride-box" id="vForm" novalidate>
-            <div class="modes">
-              <button type="button" class="active" data-m="Carro">Carro</button>
-              <button type="button" data-m="Moto">Moto</button>
+          <div class="ride-box" id="vModeBox">
+            <div class="modes" role="tablist" aria-label="Modalidad de viaje">
+              <button type="button" class="active" data-m="carro" role="tab" aria-selected="true">Carro</button>
+              <button type="button" data-m="moto" role="tab" aria-selected="false">Moto</button>
             </div>
-            <div class="inputs">
-              <input id="vFrom" type="text" placeholder="¿Dónde te encuentras?">
-              <input id="vTo" type="text" placeholder="¿A dónde vas?">
+            <p id="vModeSummary" style="margin:0 0 14px;font-size:15px;color:var(--ink-2);line-height:1.5;">
+              <strong>Viajes en carro:</strong> comodidad para trayectos diarios, compras o traslados acompañados. Indica tu origen y destino en la app y negocia tu tarifa antes de salir.
+            </p>
+            <div class="stores-row">
+              <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="store-btn">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/></svg>
+                <div><small>Descargar en</small><span>Google Play</span></div>
+              </a>
+              <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+                <div><small>Ficha oficial iOS</small><span>App Store</span></div>
+              </a>
             </div>
-            <div class="ride-foot">
-              <span>Acuerdas la tarifa directo en la app</span>
-              <button type="submit" class="ride-go">Continuar en la App →</button>
-            </div>
-          </form>
-
-          <div class="stores-row">
-            <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="store-btn">
-              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/></svg>
-              <div><small>Disponible en</small><span>Google Play</span></div>
-            </a>
-            <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
-              <div><small>Descárgala en</small><span>App Store</span></div>
-            </a>
           </div>
         </div>
       </div>
@@ -190,15 +193,15 @@
       <div class="wrap app-grid">
         <div class="app-copy">
           <h2>Explora la app por dentro</h2>
-          <p>Selecciona cada botón para ver las pantallas reales publicadas en Google Play: mapa, propuesta de tarifa, viaje e inicio.</p>
+          <p>Selecciona cada paso para ver las 4 capturas oficiales publicadas en Google Play: Inicio, Perfil, Tarifa y Conductor.</p>
           <div class="stores-row">
             <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="store-btn" style="background:#FFF;color:#0B1A0F;">
               <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/></svg>
-              <div><small>Disponible en</small><span>Google Play</span></div>
+              <div><small>Descargar en</small><span>Google Play</span></div>
             </a>
             <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn" style="background:#FFF;color:#0B1A0F;">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
-              <div><small>Descárgala en</small><span>App Store</span></div>
+              <div><small>Ficha oficial iOS</small><span>App Store</span></div>
             </a>
           </div>
         </div>
@@ -206,18 +209,18 @@
           <div class="phone-shell" id="pShell">
             <div class="phone-viewport">
               <div class="phone-track" id="pTrack">
-                <div class="phone-slide"><img src="./assets/dino_shot_3.webp" alt="Mapa en DinoDrivers" width="540" height="960" loading="eager"></div>
-                <div class="phone-slide"><img src="./assets/dino_shot_2.webp" alt="Tarifa en DinoDrivers" width="540" height="960" loading="eager"></div>
-                <div class="phone-slide"><img src="./assets/dino_shot_4.webp" alt="Viaje en DinoDrivers" width="540" height="960" loading="eager"></div>
-                <div class="phone-slide"><img src="./assets/dino_shot_1.webp" alt="Inicio en DinoDrivers" width="540" height="960" loading="eager"></div>
+                <div class="phone-slide"><img src="./assets/dino_shot_1.webp" alt="Pantalla de inicio Descarga DinoDrivers" width="540" height="960" loading="eager"></div>
+                <div class="phone-slide"><img src="./assets/dino_shot_2.webp" alt="Registro y elección de rol en DinoDrivers" width="540" height="960" loading="eager"></div>
+                <div class="phone-slide"><img src="./assets/dino_shot_3.webp" alt="Planifica tu viaje y tarifa en DinoDrivers" width="540" height="960" loading="eager"></div>
+                <div class="phone-slide"><img src="./assets/dino_shot_4.webp" alt="Modo Dinoconductor en DinoDrivers" width="540" height="960" loading="eager"></div>
               </div>
             </div>
           </div>
-          <div class="pills">
-            <button type="button" class="active" data-i="0">Mapa</button>
-            <button type="button" data-i="1">Tarifa</button>
-            <button type="button" data-i="2">Viaje</button>
-            <button type="button" data-i="3">Inicio</button>
+          <div class="pills" role="tablist" aria-label="Pantallas oficiales de la app">
+            <button type="button" class="active" data-i="0" role="tab" aria-selected="true">1. Inicio</button>
+            <button type="button" data-i="1" role="tab" aria-selected="false">2. Perfil</button>
+            <button type="button" data-i="2" role="tab" aria-selected="false">3. Tarifa</button>
+            <button type="button" data-i="3" role="tab" aria-selected="false">4. Conductor</button>
           </div>
         </div>
       </div>
@@ -238,15 +241,21 @@
 
   <script>
     (function () {
-      document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('mobileDrawer').classList.toggle('open'));
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('menuToggle').addEventListener('click', () => drawer.classList.toggle('open'));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer.classList.remove('open'); });
+      const MODE_TEXT = {
+        carro: '<strong>Viajes en carro:</strong> comodidad para trayectos diarios, compras o traslados acompañados. Indica tu origen y destino en la app y negocia tu tarifa antes de salir.',
+        moto: '<strong>Viajes en moto:</strong> traslados ágiles individuales para moverte más rápido en horas de tráfico. Acuerdas el monto directo en la app antes de confirmar.'
+      };
       document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => {
-        document.querySelectorAll('.modes button').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('.modes button').forEach(x => {
+          const active = x === b;
+          x.classList.toggle('active', active);
+          x.setAttribute('aria-selected', String(active));
+        });
+        document.getElementById('vModeSummary').innerHTML = MODE_TEXT[b.dataset.m] || MODE_TEXT.carro;
       }));
-      document.getElementById('vForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const isApple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
-        window.open(isApple ? 'https://apps.apple.com/us/developer/dinodrivers/id1833775315' : 'https://play.google.com/store/apps/details?id=com.dino.riders.app', '_blank', 'noopener,noreferrer');
-      });
       let cur = 0, tm = null;
       const sh = document.getElementById('pShell'), tr = document.getElementById('pTrack');
       document.querySelectorAll('.pills button').forEach(b => b.addEventListener('click', () => {
@@ -254,7 +263,11 @@
         if (idx === cur) return;
         const cls = idx > cur ? 'swap-left' : 'swap-right';
         cur = idx;
-        document.querySelectorAll('.pills button').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('.pills button').forEach(x => {
+          const active = x === b;
+          x.classList.toggle('active', active);
+          x.setAttribute('aria-selected', String(active));
+        });
         sh.classList.remove('swap-left', 'swap-right'); void sh.offsetWidth; sh.classList.add(cls);
         tr.style.transform = `translateX(-${idx * 25}%)`;
         clearTimeout(tm); tm = setTimeout(() => sh.classList.remove('swap-left', 'swap-right'), 260);

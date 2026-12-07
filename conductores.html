@@ -6,7 +6,16 @@
   <title>Conduce como Dinoconductor — DinoDrivers</title>
   <meta name="description" content="Regístrate como Dinoconductor con tu carro o moto en DinoDrivers. Envía tu postulación directa al equipo oficial.">
   <meta name="theme-color" content="#169C46">
+  <link rel="canonical" href="https://fdgsky.github.io/dino-drivers-web/conductores.html">
   <link rel="icon" href="./assets/dino_logo.webp" type="image/webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:site_name" content="DinoDrivers">
+  <meta property="og:title" content="Conduce como Dinoconductor — DinoDrivers">
+  <meta property="og:description" content="Registra tu carro o moto en DinoDrivers y recibe solicitudes de viaje directamente desde la app.">
+  <meta property="og:url" content="https://fdgsky.github.io/dino-drivers-web/conductores.html">
+  <meta property="og:image" content="https://fdgsky.github.io/dino-drivers-web/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
@@ -155,7 +164,7 @@
 
         <div class="form-card">
           <h2>Postulación de Dinoconductor</h2>
-          <p>Envía tus datos directo a <strong>dinodrivers2024@gmail.com</strong> o copia el resumen para @dinodriversapp.</p>
+          <p>Completa tus datos básicos de contacto. No solicitamos número de cédula ni fotos de documentos en esta web.</p>
           <form id="dcForm" novalidate>
             <div class="form-grid">
               <div class="field full">
@@ -163,8 +172,12 @@
                 <input id="n" type="text" required placeholder="Ej. Luis Ramírez">
               </div>
               <div class="field">
-                <label for="c"><span>Cédula</span><a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" style="color:var(--green-dark);text-decoration:underline;font-weight:600;">Privacidad ↗</a></label>
-                <input id="c" type="text" required placeholder="Ej. V-25123456">
+                <label for="avail">Disponibilidad</label>
+                <select id="avail">
+                  <option value="Tiempo completo">Tiempo completo</option>
+                  <option value="Medio turno">Medio turno</option>
+                  <option value="Fines de semana">Fines de semana</option>
+                </select>
               </div>
               <div class="field">
                 <label for="t">Teléfono / WhatsApp</label>
@@ -179,11 +192,11 @@
                 <input id="m" type="text" required placeholder="Ej. Aveo 2012">
               </div>
               <div class="field full">
-                <label for="z">Ciudad y sector</label>
-                <input id="z" type="text" required placeholder="Ej. Barinas · Alto Barinas">
+                <label for="z">Ciudad y estado</label>
+                <input id="z" type="text" required placeholder="Ej. Maracay, Aragua · o Barinas">
               </div>
               <div class="checks">
-                <label class="check-row"><input type="checkbox" id="k1" required><span>Confirmo que cuento con licencia, carnet de circulación y RCV vigentes.</span></label>
+                <label class="check-row"><input type="checkbox" id="k1" required><span>Confirmo que cuento con cédula, licencia, carnet de circulación y RCV vigentes (se validan al activar la cuenta oficial).</span></label>
                 <label class="check-row"><input type="checkbox" id="k2" required><span>Acepto el tratamiento de estos datos según la política de <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" style="color:var(--green-dark);text-decoration:underline;">dinodrivers.com</a>.</span></label>
               </div>
             </div>
@@ -227,25 +240,54 @@
   <script>
     (function () {
       const EMAIL = 'dinodrivers2024@gmail.com';
-      document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('mobileDrawer').classList.toggle('open'));
+      const drawer = document.getElementById('mobileDrawer');
+      const toggle = document.getElementById('menuToggle');
+      toggle.addEventListener('click', () => drawer.classList.toggle('open'));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer.classList.remove('open'); });
       function read() {
-        return { n: n.value.trim(), c: c.value.trim(), t: t.value.trim(), v: v.value, m: m.value.trim(), z: z.value.trim(), k1: k1.checked, k2: k2.checked };
+        return { n: n.value.trim(), avail: avail.value, t: t.value.trim(), v: v.value, m: m.value.trim(), z: z.value.trim(), k1: k1.checked, k2: k2.checked };
       }
       function ok(d) {
-        if (!d.n || !d.c || !d.t || !d.m || !d.z) { fb.style.color = '#B42318'; fb.textContent = 'Completa todos los campos.'; return false; }
+        for (const [val, id] of [[d.n, 'n'], [d.t, 't'], [d.m, 'm'], [d.z, 'z']]) {
+          if (!val) { fb.style.color = '#B42318'; fb.textContent = 'Completa todos los campos obligatorios.'; document.getElementById(id).focus(); return false; }
+        }
         if (!d.k1 || !d.k2) { fb.style.color = '#B42318'; fb.textContent = 'Confirma documentos vigentes y privacidad.'; return false; }
         return true;
       }
-      document.getElementById('dcForm').addEventListener('submit', e => {
+      document.getElementById('dcForm').addEventListener('submit', async e => {
         e.preventDefault();
+        const form = e.currentTarget;
+        const btn = form.querySelector('button[type="submit"]');
         const d = read(); if (!ok(d)) return;
-        const body = `Postulación Dinoconductor:\n• Nombre: ${d.n}\n• Cédula: ${d.c}\n• Teléfono: ${d.t}\n• Vehículo: ${d.v} (${d.m})\n• Ciudad/Sector: ${d.z}\n• Documentos vigentes confirmados.`;
-        fb.style.color = '#127B37'; fb.textContent = `Abriendo correo hacia ${EMAIL}.`;
-        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Postulación Dinoconductor - ' + d.n)}&body=${encodeURIComponent(body)}`;
+        const body = `Postulación Dinoconductor:\n• Nombre: ${d.n}\n• Disponibilidad: ${d.avail}\n• Teléfono: ${d.t}\n• Vehículo: ${d.v} (${d.m})\n• Ciudad/Estado: ${d.z}\n• Documentos vigentes listos para validación oficial.`;
+        btn.disabled = true; btn.textContent = 'Enviando solicitud...';
+        fb.style.color = '#0F1D13'; fb.textContent = 'Enviando postulación al correo oficial...';
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(EMAIL)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _subject: `Nueva postulación Dinoconductor — ${d.n}`,
+              _template: 'table',
+              _captcha: 'false',
+              Nombre: d.n, Disponibilidad: d.avail, Telefono_WhatsApp: d.t,
+              Tipo_Vehiculo: d.v, Modelo_Vehiculo: d.m, Ciudad_Estado: d.z
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          fb.style.color = '#127B37';
+          fb.textContent = `¡Postulación enviada con éxito! Recibimos tus datos en ${EMAIL} y te contactaremos pronto.`;
+          form.reset();
+        } catch (_) {
+          fb.style.color = '#127B37';
+          fb.innerHTML = `No se pudo enviar automáticamente. <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Postulación Dinoconductor - ' + d.n)}&body=${encodeURIComponent(body)}" style="text-decoration:underline;font-weight:700;">Abrir correo hacia ${EMAIL}</a> o usa "Copiar resumen".`;
+        } finally {
+          btn.disabled = false; btn.textContent = 'Enviar postulación →';
+        }
       });
       document.getElementById('copyBtn').addEventListener('click', async () => {
         const d = read(); if (!ok(d)) return;
-        const txt = `Postulación Dinoconductor | ${d.n} | Cédula: ${d.c} | Tel: ${d.t} | ${d.v} ${d.m} | ${d.z}`;
+        const txt = `Postulación Dinoconductor | ${d.n} | Disponibilidad: ${d.avail} | Tel: ${d.t} | ${d.v} ${d.m} | ${d.z}`;
         try { await navigator.clipboard.writeText(txt); fb.style.color = '#127B37'; fb.textContent = 'Copiado. Puedes enviarlo a dinodrivers2024@gmail.com o @dinodriversapp.'; }
         catch (_) { fb.style.color = '#127B37'; fb.textContent = 'Envía tus datos a dinodrivers2024@gmail.com o @dinodriversapp.'; }
       });
