@@ -843,10 +843,169 @@
       .app-canvas { border-radius: 28px; padding: 26px 18px; }
       .site-footer { border-radius: 26px; padding: 38px 20px 26px; }
       .ride-go { width: 100%; justify-content: center; }
-      .cookie-bar { left: 10px; right: 10px; bottom: 8px; max-width: none; border-radius: 18px; padding: 8px 10px 8px 14px; }
     }
+
+    /* ===== UI CRAFT PASS (Modern Web Guidance + 17 Reels: Zero-Zoom 16px, Coarse 44px, Zero-Shift, Linear Crispness, Edge States) ===== */
+    .inline-link, .swiss-col a, .footer-col a, .footer-col button { text-underline-offset: 0.2em; }
+    .footer-outer { padding-bottom: max(clamp(14px, 2.5vw, 32px), env(safe-area-inset-bottom)); }
+    .mobile-drawer { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+    .modal-head form { margin: 0; }
+    .hero-sub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 2px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--forest);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      text-decoration-color: rgba(22, 156, 70, 0.55);
+      transition: color 120ms ease-out, text-decoration-color 120ms ease-out, transform 120ms ease-out;
+    }
+    .hero-sub-link:hover { color: var(--canopy-hover); text-decoration-color: var(--canopy-hover); }
+
+    /* Zero iOS Safari auto-zoom on form inputs (16px minimum on mobile/all) */
+    .field input, .field select, .field textarea { font-size: 16px; }
+
+    /* Touch-only 44px target guarantee without bloating desktop mouse density */
+    @media (pointer: coarse) {
+      .ride-mode, .shot-pill, .footer-cookie-btn, .modal-close, .nav-links a { min-height: 44px; }
+      .modal-close { width: 44px; height: 44px; }
+    }
+
+    /* Zero-shift bold tabs */
+    .shot-pill {
+      display: inline-grid;
+      place-items: center;
+    }
+    .shot-pill::after {
+      content: attr(data-text);
+      font-weight: 700;
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      pointer-events: none;
+      user-select: none;
+      grid-area: 1 / 1;
+    }
+
+    /* Ultra-fast tactile press & hover (80–150ms ease-out, zero bounce/overshoot) */
+    .btn,
+    .store-btn,
+    .ride-mode,
+    .mode-rail-btn,
+    .step-btn,
+    .shot-pill,
+    .social-btn,
+    .form-submit,
+    .form-copy,
+    .modal-close,
+    .footer-cookie-btn {
+      transition-property: transform, background-color, color, border-color, box-shadow;
+      transition-duration: 140ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn:active,
+    .store-btn:active,
+    .ride-mode:active,
+    .mode-rail-btn:active,
+    .step-btn:active,
+    .shot-pill:active,
+    .social-btn:active,
+    .form-submit:active,
+    .form-copy:active,
+    .modal-close:active,
+    .footer-cookie-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Smooth modal entrance (0.95 -> 1) + panel reveal + 30ms staggered Swiss columns */
+    @keyframes dinoModalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    dialog.legal-modal[open] {
+      animation: dinoModalIn 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes dinoPanelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mode-panel:not(.hidden) {
+      animation: dinoPanelIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .swiss-grid .swiss-col { animation: dinoPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .swiss-grid .swiss-col:nth-child(2) { animation-delay: 30ms; }
+    .swiss-grid .swiss-col:nth-child(3) { animation-delay: 60ms; }
+
+    /* Inline per-field validation states + 470ms animated SVG success check */
+    .field input.is-invalid,
+    .field select.is-invalid {
+      border-color: #B42318;
+      background: #FFF1F0;
+      box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
+    }
+    .check-row { flex-wrap: wrap; }
+    .check-row > span:not(.field-err) { flex: 1; min-width: 0; }
+    .check-row .field-err { flex-basis: 100%; padding-left: 32px; margin-top: 2px; }
+    .check-row input[type="checkbox"].is-invalid {
+      border-color: #B42318;
+      box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.2);
+    }
+    .field-err {
+      display: block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #B42318;
+      line-height: 1.35;
+    }
+    .field-err:empty { display: none; }
+    .dino-ok-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--canopy-hover);
+      font-weight: 700;
+    }
+    .dino-check-svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .dino-check-circle {
+      stroke: var(--canopy);
+      stroke-width: 2.2;
+      fill: rgba(22, 156, 70, 0.14);
+      stroke-dasharray: 64;
+      stroke-dashoffset: 64;
+      animation: dinoDrawCircle 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .dino-check-tick {
+      stroke: var(--canopy);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: dinoDrawTick 210ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+    }
+    @keyframes dinoDrawCircle { to { stroke-dashoffset: 0; } }
+    @keyframes dinoDrawTick { to { stroke-dashoffset: 0; } }
+
     @media (prefers-reduced-motion: reduce) {
-      .phone-track, .phone-shell { transition: none !important; }
+      .phone-track, .phone-shell,
+      .btn, .store-btn, .ride-mode, .mode-rail-btn, .step-btn, .shot-pill,
+      .social-btn, .form-submit, .form-copy, .modal-close, .footer-cookie-btn {
+        transition: none !important;
+      }
+      dialog.legal-modal[open], .mode-panel:not(.hidden), .swiss-grid .swiss-col,
+      .dino-check-circle, .dino-check-tick {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+      }
     }
   </style>
 </head>
@@ -938,7 +1097,7 @@
             </div>
           </div>
 
-          <a href="#conductores" class="btn btn-sage" style="white-space:normal;text-align:center;">Postularme como Dinoconductor →</a>
+          <a href="#conductores" class="hero-sub-link">¿Tienes carro o moto? Postúlate como Dinoconductor →</a>
         </div>
       </div>
     </section>
@@ -1178,7 +1337,7 @@
               <div class="form-grid">
                 <div class="field full">
                   <label for="ddName">Nombre y apellido</label>
-                  <input id="ddName" type="text" required placeholder="Ej. Luis Ramírez">
+                  <input id="ddName" type="text" autocomplete="name" enterkeyhint="next" required placeholder="Ej. Luis Ramírez">
                 </div>
                 <div class="field">
                   <label for="ddAvail">Disponibilidad</label>
@@ -1190,7 +1349,7 @@
                 </div>
                 <div class="field">
                   <label for="ddPhone">Teléfono / WhatsApp</label>
-                  <input id="ddPhone" type="tel" required placeholder="Ej. 0414-1234567">
+                  <input id="ddPhone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required placeholder="Ej. 0414-1234567">
                 </div>
                 <div class="field">
                   <label for="ddVehicle">Tipo de vehículo</label>
@@ -1201,11 +1360,11 @@
                 </div>
                 <div class="field">
                   <label for="ddModel">Marca, modelo y año</label>
-                  <input id="ddModel" type="text" required placeholder="Ej. Chevrolet Aveo 2012">
+                  <input id="ddModel" type="text" enterkeyhint="next" required placeholder="Ej. Chevrolet Aveo 2012">
                 </div>
                 <div class="field full">
                   <label for="ddCity">Ciudad y estado</label>
-                  <input id="ddCity" type="text" required placeholder="Ej. Maracay, Aragua · o Barinas">
+                  <input id="ddCity" type="text" autocomplete="address-level2" enterkeyhint="done" required placeholder="Ej. Maracay, Aragua · o Barinas">
                 </div>
 
                 <div class="checks-group">
@@ -1347,11 +1506,11 @@
     </footer>
   </div>
 
-  <!-- LEGAL MODALS -->
-  <dialog class="legal-modal" id="modalTerminos" role="dialog" aria-modal="true" aria-labelledby="tTerm">
+  <!-- LEGAL MODALS (Modern Web Guidance: closedby="any" + form method="dialog") -->
+  <dialog class="legal-modal" id="modalTerminos" closedby="any" aria-labelledby="tTerm">
     <div class="modal-head">
       <h3 id="tTerm">Términos de Uso y Cancelaciones</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p><strong>Dinodrivers C.A.</strong> facilita la conexión tecnológica entre pasajeros y conductores independientes a través de la aplicación móvil DinoDrivers.</p>
@@ -1364,10 +1523,10 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalCookies" role="dialog" aria-modal="true" aria-labelledby="tCook">
+  <dialog class="legal-modal" id="modalCookies" closedby="any" aria-labelledby="tCook">
     <div class="modal-head">
       <h3 id="tCook">Política de Cookies</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p><strong>¿Este sitio utiliza cookies de rastreo? No.</strong></p>
@@ -1379,15 +1538,15 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalEliminacion" role="dialog" aria-modal="true" aria-labelledby="tElim">
+  <dialog class="legal-modal" id="modalEliminacion" closedby="any" aria-labelledby="tElim">
     <div class="modal-head">
       <h3 id="tElim">Eliminación de Cuenta y Datos</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p>Para solicitar la eliminación de tu cuenta de usuario, conductor o cualquier dato personal asociado a <strong>Dinodrivers C.A.</strong>:</p>
       <ul>
-        <li>Envía un correo a <strong>dinodrivers2024@gmail.com</strong> con el asunto <em>"Solicitud de eliminación de datos"</em>, indicando el correo o número telefónico registrado en la aplicación.</li>
+        <li>Envía un correo a <strong>dinodrivers2024@gmail.com</strong> con el asunto <em>“Solicitud de eliminación de datos”</em>, indicando el correo o número telefónico registrado en la aplicación.</li>
         <li>Consulta también la política oficial vigente publicada en <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" class="inline-link">https://dinodrivers.com/</a>.</li>
       </ul>
     </div>
@@ -1395,8 +1554,45 @@
 
   <script>
     (function () {
-      const WHATSAPP_DINO = "";
       const EMAIL_DINO = "dinodrivers2024@gmail.com";
+
+      // 470ms animated SVG check + per-field inline validation helpers
+      const DINO_CHECK_SVG = '<svg class="dino-check-svg" viewBox="0 0 24 24" aria-hidden="true"><circle class="dino-check-circle" cx="12" cy="12" r="10"/><path class="dino-check-tick" d="M7.5 12.5l3 3 6-6.5"/></svg>';
+      function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+      function successHtml(msg) {
+        return `<span class="dino-ok-row">${DINO_CHECK_SVG}<span>${escapeHtml(msg)}</span></span>`;
+      }
+      function setFieldError(el, msg) {
+        if (!el) return;
+        const box = el.closest('.field') || el.closest('.check-row') || el.parentElement;
+        if (!box) return;
+        let errEl = box.querySelector('.field-err');
+        if (!errEl) {
+          errEl = document.createElement('span');
+          errEl.className = 'field-err';
+          errEl.id = (el.id || 'df') + '-err';
+          errEl.setAttribute('role', 'alert');
+          box.appendChild(errEl);
+        }
+        if (msg) {
+          el.classList.add('is-invalid');
+          el.setAttribute('aria-invalid', 'true');
+          el.setAttribute('aria-describedby', errEl.id);
+          errEl.textContent = msg;
+        } else {
+          el.classList.remove('is-invalid');
+          el.removeAttribute('aria-invalid');
+          el.removeAttribute('aria-describedby');
+          errEl.textContent = '';
+        }
+      }
+
+      // Reserve bold text width on shot pills (0px horizontal layout shift)
+      document.querySelectorAll('.shot-pill').forEach(el => {
+        if (!el.dataset.text) el.dataset.text = (el.textContent || '').trim();
+      });
 
       const header = document.getElementById('topHeader');
       window.addEventListener('scroll', () => {
@@ -1486,7 +1682,24 @@
       stepBtns.forEach(b => b.addEventListener('click', () => goPhoneSlide(Number(b.dataset.idx))));
       shotPills.forEach(p => p.addEventListener('click', () => goPhoneSlide(Number(p.dataset.idx))));
 
-      // Driver Pre-Registration Form (privacy-safe: no ID numbers sent in plain text)
+      // Driver Pre-Registration Form (privacy-safe + per-field inline validation + live clear + 470ms SVG check)
+      const ddFields = [
+        { el: document.getElementById('ddName'), msg: 'Escribe tu nombre y apellido.' },
+        { el: document.getElementById('ddPhone'), msg: 'Indica tu teléfono o WhatsApp de contacto.' },
+        { el: document.getElementById('ddModel'), msg: 'Indica marca, modelo y año de tu vehículo.' },
+        { el: document.getElementById('ddCity'), msg: 'Indica tu ciudad y estado.' }
+      ];
+      const ddChecks = [
+        { el: document.getElementById('ddDocs'), msg: 'Confirma que tienes documentos y RCV vigentes.' },
+        { el: document.getElementById('ddPriv'), msg: 'Autoriza el contacto según la Política de Privacidad.' }
+      ];
+      ddFields.forEach(({ el }) => el.addEventListener('input', () => {
+        if (el.value.trim()) setFieldError(el, '');
+      }));
+      ddChecks.forEach(({ el }) => el.addEventListener('change', () => {
+        if (el.checked) setFieldError(el, '');
+      }));
+
       function readDriver() {
         return {
           name: document.getElementById('ddName').value.trim(),
@@ -1499,25 +1712,28 @@
           priv: document.getElementById('ddPriv').checked
         };
       }
-      function validateDriver(d, fb) {
-        const checks = [
-          [d.name, 'ddName'],
-          [d.phone, 'ddPhone'],
-          [d.model, 'ddModel'],
-          [d.city, 'ddCity']
-        ];
-        for (const [val, id] of checks) {
-          if (!val) {
-            fb.style.color = '#B42318';
-            fb.textContent = 'Completa todos los campos obligatorios para enviar tu postulación.';
-            document.getElementById(id)?.focus();
-            return false;
+      function validateDriver(fb) {
+        let firstBad = null;
+        ddFields.forEach(({ el, msg }) => {
+          if (!el.value.trim()) {
+            setFieldError(el, msg);
+            if (!firstBad) firstBad = el;
+          } else {
+            setFieldError(el, '');
           }
-        }
-        if (!d.docs || !d.priv) {
+        });
+        ddChecks.forEach(({ el, msg }) => {
+          if (!el.checked) {
+            setFieldError(el, msg);
+            if (!firstBad) firstBad = el;
+          } else {
+            setFieldError(el, '');
+          }
+        });
+        if (firstBad) {
           fb.style.color = '#B42318';
-          fb.textContent = 'Confirma tus documentos vigentes y la Política de Privacidad.';
-          document.getElementById(!d.docs ? 'ddDocs' : 'ddPriv')?.focus();
+          fb.textContent = 'Revisa los campos marcados en rojo para continuar.';
+          firstBad.focus();
           return false;
         }
         return true;
@@ -1528,18 +1744,19 @@
         const form = e.currentTarget;
         const btn = form.querySelector('button[type="submit"]');
         const fb = document.getElementById('ddFeedback');
+        if (!validateDriver(fb)) return;
         const d = readDriver();
-        if (!validateDriver(d, fb)) return;
         const text = `Pre-registro Dinoconductor:\n• Nombre: ${d.name}\n• Disponibilidad: ${d.avail}\n• Teléfono: ${d.phone}\n• Vehículo: ${d.veh} (${d.model})\n• Ciudad: ${d.city}\n• Documentación vigente lista para validación oficial.`;
 
-        if (btn) { btn.disabled = true; btn.textContent = 'Enviando solicitud...'; }
+        if (btn) { btn.disabled = true; btn.textContent = 'Enviando solicitud…'; }
         fb.style.color = '#0D2415';
-        fb.textContent = 'Enviando tu postulación al correo oficial de DinoDrivers...';
+        fb.textContent = 'Enviando tu postulación al correo oficial de DinoDrivers…';
 
         try {
           const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(EMAIL_DINO)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined,
             body: JSON.stringify({
               _subject: `Nueva postulación Dinoconductor — ${d.name}`,
               _template: 'table',
@@ -1555,40 +1772,43 @@
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           fb.style.color = '#118038';
-          fb.textContent = `¡Postulación enviada con éxito! Recibimos tus datos en ${EMAIL_DINO} y te contactaremos pronto.`;
+          fb.innerHTML = successHtml(`¡Postulación enviada! Recibimos tus datos en ${EMAIL_DINO} y te contactaremos pronto.`);
           form.reset();
         } catch (_) {
           fb.style.color = '#118038';
-          fb.innerHTML = `No se pudo enviar automáticamente desde tu navegador. <a href="mailto:${EMAIL_DINO}?subject=${encodeURIComponent('Postulación Dinoconductor - ' + d.name)}&body=${encodeURIComponent(text)}" class="inline-link">Abrir tu app de correo hacia ${EMAIL_DINO}</a> o usa "Copiar resumen".`;
+          fb.innerHTML = `No se pudo enviar automáticamente desde tu navegador. <a href="mailto:${EMAIL_DINO}?subject=${encodeURIComponent('Postulación Dinoconductor - ' + d.name)}&body=${encodeURIComponent(text)}" class="inline-link">Abrir tu app de correo hacia ${EMAIL_DINO}</a> o usa “Copiar resumen”.`;
         } finally {
-          if (btn) { btn.disabled = false; btn.textContent = 'Enviar postulación →'; }
+          if (btn) { btn.disabled = false; btn.textContent = 'Enviar postulación por correo →'; }
         }
       });
 
       document.getElementById('copyApplyBtn').addEventListener('click', async () => {
         const fb = document.getElementById('ddFeedback');
+        if (!validateDriver(fb)) return;
         const d = readDriver();
-        if (!validateDriver(d, fb)) return;
         const text = `Pre-registro Dinoconductor | Nombre: ${d.name} | Disponibilidad: ${d.avail} | Tel: ${d.phone} | ${d.veh}: ${d.model} | Ciudad: ${d.city} | Documentos vigentes listos para validación.`;
         try {
           await navigator.clipboard.writeText(text);
-          fb.style.color = '#118038'; fb.textContent = `Resumen copiado. Envíalo a ${EMAIL_DINO} o por @dinodriversapp (no adjuntes fotos de cédula hasta validación oficial).`;
+          fb.style.color = '#118038';
+          fb.innerHTML = successHtml(`Resumen copiado. Envíalo a ${EMAIL_DINO} o por @dinodriversapp (no adjuntes fotos de cédula hasta validación oficial).`);
         } catch (_) {
-          fb.style.color = '#118038'; fb.textContent = `Envía tus datos básicos a ${EMAIL_DINO} o @dinodriversapp.`;
+          fb.style.color = '#118038';
+          fb.innerHTML = successHtml(`Envía tus datos básicos a ${EMAIL_DINO} o @dinodriversapp.`);
         }
       });
 
-      // Modals
+      // Modals (Modern Web Guidance: native closedby="any" + form method="dialog", with progressive backdrop fallback)
       document.querySelectorAll('[data-modal]').forEach(btn => {
         btn.addEventListener('click', () => {
           const dlg = document.getElementById(btn.dataset.modal);
           if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
         });
       });
-      document.querySelectorAll('dialog.legal-modal').forEach(dlg => {
-        dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
-        dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-      });
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        document.querySelectorAll('dialog.legal-modal[closedby="any"]').forEach(dlg => {
+          dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+        });
+      }
       document.getElementById('yearNow').textContent = new Date().getFullYear();
     })();
   </script>

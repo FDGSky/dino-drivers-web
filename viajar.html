@@ -18,169 +18,81 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --green: #169C46; --green-dark: #127B37; --green-soft: #E9F6EB; --green-mint: #6CE47D;
-      --forest: #0B1A0F; --forest-card: #132819; --forest-border: rgba(255,255,255,0.14);
-      --ink: #0F1D13; --ink-2: #283A2D; --muted: #4A5C4F;
-      --white: #FFFFFF; --surface: #F4F7F4; --border: #DCE4DD;
-      --radius-md: 18px; --radius-lg: 24px; --radius-pill: 999px;
-      --shadow-lg: 0 24px 60px rgba(11, 26, 15, 0.16);
-      --max: 1180px;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--ink); background: var(--white); overflow-x: hidden; }
-    img { max-width: 100%; height: auto; display: block; }
-    a { color: inherit; text-decoration: none; }
-    button, input { font-family: inherit; font-size: 15px; }
-    .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-
-    .site-header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; }
-    .brand img { width: 42px; height: 42px; border-radius: 11px; }
-    .brand strong { font-family: var(--font-display); font-size: 18px; display: block; line-height: 1.1; }
-    .brand span { font-size: 13.5px; color: var(--green-dark); font-weight: 600; }
-    .nav-links { display: flex; align-items: center; gap: 6px; }
-    .nav-links a { padding: 9px 14px; border-radius: var(--radius-pill); color: var(--ink-2); font-size: 15px; font-weight: 600; }
-    .nav-links a:hover, .nav-links a.active { background: var(--green-soft); color: var(--green-dark); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 11px 22px; border-radius: var(--radius-pill); font-size: 15px; font-weight: 800; border: 0; cursor: pointer; white-space: nowrap; }
-    .btn-primary { background: var(--green); color: var(--white); }
-    .btn-primary:hover { background: var(--green-dark); }
-    .menu-toggle { display: none; width: 44px; height: 44px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--white); color: var(--ink); align-items: center; justify-content: center; cursor: pointer; }
-    .mobile-drawer { display: none; background: var(--white); padding: 14px 24px 20px; border-top: 1px solid var(--border); }
-    .mobile-drawer.open { display: block; }
-    .mobile-drawer a { display: flex; align-items: center; min-height: 46px; font-weight: 600; border-bottom: 1px solid var(--border); }
-    .mobile-drawer a:last-child { border-bottom: 0; margin-top: 12px; }
-
-    /* HERO */
-    .hero { position: relative; min-height: min(90vh, 720px); display: flex; align-items: center; padding: 108px 0 74px; background: #CBE8FB; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; transform: scale(1.08) translateX(9%); z-index: 0; }
-    .hero-scrim {
-      position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(90deg, rgba(244,251,255,1) 0%, rgba(244,251,255,0.98) 28%, rgba(244,251,255,0.80) 44%, rgba(244,251,255,0.22) 58%, rgba(244,251,255,0) 70%);
-    }
-    .hero-content { position: relative; z-index: 2; max-width: 560px; }
-    .hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.3rem, 4.3vw, 3.45rem); line-height: 1.07; letter-spacing: -0.02em; margin: 0 0 14px; }
-    .hero h1 span { color: var(--green); }
-    .hero-lead { font-size: 17px; color: var(--ink-2); margin: 0 0 24px; }
-
-    .ride-box { background: var(--white); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-lg); margin-bottom: 18px; border: 1.5px solid rgba(15,29,19,0.08); }
-    .modes { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface); padding: 5px; border-radius: 13px; border: 1px solid var(--border); margin-bottom: 12px; }
-    .modes button { min-height: 40px; padding: 8px 18px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
-    .modes button.active { background: var(--forest); color: var(--white); }
-    .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .inputs input { width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); }
-    .inputs input:focus { background: var(--white); border-color: var(--green); outline: none; }
-    .ride-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .ride-foot span { font-size: 14px; color: var(--muted); }
-    .ride-go { min-height: 48px; padding: 12px 22px; border-radius: 13px; border: 0; background: var(--green); color: var(--white); font-size: 15px; font-weight: 800; cursor: pointer; }
-    .ride-go:hover { background: var(--green-dark); }
-
-    .stores-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .store-btn { display: inline-flex; align-items: center; gap: 11px; min-height: 50px; padding: 8px 18px; border-radius: 14px; background: var(--forest); color: var(--white); }
-    .store-btn:hover { background: #183620; }
-    .store-btn small { display: block; font-size: 11px; opacity: 0.82; line-height: 1.1; }
-    .store-btn span { display: block; font-size: 15px; font-weight: 800; }
-
-    /* APP SWIPE SECTION */
-    .app-sec { background: var(--forest); color: var(--white); padding: 60px 0; }
-    .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
-    .app-copy h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin: 0 0 12px; }
-    .app-copy p { color: #C5D6C9; margin: 0 0 22px; }
-    .phone-stage { display: flex; flex-direction: column; align-items: center; gap: 16px; perspective: 1100px; }
-    .phone-shell { width: 280px; background: #060E08; border-radius: 38px; padding: 12px; border: 3px solid rgba(255,255,255,0.18); transition: transform 0.36s cubic-bezier(0.22,1,0.36,1); }
-    .phone-shell.swap-left { transform: rotateY(-12deg) translateX(-8px) scale(0.96); }
-    .phone-shell.swap-right { transform: rotateY(12deg) translateX(8px) scale(0.96); }
-    .phone-viewport { border-radius: 26px; overflow: hidden; aspect-ratio: 9 / 16; }
-    .phone-track { display: flex; width: 400%; height: 100%; transition: transform 0.46s cubic-bezier(0.22,1,0.36,1); }
-    .phone-slide { width: 25%; height: 100%; flex-shrink: 0; }
-    .phone-slide img { width: 100%; height: 100%; object-fit: cover; }
-    .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .pills button { min-height: 40px; padding: 8px 15px; border-radius: var(--radius-pill); border: 1.5px solid var(--forest-border); background: var(--forest-card); color: #DCECE0; font-weight: 700; cursor: pointer; }
-    .pills button.active { background: var(--green-mint); color: var(--forest); border-color: var(--green-mint); }
-
-    .site-footer { background: #060F08; color: #A7C2AE; padding: 32px 0; font-size: 14px; }
-    .foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .foot-links a:hover { color: var(--green-mint); text-decoration: underline; }
-
-    @media (max-width: 900px) {
-      .nav-links { display: none; }
-      .menu-toggle { display: inline-flex; }
-      .hero-bg { transform: none; object-position: 60% bottom; }
-      .hero-scrim { background: linear-gradient(180deg, rgba(244,251,255,0.92) 0%, rgba(244,251,255,0.84) 58%, rgba(244,251,255,0.35) 100%); }
-      .app-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .wrap { padding: 0 16px; }
-      .header-cta { display: none; }
-      .inputs { grid-template-columns: 1fr; }
-      .ride-go { width: 100%; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/dino-sub.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a href="./index.html" class="brand">
-        <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="42" height="42">
-        <div><strong>DinoDrivers</strong><span>Viajes en Carro y Moto</span></div>
-      </a>
-      <nav class="nav-links" aria-label="Navegación">
-        <a href="./index.html">Inicio</a>
-        <a href="./viajar.html" class="active">Viajar</a>
-        <a href="./conductores.html">Dinoconductores</a>
-        <a href="./delivery.html">Delivery</a>
-      </nav>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <a href="#descargar" class="btn btn-primary header-cta">Descargar App</a>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- FLOATING CENTERED GLASS-PILL NAVBAR -->
+  <div class="floating-nav-wrap">
+    <header class="pill-header" id="topHeader">
+      <div class="pill-inner">
+        <a href="./index.html" class="brand" aria-label="DinoDrivers inicio">
+          <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="40" height="40">
+          <span class="brand-wordmark">
+            <span class="brand-name">DinoDrivers</span>
+            <span class="brand-sub">Viajes en Carro y Moto</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="./index.html">Inicio</a>
+          <a href="./viajar.html" aria-current="page">Viajar</a>
+          <a href="./conductores.html">Dinoconductores</a>
+          <a href="./delivery.html">Delivery</a>
+          <a href="./index.html#faq">Preguntas</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#descargar" class="btn btn-canopy pill-cta">Descargar App</a>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menú">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
       </div>
-    </div>
-    <div class="mobile-drawer" id="mobileDrawer">
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Menú principal">
       <a href="./index.html">Inicio</a>
-      <a href="./viajar.html">Viajar</a>
+      <a href="./viajar.html" aria-current="page">Viajar</a>
       <a href="./conductores.html">Dinoconductores</a>
       <a href="./delivery.html">Delivery</a>
-      <a href="#descargar" class="btn btn-primary" style="justify-content:center;">Descargar App</a>
+      <a href="./index.html#faq">Preguntas frecuentes</a>
+      <a href="#descargar" class="btn btn-canopy">Descargar App</a>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <section class="hero">
+  <main id="contenido">
+    <section class="sub-hero-sky">
       <img class="hero-bg" src="./assets/dino_sky_hill_hero.webp" alt="Mascota 3D de DinoDrivers sobre colina verde" width="1376" height="768">
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="wrap">
         <div class="hero-content">
-          <h1>Viaja en carro o moto y <span>propón tu tarifa.</span></h1>
-          <p class="hero-lead">Descarga DinoDrivers en tu teléfono, marca tu ruta en el mapa y acuerda tu traslado antes de salir.</p>
+          <h1 class="hero-h1">Viaja en carro o moto y <span class="accent">propón tu tarifa.</span></h1>
+          <p class="hero-lead">Descarga DinoDrivers en tu teléfono, marca tu ruta en el mapa y acuerda el costo de tu traslado antes de salir.</p>
 
-          <div class="ride-box" id="vModeBox">
-            <div class="modes" role="tablist" aria-label="Modalidad de viaje">
-              <button type="button" class="active" data-m="carro" role="tab" aria-selected="true">Carro</button>
-              <button type="button" data-m="moto" role="tab" aria-selected="false">Moto</button>
+          <div class="ride-card" id="vModeBox">
+            <div class="ride-modes" role="tablist" aria-label="Modalidad de viaje">
+              <button type="button" class="ride-mode active" data-m="carro" role="tab" aria-selected="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17h14l-1.5-6h-11L5 17Z"/><path d="M7 11l2-4h6l2 4"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+                Carro
+              </button>
+              <button type="button" class="ride-mode" data-m="moto" role="tab" aria-selected="false">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h4l3-7h-4l-1.5 3.5H7"/></svg>
+                Moto
+              </button>
             </div>
-            <p id="vModeSummary" style="margin:0 0 14px;font-size:15px;color:var(--ink-2);line-height:1.5;">
+            <p class="ride-summary" id="vModeSummary">
               <strong>Viajes en carro:</strong> comodidad para trayectos diarios, compras o traslados acompañados. Indica tu origen y destino en la app y negocia tu tarifa antes de salir.
             </p>
             <div class="stores-row">
               <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="store-btn">
-                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/></svg>
                 <div><small>Descargar en</small><span>Google Play</span></div>
               </a>
               <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
                 <div><small>Ficha oficial iOS</small><span>App Store</span></div>
               </a>
             </div>
@@ -190,80 +102,123 @@
     </section>
 
     <section class="app-sec" id="descargar">
-      <div class="wrap app-grid">
-        <div class="app-copy">
-          <h2>Explora la app por dentro</h2>
-          <p>Selecciona cada paso para ver las 4 capturas oficiales publicadas en Google Play: Inicio, Perfil, Tarifa y Conductor.</p>
-          <div class="stores-row">
-            <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="store-btn" style="background:#FFF;color:#0B1A0F;">
-              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/></svg>
-              <div><small>Descargar en</small><span>Google Play</span></div>
-            </a>
-            <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn" style="background:#FFF;color:#0B1A0F;">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
-              <div><small>Ficha oficial iOS</small><span>App Store</span></div>
-            </a>
-          </div>
-        </div>
-        <div class="phone-stage">
-          <div class="phone-shell" id="pShell">
-            <div class="phone-viewport">
-              <div class="phone-track" id="pTrack">
-                <div class="phone-slide"><img src="./assets/dino_shot_1.webp" alt="Pantalla de inicio Descarga DinoDrivers" width="540" height="960" loading="eager"></div>
-                <div class="phone-slide"><img src="./assets/dino_shot_2.webp" alt="Registro y elección de rol en DinoDrivers" width="540" height="960" loading="eager"></div>
-                <div class="phone-slide"><img src="./assets/dino_shot_3.webp" alt="Planifica tu viaje y tarifa en DinoDrivers" width="540" height="960" loading="eager"></div>
-                <div class="phone-slide"><img src="./assets/dino_shot_4.webp" alt="Modo Dinoconductor en DinoDrivers" width="540" height="960" loading="eager"></div>
-              </div>
+      <div class="wrap">
+        <div class="app-canvas">
+          <div class="app-copy">
+            <h2>Explora la app por dentro</h2>
+            <p>Selecciona cada vista para recorrer las 4 pantallas oficiales publicadas en Google Play: Inicio, Perfil, Tarifa y Conductor.</p>
+            <div class="stores-row">
+              <a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer" class="store-btn">
+                <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/></svg>
+                <div><small>Descargar en</small><span>Google Play</span></div>
+              </a>
+              <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+                <div><small>Ficha oficial iOS</small><span>App Store</span></div>
+              </a>
             </div>
           </div>
-          <div class="pills" role="tablist" aria-label="Pantallas oficiales de la app">
-            <button type="button" class="active" data-i="0" role="tab" aria-selected="true">1. Inicio</button>
-            <button type="button" data-i="1" role="tab" aria-selected="false">2. Perfil</button>
-            <button type="button" data-i="2" role="tab" aria-selected="false">3. Tarifa</button>
-            <button type="button" data-i="3" role="tab" aria-selected="false">4. Conductor</button>
+
+          <div class="phone-stage">
+            <div class="phone-shell" id="pShell">
+              <div class="phone-viewport">
+                <div class="phone-track" id="pTrack">
+                  <div class="phone-slide"><img src="./assets/dino_shot_1.webp" alt="Pantalla de inicio Descarga DinoDrivers" width="540" height="960" loading="eager"></div>
+                  <div class="phone-slide"><img src="./assets/dino_shot_2.webp" alt="Registro y elección de rol en DinoDrivers" width="540" height="960" loading="eager"></div>
+                  <div class="phone-slide"><img src="./assets/dino_shot_3.webp" alt="Planifica tu viaje y tarifa en DinoDrivers" width="540" height="960" loading="eager"></div>
+                  <div class="phone-slide"><img src="./assets/dino_shot_4.webp" alt="Modo Dinoconductor en DinoDrivers" width="540" height="960" loading="eager"></div>
+                </div>
+              </div>
+            </div>
+            <div class="shot-pills" role="tablist" aria-label="Pantallas oficiales de la app">
+              <button type="button" class="shot-pill active" data-i="0" role="tab" aria-selected="true">1. Inicio</button>
+              <button type="button" class="shot-pill" data-i="1" role="tab" aria-selected="false">2. Perfil</button>
+              <button type="button" class="shot-pill" data-i="2" role="tab" aria-selected="false">3. Tarifa</button>
+              <button type="button" class="shot-pill" data-i="3" role="tab" aria-selected="false">4. Conductor</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap foot-row">
-      <span>© 2026 Dinodrivers C.A. · Soporte: dinodrivers2024@gmail.com</span>
-      <div class="foot-links">
-        <a href="./index.html">Inicio</a>
-        <a href="./conductores.html">Dinoconductores</a>
-        <a href="./delivery.html">Delivery</a>
-        <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer">Privacidad ↗</a>
-      </div>
-    </div>
-  </footer>
+  <!-- INSET FLOATING ROUNDED DARK-FOREST FOOTER CARD -->
+  <div class="footer-outer">
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="44" height="44" loading="eager">
+            <div>
+              <strong>Dinodrivers C.A.</strong>
+              <span style="font-size:14px;color:#9DB8A5;">Movilidad en carro y moto</span>
+            </div>
+          </div>
+          <p style="font-size:14px;color:#9DB8A5;margin:0;">App oficial de traslados urbanos. Descarga gratuita en Google Play y Apple App Store.</p>
+        </div>
 
+        <div class="footer-col">
+          <h4>Páginas dedicadas</h4>
+          <ul>
+            <li><a href="./index.html">Inicio</a></li>
+            <li><a href="./viajar.html">Pasajeros y App</a></li>
+            <li><a href="./conductores.html">Dinoconductores</a></li>
+            <li><a href="./delivery.html">Delivery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Canales oficiales</h4>
+          <ul>
+            <li><a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer">Google Play <span class="nowrap-arrow">↗</span></a></li>
+            <li><a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer">App Store <span class="nowrap-arrow">↗</span></a></li>
+            <li><a href="https://www.instagram.com/dinodriversapp/" target="_blank" rel="noopener noreferrer">@dinodriversapp <span class="nowrap-arrow">↗</span></a></li>
+            <li><a href="mailto:dinodrivers2024@gmail.com">dinodrivers2024@gmail.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal y Privacidad</h4>
+          <ul>
+            <li><a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer">Política de <span class="nowrap-arrow">Privacidad ↗</span></a></li>
+            <li><button type="button" data-modal="modalTerminos">Términos y Cancelaciones</button></li>
+            <li><button type="button" data-modal="modalCookies">Política de Cookies</button></li>
+            <li><button type="button" data-modal="modalEliminacion">Eliminación de Datos</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> Dinodrivers C.A. · Soporte: dinodrivers2024@gmail.com</span>
+        <button type="button" class="footer-cookie-btn" data-modal="modalCookies">0 cookies de rastreo · Política de Cookies</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./assets/dino-common.js"></script>
   <script>
     (function () {
-      const drawer = document.getElementById('mobileDrawer');
-      document.getElementById('menuToggle').addEventListener('click', () => drawer.classList.toggle('open'));
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer.classList.remove('open'); });
       const MODE_TEXT = {
         carro: '<strong>Viajes en carro:</strong> comodidad para trayectos diarios, compras o traslados acompañados. Indica tu origen y destino en la app y negocia tu tarifa antes de salir.',
         moto: '<strong>Viajes en moto:</strong> traslados ágiles individuales para moverte más rápido en horas de tráfico. Acuerdas el monto directo en la app antes de confirmar.'
       };
-      document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => {
-        document.querySelectorAll('.modes button').forEach(x => {
+      document.querySelectorAll('.ride-mode').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('.ride-mode').forEach(x => {
           const active = x === b;
           x.classList.toggle('active', active);
           x.setAttribute('aria-selected', String(active));
         });
         document.getElementById('vModeSummary').innerHTML = MODE_TEXT[b.dataset.m] || MODE_TEXT.carro;
       }));
+
       let cur = 0, tm = null;
       const sh = document.getElementById('pShell'), tr = document.getElementById('pTrack');
-      document.querySelectorAll('.pills button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.shot-pill').forEach(b => b.addEventListener('click', () => {
         const idx = Number(b.dataset.i);
         if (idx === cur) return;
         const cls = idx > cur ? 'swap-left' : 'swap-right';
         cur = idx;
-        document.querySelectorAll('.pills button').forEach(x => {
+        document.querySelectorAll('.shot-pill').forEach(x => {
           const active = x === b;
           x.classList.toggle('active', active);
           x.setAttribute('aria-selected', String(active));
