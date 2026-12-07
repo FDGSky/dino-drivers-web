@@ -204,14 +204,14 @@
     .mobile-drawer a:last-child { border-bottom: 0; margin-top: 12px; }
     .mobile-drawer a.btn-canopy { color: var(--pearl); justify-content: center; }
 
-    /* ===== FULL-BLEED SUNLIT URBAN AVENUE HERO (AUTHENTIC PHOTO, ZERO FAKE INPUTS) ===== */
+    /* ===== FULL-BLEED SUNLIT SKY + 3D DINOSAUR HORIZON HERO (ZERO FAKE INPUTS) ===== */
     .hero {
       position: relative;
       min-height: min(92vh, 770px);
       display: flex;
       align-items: center;
       padding: 122px 0 88px;
-      background: #E8F4FA;
+      background: #E2F2FB;
       overflow: hidden;
     }
     .hero-bg {
@@ -220,7 +220,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 68% 62%;
+      object-position: 62% bottom;
+      transform: translateX(8%) scale(1.03);
       z-index: 0;
     }
     .hero-scrim {
@@ -231,15 +232,15 @@
         linear-gradient(
           92deg,
           rgba(255, 255, 255, 0.96) 0%,
-          rgba(255, 255, 255, 0.92) 34%,
-          rgba(255, 255, 255, 0.68) 50%,
-          rgba(255, 255, 255, 0.14) 66%,
-          rgba(255, 255, 255, 0) 78%
+          rgba(255, 255, 255, 0.90) 32%,
+          rgba(255, 255, 255, 0.56) 48%,
+          rgba(255, 255, 255, 0.08) 64%,
+          rgba(255, 255, 255, 0) 76%
         ),
         linear-gradient(
           180deg,
-          rgba(255, 255, 255, 0) 78%,
-          rgba(255, 255, 255, 0.92) 95%,
+          rgba(255, 255, 255, 0) 80%,
+          rgba(255, 255, 255, 0.90) 95%,
           #FFFFFF 100%
         );
       pointer-events: none;
@@ -892,9 +893,9 @@
   </div>
 
   <main id="contenido">
-    <!-- FULL-BLEED SUNLIT URBAN AVENUE HERO (HONEST UX, ZERO FAKE INPUTS) -->
+    <!-- FULL-BLEED SUNLIT SKY + 3D DINOSAUR HORIZON HERO (HONEST UX, ZERO FAKE INPUTS) -->
     <section class="hero" id="inicio">
-      <img class="hero-bg" src="./assets/dino_urban_hero.webp" alt="Avenida urbana venezolana con carro y motocicleta circulando bajo cielo despejado" width="1376" height="768">
+      <img class="hero-bg" src="./assets/dino_sky_hill_hero.webp" alt="Mascota dinosaurio 3D y emblema DD de DinoDrivers bajo cielo despejado" width="1376" height="768">
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="wrap">
@@ -1404,15 +1405,20 @@
 
       const menuToggle = document.getElementById('menuToggle');
       const mobileDrawer = document.getElementById('mobileDrawer');
+      function closeDrawer() {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
       menuToggle.addEventListener('click', () => {
         const open = mobileDrawer.classList.toggle('open');
         menuToggle.setAttribute('aria-expanded', String(open));
       });
-      mobileDrawer.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-          mobileDrawer.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        });
+      mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+          closeDrawer();
+          menuToggle.focus();
+        }
       });
 
       // Hero Modality Preview Toggle (Honest UX, zero fake route forms)
@@ -1494,28 +1500,68 @@
         };
       }
       function validateDriver(d, fb) {
-        if (!d.name || !d.phone || !d.model || !d.city) {
-          fb.style.color = '#B42318'; fb.textContent = 'Completa todos los campos para enviar tu postulación.'; return false;
+        const checks = [
+          [d.name, 'ddName'],
+          [d.phone, 'ddPhone'],
+          [d.model, 'ddModel'],
+          [d.city, 'ddCity']
+        ];
+        for (const [val, id] of checks) {
+          if (!val) {
+            fb.style.color = '#B42318';
+            fb.textContent = 'Completa todos los campos obligatorios para enviar tu postulación.';
+            document.getElementById(id)?.focus();
+            return false;
+          }
         }
         if (!d.docs || !d.priv) {
-          fb.style.color = '#B42318'; fb.textContent = 'Confirma tus documentos vigentes y la Política de Privacidad.'; return false;
+          fb.style.color = '#B42318';
+          fb.textContent = 'Confirma tus documentos vigentes y la Política de Privacidad.';
+          document.getElementById(!d.docs ? 'ddDocs' : 'ddPriv')?.focus();
+          return false;
         }
         return true;
       }
 
-      document.getElementById('driverApplyForm').addEventListener('submit', e => {
+      document.getElementById('driverApplyForm').addEventListener('submit', async e => {
         e.preventDefault();
+        const form = e.currentTarget;
+        const btn = form.querySelector('button[type="submit"]');
         const fb = document.getElementById('ddFeedback');
         const d = readDriver();
         if (!validateDriver(d, fb)) return;
         const text = `Pre-registro Dinoconductor:\n• Nombre: ${d.name}\n• Disponibilidad: ${d.avail}\n• Teléfono: ${d.phone}\n• Vehículo: ${d.veh} (${d.model})\n• Ciudad: ${d.city}\n• Documentación vigente lista para validación oficial.`;
-        if (WHATSAPP_DINO) {
-          fb.style.color = '#118038'; fb.textContent = 'Abriendo WhatsApp con tu postulación lista.';
-          window.open(`https://wa.me/${WHATSAPP_DINO}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-        } else {
+
+        if (btn) { btn.disabled = true; btn.textContent = 'Enviando solicitud...'; }
+        fb.style.color = '#0D2415';
+        fb.textContent = 'Enviando tu postulación al correo oficial de DinoDrivers...';
+
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(EMAIL_DINO)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _subject: `Nueva postulación Dinoconductor — ${d.name}`,
+              _template: 'table',
+              _captcha: 'false',
+              Nombre: d.name,
+              Disponibilidad: d.avail,
+              Telefono_WhatsApp: d.phone,
+              Tipo_Vehiculo: d.veh,
+              Modelo_Vehiculo: d.model,
+              Ciudad_Estado: d.city,
+              Documentos: 'Vigentes (validación presencial / en app oficial)'
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
           fb.style.color = '#118038';
-          fb.textContent = `Abriendo tu correo hacia ${EMAIL_DINO}. También puedes copiar el resumen con el botón de al lado.`;
-          window.location.href = `mailto:${EMAIL_DINO}?subject=${encodeURIComponent('Postulación Dinoconductor - ' + d.name)}&body=${encodeURIComponent(text)}`;
+          fb.textContent = `¡Postulación enviada con éxito! Recibimos tus datos en ${EMAIL_DINO} y te contactaremos pronto.`;
+          form.reset();
+        } catch (_) {
+          fb.style.color = '#118038';
+          fb.innerHTML = `No se pudo enviar automáticamente desde tu navegador. <a href="mailto:${EMAIL_DINO}?subject=${encodeURIComponent('Postulación Dinoconductor - ' + d.name)}&body=${encodeURIComponent(text)}" class="inline-link">Abrir tu app de correo hacia ${EMAIL_DINO}</a> o usa "Copiar resumen".`;
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Enviar postulación →'; }
         }
       });
 
