@@ -1012,6 +1012,28 @@
         stroke-dashoffset: 0 !important;
       }
     }
+    .store-btn-wa {
+      background: var(--canopy, #169C46) !important;
+      color: #FFFFFF !important;
+      border-color: var(--canopy, #169C46) !important;
+    }
+    .store-btn-wa:hover {
+      background: var(--canopy-hover, #118038) !important;
+      border-color: var(--canopy-hover, #118038) !important;
+    }
+    .dino-cookie-bar {
+      position: fixed; right: 18px; bottom: 18px; z-index: 300;
+      width: min(380px, calc(100vw - 36px)); padding: 16px 18px; border-radius: 18px;
+      background: rgba(13, 36, 21, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      color: #FFFFFF; box-shadow: 0 20px 48px rgba(13, 36, 21, 0.28); font-size: 13px; line-height: 1.45;
+    }
+    .dino-cookie-bar[hidden] { display: none !important; }
+    .dino-cookie-bar strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .dino-cookie-bar p { margin: 0 0 12px; color: rgba(255, 255, 255, 0.78); }
+    .dino-cookie-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dino-cookie-actions button { min-height: 36px; padding: 0 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid rgba(255,255,255,0.22); }
+    .dino-ck-accept { background: #7CE88C; color: #0D2415; border-color: #7CE88C !important; }
+    .dino-ck-ess { background: rgba(255,255,255,0.1); color: #FFFFFF; }
   </style>
   <link rel="stylesheet" href="./assets/marquee.css">
 </head>
@@ -1100,6 +1122,10 @@
                 </svg>
                 <div><small>Ficha oficial iOS</small><span>App Store</span></div>
               </a>
+              <a id="heroWaBtn" href="https://wa.me/584221808998?text=Hola%20DinoDrivers%2C%20quiero%20contactar%20para%20pedir%20un%20traslado%20en%20carro." target="_blank" rel="noopener noreferrer" class="store-btn store-btn-wa" aria-label="Contactar a DinoDrivers por WhatsApp">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38a9.86 9.86 0 0 0 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.42 1.3-1.97 1.38-.5.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.16 1.4Z"/></svg>
+                <div><small>Atención directa</small><span>WhatsApp</span></div>
+              </a>
             </div>
           </div>
 
@@ -1108,77 +1134,16 @@
       </div>
     </section>
 
-    <!-- TRUST BAR: CINTILLO INFINITO DE COMERCIOS ALIADOS (CSS PURO) -->
-    <section class="allies-marquee" aria-labelledby="mq-dino-title">
+    <!-- TRUST BAR: CINTILLO INFINITO DE ALIADOS (ALIMENTADO POR assets/data/aliados.json) -->
+    <section class="allies-marquee" data-allies-marquee aria-labelledby="mq-dino-title">
       <div class="wrap mq-head">
-        <p class="mq-eyebrow" id="mq-dino-title">Comercios aliados que entregan con DinoDrivers</p>
+        <h2 class="mq-title" id="mq-dino-title">MARCAS Y COMERCIOS ALIADOS</h2>
         <p class="mq-note">Barinas · Maracay</p>
       </div>
       <div class="mq-rows">
-        <!-- MARQUEE:dino:START -->
-        <div class="marquee" style="--mq-speed:48s">
-          <div class="marquee-track">
-            <ul class="mq-list" aria-label="Comercios aliados de DinoDrivers en Barinas">
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/maxsport.barinas/" target="_blank" rel="noopener noreferrer" aria-label="Max Sport — Calzado (Instagram @maxsport.barinas, abre en nueva pestaña)"><span class="mq-mono" style="--c:#2563EB" aria-hidden="true">MS</span><span class="mq-txt"><b>Max Sport</b><small>Calzado</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/hermanosmendoza.pizzeria/" target="_blank" rel="noopener noreferrer" aria-label="Hermanos Mendoza — Pizzería (Instagram @hermanosmendoza.pizzeria, abre en nueva pestaña)"><span class="mq-mono" style="--c:#DC2626" aria-hidden="true">HM</span><span class="mq-txt"><b>Hermanos Mendoza</b><small>Pizzería</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/carniceriakarnivora/" target="_blank" rel="noopener noreferrer" aria-label="Karnivora — Carnicería (Instagram @carniceriakarnivora, abre en nueva pestaña)"><span class="mq-mono" style="--c:#B91C1C" aria-hidden="true">KA</span><span class="mq-txt"><b>Karnivora</b><small>Carnicería</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/elpatiobistrobarinas/" target="_blank" rel="noopener noreferrer" aria-label="El Patio Bistro — Restaurante (Instagram @elpatiobistrobarinas, abre en nueva pestaña)"><span class="mq-mono" style="--c:#15803D" aria-hidden="true">PB</span><span class="mq-txt"><b>El Patio Bistro</b><small>Restaurante</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/burgerparkbarinas/" target="_blank" rel="noopener noreferrer" aria-label="Burger Park — Hamburguesas (Instagram @burgerparkbarinas, abre en nueva pestaña)"><span class="mq-mono" style="--c:#EA580C" aria-hidden="true">BP</span><span class="mq-txt"><b>Burger Park</b><small>Hamburguesas</small></span></a></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#CA8A04" aria-hidden="true">LD</span><span class="mq-txt"><b>Llano Dorado</b><small>Restaurante</small></span></span></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#C2410C" aria-hidden="true">CI</span><span class="mq-txt"><b>La Cinqueña</b><small>Hamburguesas</small></span></span></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#B45309" aria-hidden="true">PC</span><span class="mq-txt"><b>Pan Colombia</b><small>Panadería</small></span></span></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#0D9488" aria-hidden="true">TA</span><span class="mq-txt"><b>Todo en Abby</b><small>Víveres</small></span></span></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/flordeoro.ve/" target="_blank" rel="noopener noreferrer" aria-label="Flor de Oro — Floristería (Instagram @flordeoro.ve, abre en nueva pestaña)"><span class="mq-mono" style="--c:#DB2777" aria-hidden="true">FO</span><span class="mq-txt"><b>Flor de Oro</b><small>Floristería</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/m3motors.ve/" target="_blank" rel="noopener noreferrer" aria-label="M3 Motors — Repuestos de motos (Instagram @m3motors.ve, abre en nueva pestaña)"><span class="mq-mono" style="--c:#1F2937" aria-hidden="true">MM</span><span class="mq-txt"><b>M3 Motors</b><small>Repuestos de motos</small></span></a></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#0284C7" aria-hidden="true">AU</span><span class="mq-txt"><b>AutoXpress</b><small>Autolavado</small></span></span></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/yogurtfrizz.ve/" target="_blank" rel="noopener noreferrer" aria-label="Yogurt Frizz — Heladería (Instagram @yogurtfrizz.ve, abre en nueva pestaña)"><span class="mq-mono" style="--c:#EC4899" aria-hidden="true">YF</span><span class="mq-txt"><b>Yogurt Frizz</b><small>Heladería</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/wabisabi_express/" target="_blank" rel="noopener noreferrer" aria-label="Wabi Sabi Express — Sushi (Instagram @wabisabi_express, abre en nueva pestaña)"><span class="mq-mono" style="--c:#111827" aria-hidden="true">WS</span><span class="mq-txt"><b>Wabi Sabi Express</b><small>Sushi</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/moesrestaurant/" target="_blank" rel="noopener noreferrer" aria-label="Moes — Hamburguesas (Instagram @moesrestaurant, abre en nueva pestaña)"><span class="mq-mono" style="--c:#D97706" aria-hidden="true">MO</span><span class="mq-txt"><b>Moes</b><small>Hamburguesas</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/nkaffe/" target="_blank" rel="noopener noreferrer" aria-label="Nero Kaffe — Pizzería y café (Instagram @nkaffe, abre en nueva pestaña)"><span class="mq-mono" style="--c:#44403C" aria-hidden="true">NK</span><span class="mq-txt"><b>Nero Kaffe</b><small>Pizzería y café</small></span></a></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#7C3AED" aria-hidden="true">CA</span><span class="mq-txt"><b>Cashea</b><small>Pagos en cuotas</small></span></span></li>
-            </ul>
-            <ul class="mq-list mq-dup" aria-hidden="true">
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/maxsport.barinas/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#2563EB" aria-hidden="true">MS</span><span class="mq-txt"><b>Max Sport</b><small>Calzado</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/hermanosmendoza.pizzeria/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#DC2626" aria-hidden="true">HM</span><span class="mq-txt"><b>Hermanos Mendoza</b><small>Pizzería</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/carniceriakarnivora/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#B91C1C" aria-hidden="true">KA</span><span class="mq-txt"><b>Karnivora</b><small>Carnicería</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/elpatiobistrobarinas/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#15803D" aria-hidden="true">PB</span><span class="mq-txt"><b>El Patio Bistro</b><small>Restaurante</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/burgerparkbarinas/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#EA580C" aria-hidden="true">BP</span><span class="mq-txt"><b>Burger Park</b><small>Hamburguesas</small></span></a></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#CA8A04" aria-hidden="true">LD</span><span class="mq-txt"><b>Llano Dorado</b><small>Restaurante</small></span></span></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#C2410C" aria-hidden="true">CI</span><span class="mq-txt"><b>La Cinqueña</b><small>Hamburguesas</small></span></span></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#B45309" aria-hidden="true">PC</span><span class="mq-txt"><b>Pan Colombia</b><small>Panadería</small></span></span></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#0D9488" aria-hidden="true">TA</span><span class="mq-txt"><b>Todo en Abby</b><small>Víveres</small></span></span></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/flordeoro.ve/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#DB2777" aria-hidden="true">FO</span><span class="mq-txt"><b>Flor de Oro</b><small>Floristería</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/m3motors.ve/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#1F2937" aria-hidden="true">MM</span><span class="mq-txt"><b>M3 Motors</b><small>Repuestos de motos</small></span></a></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#0284C7" aria-hidden="true">AU</span><span class="mq-txt"><b>AutoXpress</b><small>Autolavado</small></span></span></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/yogurtfrizz.ve/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#EC4899" aria-hidden="true">YF</span><span class="mq-txt"><b>Yogurt Frizz</b><small>Heladería</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/wabisabi_express/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#111827" aria-hidden="true">WS</span><span class="mq-txt"><b>Wabi Sabi Express</b><small>Sushi</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/moesrestaurant/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#D97706" aria-hidden="true">MO</span><span class="mq-txt"><b>Moes</b><small>Hamburguesas</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/nkaffe/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#44403C" aria-hidden="true">NK</span><span class="mq-txt"><b>Nero Kaffe</b><small>Pizzería y café</small></span></a></li>
-              <li class="mq-item"><span class="mq-link"><span class="mq-mono" style="--c:#7C3AED" aria-hidden="true">CA</span><span class="mq-txt"><b>Cashea</b><small>Pagos en cuotas</small></span></span></li>
-            </ul>
-          </div>
+        <div class="marquee" style="--mq-speed:36s">
+          <div class="marquee-track"></div>
         </div>
-        <div class="marquee mq-reverse" style="--mq-speed:34s">
-          <div class="marquee-track">
-            <ul class="mq-list" aria-label="Comercios aliados de DinoDrivers en Maracay">
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/aladas.wings/" target="_blank" rel="noopener noreferrer" aria-label="Aladas — Alitas · Maracay (Instagram @aladas.wings, abre en nueva pestaña)"><span class="mq-mono" style="--c:#EA580C" aria-hidden="true">AL</span><span class="mq-txt"><b>Aladas</b><small>Alitas · Maracay</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/sanguchito.vzla/" target="_blank" rel="noopener noreferrer" aria-label="Sanguchito — Comida peruana · Maracay (Instagram @sanguchito.vzla, abre en nueva pestaña)"><span class="mq-mono" style="--c:#DC2626" aria-hidden="true">SA</span><span class="mq-txt"><b>Sanguchito</b><small>Comida peruana · Maracay</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/saboreskb/" target="_blank" rel="noopener noreferrer" aria-label="Sabores KB — Shawarma · Maracay (Instagram @saboreskb, abre en nueva pestaña)"><span class="mq-mono" style="--c:#B45309" aria-hidden="true">SK</span><span class="mq-txt"><b>Sabores KB</b><small>Shawarma · Maracay</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/dollar.burger_/" target="_blank" rel="noopener noreferrer" aria-label="Dollar Burger — Hamburguesas · Maracay (Instagram @dollar.burger_, abre en nueva pestaña)"><span class="mq-mono" style="--c:#16A34A" aria-hidden="true">DB</span><span class="mq-txt"><b>Dollar Burger</b><small>Hamburguesas · Maracay</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/ofiplaxmcy/" target="_blank" rel="noopener noreferrer" aria-label="Ofiplax — Papelería · Maracay (Instagram @ofiplaxmcy, abre en nueva pestaña)"><span class="mq-mono" style="--c:#2563EB" aria-hidden="true">OF</span><span class="mq-txt"><b>Ofiplax</b><small>Papelería · Maracay</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/ccgranbazarmcy/" target="_blank" rel="noopener noreferrer" aria-label="C.C. Gran Bazar — Centro comercial · Maracay (Instagram @ccgranbazarmcy, abre en nueva pestaña)"><span class="mq-mono" style="--c:#9333EA" aria-hidden="true">GB</span><span class="mq-txt"><b>C.C. Gran Bazar</b><small>Centro comercial · Maracay</small></span></a></li>
-            </ul>
-            <ul class="mq-list mq-dup" aria-hidden="true">
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/aladas.wings/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#EA580C" aria-hidden="true">AL</span><span class="mq-txt"><b>Aladas</b><small>Alitas · Maracay</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/sanguchito.vzla/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#DC2626" aria-hidden="true">SA</span><span class="mq-txt"><b>Sanguchito</b><small>Comida peruana · Maracay</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/saboreskb/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#B45309" aria-hidden="true">SK</span><span class="mq-txt"><b>Sabores KB</b><small>Shawarma · Maracay</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/dollar.burger_/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#16A34A" aria-hidden="true">DB</span><span class="mq-txt"><b>Dollar Burger</b><small>Hamburguesas · Maracay</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/ofiplaxmcy/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#2563EB" aria-hidden="true">OF</span><span class="mq-txt"><b>Ofiplax</b><small>Papelería · Maracay</small></span></a></li>
-              <li class="mq-item"><a class="mq-link" href="https://www.instagram.com/ccgranbazarmcy/" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="mq-mono" style="--c:#9333EA" aria-hidden="true">GB</span><span class="mq-txt"><b>C.C. Gran Bazar</b><small>Centro comercial · Maracay</small></span></a></li>
-            </ul>
-          </div>
-        </div>
-        <!-- MARQUEE:dino:END -->
       </div>
     </section>
 
@@ -1581,7 +1546,7 @@
 
       <div class="footer-bottom">
         <span>© <span id="yearNow">2026</span> Dinodrivers C.A. · Soporte: dinodrivers2024@gmail.com</span>
-        <button type="button" class="footer-cookie-btn" data-modal="modalCookies">0 cookies de rastreo · Política de Cookies</button>
+        <button type="button" class="footer-cookie-btn" data-modal="modalCookies">Política de Cookies</button>
       </div>
     </footer>
   </div>
@@ -1611,7 +1576,7 @@
     <div class="modal-body">
       <p><strong>¿Este sitio utiliza cookies de rastreo? No.</strong></p>
       <ul>
-        <li><strong>0 cookies propias ni de terceros:</strong> este sitio web informativo no instala cookies publicitarias, analíticas ni píxeles de seguimiento comercial.</li>
+        <li><strong>Cookies propias funcionales:</strong> DinoDrivers utiliza cookies propias de preferencias (<code>dino_cookie_consent</code> y <code>dino_pref_mode</code>) para recordar tu modalidad preferida (Carro o Moto) y tus ajustes de navegación, sin píxeles publicitarios invasivos.</li>
         <li><strong>Sin almacenamiento de rastreo:</strong> no guardamos perfiles ni identificadores comerciales en tu dispositivo.</li>
         <li><strong>Servicios externos:</strong> al abrir Google Play, App Store, Instagram o <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" class="inline-link">dinodrivers.com</a>, aplican las políticas propias de esos servicios.</li>
       </ul>
@@ -1712,6 +1677,12 @@
             b.setAttribute('aria-selected', String(active));
           });
           if (MODE_COPY[mode]) heroSummary.innerHTML = MODE_COPY[mode];
+          const waBtn = document.getElementById('heroWaBtn');
+          if (waBtn) {
+            const label = mode === 'moto' ? 'en moto' : 'en carro';
+            waBtn.href = `https://wa.me/584221808998?text=${encodeURIComponent('Hola DinoDrivers, quiero contactar para pedir un traslado ' + label + '.')}`;
+          }
+          document.cookie = `dino_pref_mode=${encodeURIComponent(mode)}; Max-Age=15552000; Path=/; SameSite=Lax`;
         });
       });
 
@@ -1892,5 +1863,24 @@
       document.getElementById('yearNow').textContent = new Date().getFullYear();
     })();
   </script>
+  <script>
+    (function () {
+      const hasConsent = document.cookie.split(';').some(c => c.trim().startsWith('dino_cookie_consent='));
+      if (hasConsent) return;
+      const bar = document.createElement('aside');
+      bar.className = 'dino-cookie-bar';
+      bar.setAttribute('role', 'region');
+      bar.setAttribute('aria-label', 'Preferencias de cookies');
+      bar.innerHTML = '<strong>Cookies de preferencias</strong><p>Usamos cookies propias para recordar tu modalidad de viaje (Carro o Moto) y preferencias en DinoDrivers.</p><div class="dino-cookie-actions"><button type="button" class="dino-ck-accept" data-ck="all">Aceptar cookies</button><button type="button" class="dino-ck-ess" data-ck="essential">Solo esenciales</button></div>';
+      bar.querySelectorAll('[data-ck]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.cookie = `dino_cookie_consent=${btn.dataset.ck}; Max-Age=15552000; Path=/; SameSite=Lax`;
+          bar.hidden = true;
+        });
+      });
+      document.body.appendChild(bar);
+    })();
+  </script>
+  <script src="./assets/marquee.js" defer></script>
 </body>
 </html>

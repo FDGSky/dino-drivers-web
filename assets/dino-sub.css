@@ -529,3 +529,41 @@ dialog.legal-modal[open] { animation: dinoModalIn 210ms cubic-bezier(0.22, 1, 0.
   .phone-track, .phone-shell, .btn, .store-btn, .ride-mode, .shot-pill, .form-submit, .form-copy, .modal-close, .footer-cookie-btn { transition: none !important; }
   dialog.legal-modal[open], .sculpt-card, .dino-check-circle, .dino-check-tick { animation: none !important; stroke-dashoffset: 0 !important; }
 }
+
+.store-btn-wa {
+  background: #169C46 !important;
+  color: #FFFFFF !important;
+  border-color: #169C46 !important;
+}
+.store-btn-wa:hover {
+  background: #118038 !important;
+  border-color: #118038 !important;
+}
+.dino-cookie-bar {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 300;
+  width: min(380px, calc(100vw - 36px));
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(13, 36, 21, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #FFFFFF;
+  box-shadow: 0 20px 48px rgba(13, 36, 21, 0.28);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.dino-cookie-bar[hidden] { display: none !important; }
+.dino-cookie-bar strong { display: block; font-size: 14px; margin-bottom: 4px; }
+.dino-cookie-bar p { margin: 0 0 12px; color: rgba(255, 255, 255, 0.78); }
+.dino-cookie-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dino-cookie-actions button {
+  min-height: 36px; padding: 0 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid rgba(255,255,255,0.22);
+}
+.dino-ck-accept { background: #7CE88C; color: #0D2415; border-color: #7CE88C !important; }
+.dino-ck-ess { background: rgba(255,255,255,0.1); color: #FFFFFF; }
+
+.btn-dark { background: var(--forest, #0D2415); color: #FFFFFF; }
+.btn-dark:hover { background: var(--forest-soft, #173823); }

@@ -96,7 +96,7 @@
     <div class="modal-body">
       <p><strong>¿Este sitio utiliza cookies de rastreo? No.</strong></p>
       <ul>
-        <li><strong>0 cookies propias ni de terceros:</strong> este sitio web informativo no instala cookies publicitarias, analíticas ni píxeles de seguimiento comercial.</li>
+        <li><strong>Cookies propias funcionales:</strong> DinoDrivers utiliza cookies propias de preferencias (<code>dino_cookie_consent</code> y <code>dino_pref_mode</code>) para recordar tu modalidad preferida y tus ajustes de navegación.</li>
         <li><strong>Sin almacenamiento de rastreo:</strong> no guardamos perfiles ni identificadores comerciales en tu dispositivo.</li>
         <li><strong>Servicios externos:</strong> al abrir Google Play, App Store, Instagram o <a href="https://dinodrivers.com/" target="_blank" rel="noopener noreferrer" class="inline-link">dinodrivers.com</a>, aplican las políticas propias de esos servicios.</li>
       </ul>
@@ -137,4 +137,21 @@
 
   const yearEl = document.getElementById('yearNow');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+})();
+
+(function () {
+  const hasConsent = document.cookie.split(';').some(c => c.trim().startsWith('dino_cookie_consent='));
+  if (hasConsent) return;
+  const bar = document.createElement('aside');
+  bar.className = 'dino-cookie-bar';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'Preferencias de cookies');
+  bar.innerHTML = '<strong>Cookies de preferencias</strong><p>Usamos cookies propias para recordar tus preferencias en DinoDrivers.</p><div class="dino-cookie-actions"><button type="button" class="dino-ck-accept" data-ck="all">Aceptar cookies</button><button type="button" class="dino-ck-ess" data-ck="essential">Solo esenciales</button></div>';
+  bar.querySelectorAll('[data-ck]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.cookie = `dino_cookie_consent=${btn.dataset.ck}; Max-Age=15552000; Path=/; SameSite=Lax`;
+      bar.hidden = true;
+    });
+  });
+  document.body.appendChild(bar);
 })();

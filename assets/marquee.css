@@ -88,22 +88,42 @@ a.mq-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; 
 }
 
 /* ---- Tema DinoDrivers · Sunlit Pearl / Sage ---- */
-.allies-marquee { padding: 40px 0 8px; }
-.allies-marquee .mq-eyebrow { color: var(--forest, #0D2415); font-family: var(--font-body); font-size: 12px; }
-.allies-marquee .mq-note { color: var(--muted, #54665A); }
+.allies-marquee { padding: 48px 0 16px; }
+.allies-marquee .mq-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.allies-marquee .mq-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.8vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--forest, #0D2415);
+  line-height: 1.15;
+  text-align: center;
+}
+.allies-marquee .mq-note {
+  color: var(--muted, #54665A);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .allies-marquee .mq-rows {
   background: var(--pearl, #FFFFFF);
   border-top: 1px solid var(--hairline-strong, rgba(15, 32, 21, 0.16));
   border-bottom: 1px solid var(--hairline-strong, rgba(15, 32, 21, 0.16));
 }
-.allies-marquee .marquee { color: var(--ink, #0F2015); }
-.allies-marquee .marquee + .marquee { border-top: 1px dashed var(--hairline, rgba(15, 32, 21, 0.10)); padding-block: 12px; }
-.allies-marquee .marquee + .marquee .mq-link { height: 36px; }
-.allies-marquee .marquee + .marquee .mq-mono { width: 32px; height: 32px; font-size: 11px; }
-.allies-marquee .marquee + .marquee .mq-txt b { font-size: 13.5px; }
-.allies-marquee .mq-txt b { font-family: var(--font-display); font-weight: 700; }
-.allies-marquee .mq-txt small { color: var(--muted, #54665A); opacity: 1; }
-.allies-marquee .mq-mono { background: var(--c); color: #FFFFFF; font-family: var(--font-display); }
-.allies-marquee .mq-link { filter: grayscale(100%) opacity(0.7); }
+.allies-marquee .marquee { color: var(--ink, #0F2015); padding-block: 20px; }
+.allies-marquee .mq-link { filter: grayscale(70%) opacity(0.76); padding-inline: 8px; }
+.allies-marquee .mq-logo { max-height: 44px; width: auto; transition: transform 0.2s ease; }
 .allies-marquee .mq-link:hover,
 .allies-marquee .mq-link:focus-visible { filter: none; }
+.allies-marquee .mq-link:hover .mq-logo,
+.allies-marquee .mq-link:focus-visible .mq-logo { transform: scale(1.04); }
