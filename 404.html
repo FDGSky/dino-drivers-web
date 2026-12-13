@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruta no encontrada (404) — DinoDrivers</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#169C46">
+  <link rel="icon" href="./assets/dino_logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/dino-sub.css">
+  <style>
+    .d404-wrap {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: radial-gradient(68% 58% at 50% 0%, rgba(124, 232, 140, 0.25) 0%, #F5FAF6 72%);
+    }
+    .d404-card {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      padding: 40px 28px;
+      border-radius: 26px;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 32, 21, 0.08);
+      box-shadow: 0 24px 64px rgba(13, 36, 21, 0.10);
+    }
+    .d404-logo { width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 14px; object-fit: contain; }
+    .d404-code {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #0D2415;
+      color: #7CE88C;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .d404-card h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.3rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #0D2415;
+      margin: 0 0 12px;
+    }
+    .d404-card p { margin: 0 0 26px; color: #54665A; font-size: 15px; }
+    .d404-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <main class="d404-wrap">
+    <div class="d404-card">
+      <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="58" height="58" class="d404-logo">
+      <span class="d404-code">Error 404 · Movilidad Urbana</span>
+      <h1>No encontramos esa parada</h1>
+      <p>La página que buscas no existe o fue movida. Vuelve al inicio para pedir tu traslado en carro o moto.</p>
+      <div class="d404-actions">
+        <a href="./index.html" class="btn btn-canopy">Volver al inicio</a>
+        <a href="./viajar.html" class="btn btn-dark">Cómo viajar</a>
+        <a href="./conductores.html" class="btn btn-outline">Ser Dinoconductor</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

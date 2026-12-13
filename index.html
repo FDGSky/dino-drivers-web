@@ -1034,6 +1034,44 @@
     .dino-cookie-actions button { min-height: 36px; padding: 0 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid rgba(255,255,255,0.22); }
     .dino-ck-accept { background: #7CE88C; color: #0D2415; border-color: #7CE88C !important; }
     .dino-ck-ess { background: rgba(255,255,255,0.1); color: #FFFFFF; }
+    a { text-underline-offset: 0.2em; }
+    .dino-kpi-band {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0 0 34px;
+    }
+    .dino-kpi-card {
+      background: linear-gradient(155deg, var(--forest) 0%, var(--forest-soft) 100%);
+      color: var(--pearl);
+      border-radius: var(--r-md);
+      padding: 22px 24px;
+      box-shadow: 0 18px 42px rgba(13, 36, 21, 0.14);
+      border: 1px solid rgba(124, 232, 140, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dino-kpi-card:hover { transform: translateY(-2px); box-shadow: 0 22px 48px rgba(13, 36, 21, 0.20); }
+    .dino-kpi-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--mint); margin-bottom: 8px;
+    }
+    .dino-kpi-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+    .dino-kpi-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--pearl);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+    .dino-kpi-label { margin: 0; font-size: 13.5px; color: #CBE0D0; line-height: 1.45; }
+    @media (max-width: 780px) {
+      .dino-kpi-band { grid-template-columns: 1fr; }
+    }
   </style>
   <link rel="stylesheet" href="./assets/marquee.css">
 </head>
@@ -1323,6 +1361,24 @@
         <div class="sec-head sec-head-center">
           <h2>Transparencia antes de subirte</h2>
           <p>Información verificable sobre el funcionamiento, la privacidad y los canales oficiales de Dinodrivers C.A.</p>
+        </div>
+
+        <div class="dino-kpi-band" aria-label="Indicadores de movilidad DinoDrivers">
+          <article class="dino-kpi-card">
+            <span class="dino-kpi-tag">Movilidad Urbana</span>
+            <strong class="dino-kpi-num" data-count-to="2" data-count-suffix=" modalidades">2 modalidades</strong>
+            <p class="dino-kpi-label">Traslados en carro particular o en motocicleta según tu ruta y urgencia.</p>
+          </article>
+          <article class="dino-kpi-card">
+            <span class="dino-kpi-tag">Cobertura Activa</span>
+            <strong class="dino-kpi-num" data-count-to="2" data-count-suffix=" ciudades">2 ciudades</strong>
+            <p class="dino-kpi-label">Operación dedicada para viajes urbanos y transporte en Barinas y Maracay.</p>
+          </article>
+          <article class="dino-kpi-card">
+            <span class="dino-kpi-tag">Tarifa Clara</span>
+            <strong class="dino-kpi-num" data-count-to="100" data-count-suffix="%">100%</strong>
+            <p class="dino-kpi-label">Acuerdas el costo de tu traslado directo en la app antes de iniciar el viaje.</p>
+          </article>
         </div>
 
         <div class="swiss-grid">
@@ -1861,6 +1917,37 @@
         });
       }
       document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      // Rolling KPI Count-Up (prefers-reduced-motion safe)
+      (function initDinoKpis() {
+        const els = Array.from(document.querySelectorAll('[data-count-to]'));
+        if (!els.length) return;
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const paint = (el, val) => {
+          el.textContent = `${el.dataset.countPrefix || ''}${val.toLocaleString('es-VE')}${el.dataset.countSuffix || ''}`;
+        };
+        if (reduce || !('IntersectionObserver' in window)) {
+          els.forEach(el => paint(el, Number(el.dataset.countTo || 0)));
+          return;
+        }
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (!en.isIntersecting) return;
+            const el = en.target;
+            io.unobserve(el);
+            const target = Number(el.dataset.countTo || 0);
+            const t0 = performance.now();
+            const tick = now => {
+              const p = Math.min(1, (now - t0) / 680);
+              paint(el, Math.round(target * (1 - Math.pow(1 - p, 3))));
+              if (p < 1) requestAnimationFrame(tick);
+              else paint(el, target);
+            };
+            requestAnimationFrame(tick);
+          });
+        }, { threshold: 0.25 });
+        els.forEach(el => io.observe(el));
+      })();
     })();
   </script>
   <script>
