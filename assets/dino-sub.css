@@ -567,3 +567,28 @@ dialog.legal-modal[open] { animation: dinoModalIn 210ms cubic-bezier(0.22, 1, 0.
 
 .btn-dark { background: var(--forest, #0D2415); color: #FFFFFF; }
 .btn-dark:hover { background: var(--forest-soft, #173823); }
+
+
+.store-btn-soon {
+  background: rgba(13, 36, 21, 0.08) !important;
+  color: var(--forest, #0D2415) !important;
+  border: 1.5px dashed rgba(13, 36, 21, 0.28) !important;
+  box-shadow: none !important;
+  cursor: default;
+  user-select: none;
+  opacity: 0.85;
+}
+.store-btn-soon small {
+  color: var(--canopy, #169C46) !important;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+.store-btn-soon:hover { transform: none !important; }
+.social-btn-soon {
+  opacity: 0.65;
+  cursor: default;
+  border-style: dashed !important;
+}
+.social-btn-soon:hover { transform: none !important; }

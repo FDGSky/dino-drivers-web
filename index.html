@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DinoDrivers — Pide tu viaje en carro o moto y propón tu tarifa</title>
-  <meta name="description" content="DinoDrivers es tu app de movilidad urbana en carro o moto en Venezuela. Descárgala en Google Play y App Store o postúlate como Dinoconductor.">
+  <meta name="description" content="DinoDrivers es tu app de movilidad urbana en carro o moto en Venezuela. Descárgala en Google Play (App Store Coming Soon) o postúlate como Dinoconductor.">
   <meta name="theme-color" content="#169C46">
   <link rel="canonical" href="https://fdgsky.github.io/dino-drivers-web/">
   <link rel="icon" href="./assets/dino_logo.webp" type="image/webp">
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DinoDrivers — Movilidad urbana en carro o moto">
-  <meta name="twitter:description" content="Descarga DinoDrivers en Google Play y App Store y acuerda tu tarifa antes de viajar.">
+  <meta name="twitter:description" content="Descarga DinoDrivers en Google Play (App Store Coming Soon) y acuerda tu tarifa antes de viajar.">
   <meta name="twitter:image" content="https://fdgsky.github.io/dino-drivers-web/og-preview.jpg">
   <script type="application/ld+json">
   {
@@ -1072,6 +1072,31 @@
     @media (max-width: 780px) {
       .dino-kpi-band { grid-template-columns: 1fr; }
     }
+
+.store-btn-soon {
+  background: rgba(13, 36, 21, 0.08) !important;
+  color: var(--forest, #0D2415) !important;
+  border: 1.5px dashed rgba(13, 36, 21, 0.28) !important;
+  box-shadow: none !important;
+  cursor: default;
+  user-select: none;
+  opacity: 0.85;
+}
+.store-btn-soon small {
+  color: var(--canopy, #169C46) !important;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+.store-btn-soon:hover { transform: none !important; }
+.social-btn-soon {
+  opacity: 0.65;
+  cursor: default;
+  border-style: dashed !important;
+}
+.social-btn-soon:hover { transform: none !important; }
+
   </style>
   <link rel="stylesheet" href="./assets/marquee.css">
 </head>
@@ -1154,12 +1179,10 @@
                 </svg>
                 <div><small>Descargar en</small><span>Google Play</span></div>
               </a>
-              <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Ver ficha de Dinodrivers en Apple App Store">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
-                </svg>
-                <div><small>Ficha oficial iOS</small><span>App Store</span></div>
-              </a>
+              <span class="store-btn store-btn-soon" role="status" aria-label="App Store — Coming Soon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+                <div><small>Coming Soon</small><span>App Store</span></div>
+              </span>
               <a id="heroWaBtn" href="https://wa.me/584221808998?text=Hola%20DinoDrivers%2C%20quiero%20contactar%20para%20pedir%20un%20traslado%20en%20carro." target="_blank" rel="noopener noreferrer" class="store-btn store-btn-wa" aria-label="Contactar a DinoDrivers por WhatsApp">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38a9.86 9.86 0 0 0 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.42 1.3-1.97 1.38-.5.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.16 1.4Z"/></svg>
                 <div><small>Atención directa</small><span>WhatsApp</span></div>
@@ -1226,7 +1249,7 @@
                 <ul class="mode-bullets">
                   <li>Indicas tu origen y destino en el mapa desde tu teléfono.</li>
                   <li>Propones y acuerdas la tarifa antes de iniciar el recorrido.</li>
-                  <li>Disponible en Google Play y Apple App Store.</li>
+                  <li>Disponible en Google Play (App Store · Coming Soon).</li>
                 </ul>
                 <div><a href="#app" class="btn btn-canopy">Ver cómo funciona →</a></div>
               </div>
@@ -1324,12 +1347,10 @@
                 </svg>
                 <div><small>Descargar en</small><span>Google Play</span></div>
               </a>
-              <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="store-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
-                </svg>
-                <div><small>Ficha oficial iOS</small><span>App Store</span></div>
-              </a>
+              <span class="store-btn store-btn-soon" role="status" aria-label="App Store — Coming Soon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+                <div><small>Coming Soon</small><span>App Store</span></div>
+              </span>
             </div>
           </div>
 
@@ -1504,7 +1525,7 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>¿Dónde descargo la aplicación oficial de DinoDrivers? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">Está disponible en Google Play (<code>com.dino.riders.app</code>) y en la ficha de desarrollador de Dinodrivers en Apple App Store usando los botones oficiales de esta página.</div>
+            <div class="faq-body">Está disponible en Google Play (<code>com.dino.riders.app</code>) usando el botón oficial de esta página. La versión para Apple App Store (iOS) estará disponible muy pronto (<strong>Coming Soon</strong>).</div>
           </details>
           <details class="faq-item">
             <summary>¿Cómo funciona la tarifa del viaje? <span class="faq-plus" aria-hidden="true">+</span></summary>
@@ -1534,10 +1555,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/></svg>
             Google Play
           </a>
-          <a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
-            App Store
-          </a>
+          <span class="social-btn social-btn-soon" aria-disabled="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg> App Store · Coming Soon</span>
           <a href="https://www.instagram.com/dinodriversapp/" target="_blank" rel="noopener noreferrer" class="social-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             @dinodriversapp
@@ -1567,7 +1585,7 @@
               <span style="font-size:14px;color:#9DB8A5;">Movilidad en carro y moto</span>
             </div>
           </div>
-          <p style="font-size:14px;color:#9DB8A5;margin:0;">App oficial de traslados urbanos. Descarga gratuita en Google Play y Apple App Store.</p>
+          <p style="font-size:14px;color:#9DB8A5;margin:0;">App oficial de traslados urbanos. Disponible en Google Play (App Store · Coming Soon).</p>
         </div>
 
         <div class="footer-col">
@@ -1583,7 +1601,7 @@
           <h4>Canales oficiales</h4>
           <ul>
             <li><a href="https://play.google.com/store/apps/details?id=com.dino.riders.app" target="_blank" rel="noopener noreferrer">Google Play <span class="nowrap-arrow">↗</span></a></li>
-            <li><a href="https://apps.apple.com/us/developer/dinodrivers/id1833775315" target="_blank" rel="noopener noreferrer">App Store <span class="nowrap-arrow">↗</span></a></li>
+            <li><span style="color:#8BA894">App Store (Coming Soon)</span></li>
             <li><a href="https://www.instagram.com/dinodriversapp/" target="_blank" rel="noopener noreferrer">@dinodriversapp <span class="nowrap-arrow">↗</span></a></li>
             <li><a href="mailto:dinodrivers2024@gmail.com">dinodrivers2024@gmail.com</a></li>
           </ul>
