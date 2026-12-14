@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Conduce como Dinoconductor — DinoDrivers</title>
   <meta name="description" content="Regístrate como Dinoconductor con tu carro o moto en DinoDrivers. Envía tu postulación directa al equipo oficial.">
-  <meta name="theme-color" content="#169C46">
+  <meta name="theme-color" content="#117A37">
   <link rel="canonical" href="https://fdgsky.github.io/dino-drivers-web/conductores.html">
   <link rel="icon" href="./assets/dino_logo.webp" type="image/webp">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/dino-sub.css">
+  <link rel="stylesheet" href="./assets/dino-sub.css?v=20261214">
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
@@ -274,11 +274,11 @@
             })
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          fb.style.color = '#118038';
+          fb.style.color = '#0D612B';
           fb.innerHTML = okHtml(`¡Postulación enviada! Recibimos tus datos en ${EMAIL} y te contactaremos pronto.`);
           form.reset();
         } catch (_) {
-          fb.style.color = '#118038';
+          fb.style.color = '#0D612B';
           fb.innerHTML = `No se pudo enviar automáticamente. <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Postulación Dinoconductor - ' + d.n)}&body=${encodeURIComponent(body)}" class="inline-link">Abrir correo hacia ${EMAIL}</a> o usa “Copiar resumen”.`;
         } finally {
           btn.disabled = false; btn.textContent = 'Enviar postulación →';
@@ -291,10 +291,10 @@
         const txt = `Postulación Dinoconductor | ${d.n} | Disponibilidad: ${d.avail} | Tel: ${d.t} | ${d.v} ${d.m} | ${d.z}`;
         try {
           await navigator.clipboard.writeText(txt);
-          fb.style.color = '#118038';
+          fb.style.color = '#0D612B';
           fb.innerHTML = okHtml('Resumen copiado. Puedes enviarlo a dinodrivers2024@gmail.com o @dinodriversapp.');
         } catch (_) {
-          fb.style.color = '#118038';
+          fb.style.color = '#0D612B';
           fb.innerHTML = okHtml('Envía tus datos a dinodrivers2024@gmail.com o @dinodriversapp.');
         }
       });
